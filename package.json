@@ -12,7 +12,8 @@
     "astro": "astro",
     "generate-types": "wrangler types",
     "test": "playwright test",
-    "check": "astro check"
+    "check": "astro check",
+    "img": "node --env-file=.env scripts/img.ts"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.3",
