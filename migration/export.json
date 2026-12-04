@@ -1,0 +1,537 @@
+[
+  {
+    "title": "Not Everything is Unix-Based",
+    "slug": "not-everything-is-unix-based",
+    "content": "This last week I've been enjoying working on a simple [RPA](https://en.wikipedia.org/wiki/Robotic_process_automation) (Robotic Process Automation) project built with Ruby and Docker for a potential job opportunity. \r\n\r\nI'm new to RPA but, of course, as always with Ruby, there is a gem! Enter [`Watir`](http://watir.com/) for all your browser automation needs. The syntax is easy enough to understand and build with, plus it's still being maintained. 🤩 I'm going to do another post on using `Watir` and I'll link that here when it's published. But for now, this post is just some reflection on my journey in software development which I hadn't considered until submitting my final RPA project: \r\n\r\n### Not everything is Unix-based.\r\n\r\nI imagine you know where I might be going with this. I've only ever developed on Unix-based systems because that's what I've learned on, so naturally, I've accumulated a pretty Ruby-friendly environment on my computer over the last two years. `Homebrew` packages get installed and forgotten, the `bundle cache` fills up with dozens of patched versions of gems, and the list goes on! Before you know it, you’ve built a very specialized setup and the perfect scenario to align with the quote:\r\n\r\n> \"But it runs fine on my local machine..?\"\r\n> \r\n> -Every developer \r\n\r\nAnd that’s exactly where my obsession with Docker and containerization comes in. Docker lets you encapsulate all project dependencies, ensuring your app behaves consistently across machines. Problem solved, right? \r\n\r\n### Well, almost… unless the target machine isn’t Unix-based.\r\n\r\n![oops!](https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExemg5aHp2NHRyYnMxemNsd3pjajFzZTF5cjV1dTVlMzk5aWRsZDY3cSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/BsQAVgY6ksvIY/giphy.gif)\r\n\r\nThe irony here isn’t lost on me. I spent a significant amount of time setting up Docker with a helper bash script designed for Unix systems, only to realize it’s not plug-and-play on Windows. While there are solutions for running bash scripts on Windows (like `Git Bash`), it’s another layer of configuration I was hoping to avoid by using Docker in the first place.\r\n\r\n## Lessons Learned\r\n\r\nNeedless to say, there were some great lessons learned during this project. I even got [Ruby](https://rubyinstaller.org/) spinning on my old Windows laptop with the [Git Bash](https://gitforwindows.org/) shell to keep the command line somewhat familiar. `ls` and `pwd` don't work in the Windows Terminal! I think Ruby on Windows might be a lot of fun to explore and post about here in the future. But yeah, long story short, always be prepared to debug your code (even on different operating systems). It's as inevitable as death and taxes!\r\n\r\n---\r\n\r\n### P.S.\r\nI pledge no allegiance to a specific OS, programming language, or even an IDE. I've just use certain ones because they are familiar and if anything, this experience has piqued my curiosity about building and running software on non-Unix-based systems. I just really like software development, so wherever there's an opportunity to write some code and learn, you ***will*** see me there. 🫡\r\n\r\n#### Thanks for reading, don't forget to commit early and often!",
+    "status": "published",
+    "created_at": "2024-12-20T14:13:24Z",
+    "updated_at": "2024-12-29T17:56:01Z",
+    "categories": [
+      "personal"
+    ],
+    "tags": [
+      {
+        "id": 67,
+        "name": "Ruby"
+      },
+      {
+        "id": 68,
+        "name": "Docker"
+      },
+      {
+        "id": 69,
+        "name": "Daily Thoughts"
+      },
+      {
+        "id": 70,
+        "name": "RPA"
+      },
+      {
+        "id": 72,
+        "name": "Watir"
+      },
+      {
+        "id": 73,
+        "name": "Browser Automation"
+      },
+      {
+        "id": 75,
+        "name": "Unix"
+      }
+    ],
+    "images": []
+  },
+  {
+    "title": "Album Review: Shuggie Otis - Freedom Flight",
+    "slug": "jadga-shuggie-otis-freedom-flight",
+    "content": "<iframe style=\"border-radius:12px\" src=\"https://open.spotify.com/embed/album/7suTZDEkiDpzkouw300noM?utm_source=generator&theme=0\" width=\"100%\" height=\"352\" frameBorder=\"0\" allowfullscreen=\"\" allow=\"autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture\" loading=\"lazy\"></iframe>\r\n\r\n# The Mix\r\n---\r\n\r\nFor me, the mix is all about where the instruments sit in the space: is the timbre and volume consistent throughout? How does the overall listening experience hold up from a technical perspective? Here's how I break it down when listening:\r\n`Drums > Bass > Guitars/Leads > Vocals > Everything Else`.\r\n\r\n#### So, where does Freedom Flight stand?\r\n\r\nWhen the drums come through and we can hear them in the space, it's perfection. There's a nice light wash of reverb, so you can hear that snap from the snare. The bass and guitar are swinging and dynamic, complemented by harmonica and flute on various tracks. It's also pleasant how forward the bass is in the record for being from 1971. I'm pleased! _11/10_\r\n\r\n# The Source Material\r\n---\r\n\r\nI first came across [Shuggie Otis](https://open.spotify.com/artist/4YHtIE7FI8ITfekzzN5Jpl?si=YTeeoi3vQo6Wi3-u0Y7QYA) back in 2021 when I heard the song [Purple](https://open.spotify.com/track/510i2lQvSKIgFXVrq2Dg5Y?si=55a372a2cd334104) off of [Freedom Flight](https://open.spotify.com/album/7suTZDEkiDpzkouw300noM?si=u9hll4xBRB-Wt61CMKIP3A). It was just a solid blues-funk instrumental and I added it to my liked songs. \r\n\r\nThen I listened to the full album the next day and was ***blown away***. This is the first time saying it here on the blog, but likely not the last time: Nothing is better than finding a great song and then finding that the album is _equally_ good. No filler. No fluff! It's so disappointing when an album has one or two standout tracks, with the rest feeling like rushed filler to meet a label's contract.\r\n\r\n#### Not the case here!!\r\n\r\n# Why This Album Earned Its Spot\r\n---\r\n\r\nThe first two songs ease you into the album's blues-funk vibe, setting the stage for a soulful journey. Fun fact: did you know Shuggie Otis actually wrote “Strawberry Letter 23”? Many think it’s by The Brothers Johnson, but their version is a cover!\r\n\r\nAs the album progresses, it seamlessly weaves between instrumentals, soul-psychedelia, and heartfelt ballads. Then comes “Purple,” my personal favorite. It starts off as a smooth, bluesy groove before unexpectedly riffing with the raw energy of a Grand Funk Railroad tune.\r\n\r\nThe penultimate track, “Freedom Flight,” ties everything together. This jammy instrumental manages to stand out while staying perfectly in step with the album’s overall vibe.\r\n\r\nHonestly, it’s wild to think Shuggie was just a teenager when he created this masterpiece. Of course, having Johnny Otis as his father meant music was in his blood and he was destined for greatness!\r\n\r\n<iframe style=\"border-radius:12px\" src=\"https://open.spotify.com/embed/track/510i2lQvSKIgFXVrq2Dg5Y?utm_source=generator&theme=0\" width=\"100%\" height=\"152\" frameBorder=\"0\" allowfullscreen=\"\" allow=\"autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture\" loading=\"lazy\"></iframe>\r\n\r\nYou find diamonds like these, the bar gets raised. Then after you recover, you _JUST. GET. MOTIVATED._ to find the next one. That next Freedom Flight. It's out there. I'm searchin', I'm gonna find it! 🤙",
+    "status": "published",
+    "created_at": "2024-12-23T04:32:41Z",
+    "updated_at": "2025-01-06T22:44:54Z",
+    "categories": [
+      "music"
+    ],
+    "tags": [
+      {
+        "id": 76,
+        "name": "JADGA"
+      },
+      {
+        "id": 77,
+        "name": "Shuggie Otis"
+      },
+      {
+        "id": 78,
+        "name": "Freedom Flight"
+      },
+      {
+        "id": 79,
+        "name": "soul"
+      },
+      {
+        "id": 80,
+        "name": "blues"
+      },
+      {
+        "id": 81,
+        "name": "funk"
+      },
+      {
+        "id": 82,
+        "name": "psychedelic"
+      }
+    ],
+    "images": []
+  },
+  {
+    "title": "\"Hello World\" In 5 Minutes With Docker",
+    "slug": "hello-world-in-5-minutes-with-docker",
+    "content": "# Intro\r\n\r\nDocker is such a fantastic tool for software development and I can’t think of a reason not to use it when applicable. In this quick blog post, I’ll show you how to use Docker and the official Docker Hub image to spin up a simple `\"Hello World!\"` program in **Go**. These steps can be applied to virtually any language available on Docker Hub. Hopefully, it’s a straightforward example and highlights just how versatile and efficient Docker can be.\r\n\r\nI’ve been learning an incredible amount from [Brett Fisher’s Docker Mastery](https://www.udemy.com/course/docker-mastery/?couponCode=ST12MT122624) course and this is only scratching the surface of what I’ve learned so far! 🤯 But a couple of quick prereqs to clear up first.\r\n\r\n## Docker Desktop\r\n\r\nYou will need this installed and running before proceeding below. [Docker Desktop](https://www.docker.com/products/docker-desktop/) is the preferred tool (or bundle) for getting started with Docker. It comes with the Docker Engine and Docker CLI which are the two tools we need for this. Also, it’s totally free to create an account for personal use! So go install it and get it running, it’s worth it.\r\n\r\n## Container vs. Image\r\n\r\nAll you need to really know until you dive deeper into Docker is that containers **run** images. An [image](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/) is essentially a **snapshot** of an application, including its **source code**, **dependencies**, and any necessary **system libraries**, often based on a lightweight **Linux** distribution. A [container](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/) is an **isolated** runtime environment that executes the image, providing everything the app needs to run independently from the host system. \r\n\r\n---\r\n\r\n# Let’s Go(lang)!\r\n\r\nSo with some of the basics out of the way, let’s dive right in. Let’s use Go for this exercise, but definitely check out [Docker Hub](https://hub.docker.com/) and look around to see what other images are available! The first task is to check and make sure that Docker is installed and running.\r\n\r\n## Pulling the image\r\n\r\nLet’s check to see if Docker is running with `docker ps`. Since you haven’t run any containers yet, it should just return the table headers. If you see an **error** about the `Docker daemon` connection, check your install and make sure **Docker Desktop** is running.\r\n\r\n```bash\r\ndocker ps\r\n```\r\n\r\nNow that Docker is running, let’s pull the official [Golang](https://hub.docker.com/_/golang) image from Docker Hub.\r\n\r\n```bash\r\ndocker image pull golang\r\n```\r\n\r\n#### Expected Output:\r\n\r\nYou should see it loading in the various image layers with the default tag **latest**.\r\n\r\n```nocopy\r\nUsing default tag: latest\r\nlatest: Pulling from library/golang\r\nba1dd0e85e0b: Pull complete\r\n92b12b0dccf2: Pull complete\r\nfd63102cac36: Pull complete\r\n47f0760d52ed: Pull complete\r\n39f8f326b044: Pull complete\r\ndf3aad8f12f6: Pull complete\r\n4f4fb700ef54: Pull complete\r\nDigest: sha256:7ea4c9dcb2b97ff8ee80a67db3d44f98c8ffa0d191399197007d8459c1453041\r\nStatus: Downloaded newer image for golang:latest\r\ndocker.io/library/golang:latest\r\n```\r\n\r\nTo verify, you can check the images on your machine.\r\n\r\n```bash\r\ndocker image ls\r\n```\r\n\r\n#### Expected Output:\r\n\r\n```nocopy\r\nREPOSITORY   TAG       IMAGE ID       CREATED       SIZE\r\ngolang       latest    e3b811b0aa52   3 weeks ago   844MB\r\n```\r\n\r\n## Running the Container\r\n\r\nNow we can run a container with the **Golang** image! This command includes a couple of interesting flags. I encourage you to take a look at all of them with the `docker container --help` command (which you can append to almost any Docker CLI command! WOW!).\r\n\r\n```bash\r\ndocker container run -it --rm --name go-say-hello-world golang bash\r\n```\r\n\r\nLet’s break down some interesting parts of the command:\r\n\r\n- **`container`**\r\n    - This specifies that you want to interact with Docker containers. While the **container** part is optional (you could just use the oldskool command **docker run**), it’s now conventional to use the management command **container** followed by the sub-command.\r\n- **`run`**\r\n    - This is the sub-command that tells Docker to create a new container from the specified image and immediately run it.\r\n- **`—-it`**\r\n    - Together, **—it** allows you to interact with the container's terminal as if you're working on a normal Linux machine.\r\n        - **`i` (interactive):** Keeps the **stdin** (standard input) open, allowing you to provide input to the container.\r\n        - **`t` (tty):** Allocates a **pseudo-TTY**, providing an interactive terminal session (like you’re using a shell).\r\n- **`--rm`**\r\n    - This flag will remove the container once you exit which is fine for this lightweight exercise\r\n- **`golang`**\r\n    - This specifies the image we pulled from Docker Hub. No need to append **:latest**\r\n- **`bash`**\r\n    - This specifies the command to run inside the container. Here, it's the **bash** shell, which gives us access to an interactive Linux shell environment.\r\n\r\n### What Happens When You Run This Command:\r\n\r\n1. Docker checks if the **Golang** image is available locally. We already did that so we are good to go!\r\n2. Docker creates a new container from the **Golang** image.\r\n3. The container runs the specified command (**bash**).\r\n4. You’re dropped into an interactive Bash shell inside the container, where we can interact with the container's filesystem and environment.\r\n\r\n#### Example Output:\r\n\r\nThis indicates you're now inside the container's terminal, ready to get buildin’.\r\n\r\n```nocopy\r\nroot@<container_id>:/go#\r\n```\r\n\r\n## Write your “Hello World!”\r\n\r\nAlmost there, feel free to poke around in the container. You are in a fully interactive bash session after all. You can type in `go` to get a nice list of Golang CLI commands to test. But we are here to write a quick “Hello World” so let’s do that!\r\n\r\nUsing `cat` we can write out basic `Hello World!` function.\r\n\r\n```go\r\ncat <<EOF > main.go\r\npackage main\r\n\r\nimport \"fmt\"\r\n\r\nfunc main() {\r\n    fmt.Println(\"Hello, World!\")\r\n}\r\nEOF\r\n```\r\n\r\nThen you can compile and run.\r\n\r\n```bash\r\ngo run main.go\r\n```\r\n\r\n#### Expected Output:\r\n\r\n```nocopy\r\nHello, World!\r\n```\r\n\r\n---\r\n\r\n# Wrapping up\r\n\r\nThat’s it. Now you can exit the container with `exit`. You’ve just created and run a containerized `\"Hello World!\"` in **Go** using **Docker**! I hope this process not only introduced you to the fundamentals of Docker but also gave you some hands-on experience with the workflow of pulling an image, running a container, and cleaning up after use.\r\n\r\nThis is a really sleek way to get around having to install dependencies and go through the hassle of installs when you’d like to try a new language or program! \r\n\r\nIf you’re excited about Docker now, definitely check out the [Docker Mastery course](https://www.udemy.com/course/docker-mastery/?couponCode=ST12MT122624) I mentioned earlier. There’s much more to explore! \r\n\r\nAnd the last thing you can do if you really want is to remove the Go image we pulled. You can start by checking out the system disk usage\r\n\r\n```bash\r\ndocker system df\r\n```\r\n\r\nAnd then remove the Go image with the `<name>:<tag>`\r\n\r\n```bash\r\ndocker image rm golang:latest\r\n```\r\n\r\n#### Thanks for reading, remember to commit early and often! 🎵",
+    "status": "published",
+    "created_at": "2024-12-27T23:29:05Z",
+    "updated_at": "2024-12-28T23:52:36Z",
+    "categories": [
+      "backend",
+      "devops"
+    ],
+    "tags": [
+      {
+        "id": 68,
+        "name": "Docker"
+      },
+      {
+        "id": 83,
+        "name": "Tutorial"
+      },
+      {
+        "id": 84,
+        "name": "Docker Basics"
+      },
+      {
+        "id": 85,
+        "name": "Golang"
+      },
+      {
+        "id": 86,
+        "name": "Containerization"
+      },
+      {
+        "id": 87,
+        "name": "Docker CLI"
+      },
+      {
+        "id": 88,
+        "name": "Software Development"
+      },
+      {
+        "id": 89,
+        "name": "Fun!"
+      }
+    ],
+    "images": []
+  },
+  {
+    "title": "Setup AWS S3 for Rails",
+    "slug": "setup-aws-s3-for-rails",
+    "content": "When it comes to using S3 with Rails, a quick Google search can line up lots of awesome resources and posts that discuss the process in full. I wanted to add to this list and highlight navigating S3 for the typical Rails configuration.\r\n\r\n### So let’s dive in!\r\n\r\nMake sure you’re logged in to your AWS Console and are in a region you’d prefer. I use `us-west-1`, but any should do! Just remember which one you pick because sometimes the AWS Console will default back to `us-east-1` and leave you panicked about why all your AWS services disappeared! 🙉\r\n\r\n![aws-s3-select-region.png]\r\n\r\n## AWS Setup\r\n\r\nBefore we make our bucket, you’ll need a user with permissions set up first. Navigate to the IAM dashboard and then to the Users section. From here click **Create user**. At the time of writing this (2025), the process seems mostly unchanged except that **Access Keys** aren’t auto-generated at creation anymore for security reasons.\r\n\r\n### IAM: Create a User with the S3 Policy\r\n\r\n1. Add a User name.\r\n2. Attach the `AmazonS3FullAccess` policy.\r\n    1. You can select Attach policies directly and type `s3` into the search since there are **A LOT** of policies you can attach 🫣 This will allow us to keep the S3 bucket completely private and provide access to just this user.\r\n    \r\n    ![aws-s3-attach-policies.png]\r\n    \r\n3. Review and create. Nothing special here, just click **Create user**.\r\n4. You’ll be redirected back to the Users page, from here click on your new User.\r\n5. In the **Summary** section click **Create access key** to generate credentials for your User.\r\n6. Select **Local code**. Again, a lot of options here! But because we will be encrypting these in Rails, they hopefully won’t need to be rotated! Don’t forget to check the **Confirmation** box.\r\n7. Add a Description tag if you want. You could call it `s3-access` if ya want!\r\n8. Now you’ve got some credentials! You can either copy the values or download the `.csv`.\r\n    \r\n    > **🧩 Note:** This is your **only opportunity** to save or copy these keys, make sure you grab em. If you don’t, or you lose them, you have to make a new set!\r\n    > \r\n\r\n### S3: Create your S3 bucket\r\n\r\nIt’s bucket time! 🪣 BUCKET TIME!!! 🪣🪣🪣🪣!!!\r\n\r\n![BUCKET TIME!](https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExMHF2NzVnMGhydXZ1Ym93MmNvemdpc3MzMzl3MDdkeWV6YnU3cnc2cyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/10cg0JVhlDPH9K/giphy.gif)\r\n\r\nNavigate to the **S3** dashboard and click **Create bucket**. Creating a bucket for this use case is literally one step: Add a name (and preferably something unique/specific. Maybe not `my-bucket`) all the other options are good to go as their defaults. I know it may be overkill, but I like to use a [Passphrase generator](https://www.keepersecurity.com/features/passphrase-generator/) to make an extra-long name for the bucket, which requires minimal inspiration when thinking of a name. If you use the one I linked, uncheck **Capitals** as all **S3** names need to be lowercase.\r\n\r\n- **Object Ownership:** ACLs disabled (default)\r\n- **Block Public Access settings for this bucket:** Block *all* public access (default)\r\n- **Bucket Versioning:** Disabled (default)\r\n- **Default encryption:** Server-side encryption with Amazon S3 managed keys (SSE-S3) (default)\r\n- **Bucket Key:** Enabled (default)\r\n\r\n### Rails: Configure for Direct S3 Uploads\r\n\r\nTo start, in your Rails app, we need to initialize `ActiveStorage`. This will put together all the pieces needed for image attachment & upload. More info in the [docs](https://edgeguides.rubyonrails.org/active_storage_overview.html#setup).\r\n\r\n```bash\r\nrails active_storage:install\r\nrails db:migrate\r\n```\r\n\r\nNow is a good time to install the required AWS S3 SDK as well. It's the library that allows `ActiveStorage` to \"just work\" out of the box with S3 by enabling Rails to communicate with S3 for uploading, downloading, and managing files. Neat-o!  \r\n\r\n```yaml\r\nbundle add aws-sdk-s3\r\n```\r\n\r\nBefore getting to associating attachments and images in the Model of your choice, let's add our **IAM User credentials**. We will use [Rails encrypted credentials](https://webcrunch.com/posts/the-complete-guide-to-ruby-on-rails-encrypted-credentials). In the command, I have my IDE alias for VSCode passed to the `EDITOR` variable, but you can add yours in its place.\r\n\r\n```bash\r\n'EDITOR=\"code --wait\" rails credentials:edit'\r\n```\r\n\r\nIn the `credentials.yml` it opened, we can fill in our secrets and some other related variables in this format and close the file to save and encrypt.\r\n\r\n```yaml\r\naws:\r\n  access_key_id: <Your access key>\r\n  secret_access_key: <Your secret access key>\r\n  bucket_name: <Your bucket name>\r\n  region: <Your region>\r\n```\r\n\r\nNow in our `config/storage.yml`, we can declare our S3 credentials for `ActiveStorage`. And I gotta say, Rails encrypted credentials are nice vs. dealing with a `.env` file! ⭐️ Those secrets are an easy call away.\r\n\r\n```yaml\r\namazon:\r\n  service: S3\r\n  access_key_id: <%= Rails.application.credentials.dig(:aws, :access_key_id) %>\r\n  secret_access_key: <%= Rails.application.credentials.dig(:aws, :secret_access_key) %>\r\n  region: <%= Rails.application.credentials.dig(:aws, :region) %>\r\n  bucket: <%= Rails.application.credentials.dig(:aws, :bucket_name) %>\r\n```\r\n\r\nOne more step. In the environment config files for Rails, we need to point `ActiveStorage` towards AWS instead. You can point `development` towards AWS too to test out uploads.\r\n\r\nIn your `config/environments/production.rb` and `config/environments/development.rb` (if you’d like to test it out locally) change the service from `:local` to `:amazon`\r\n\r\n```ruby\r\nconfig.active_storage.service = :amazon\r\n```\r\n\r\nNow we are ready to get photos uploaded however you might like! There are lots of ways to do [this](https://edgeguides.rubyonrails.org/active_storage_overview.html#attaching-files-to-records), have at thee!\r\n\r\n![You earned it!](https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExMm4xdXVsemhsZjRlNGM4OTg2cndqNGt4eHcxNGZmejU1cHB5MmR0ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/hs7Pvg2O3dFqliXKAl/giphy.gif)\r\n\r\n#### Thanks for reading, remember to commit early and often! 🏁",
+    "status": "published",
+    "created_at": "2025-01-06T22:55:52Z",
+    "updated_at": "2025-01-06T23:29:57Z",
+    "categories": [
+      "fullstack",
+      "devops"
+    ],
+    "tags": [
+      {
+        "id": 93,
+        "name": "Ruby on Rails"
+      },
+      {
+        "id": 94,
+        "name": "AWS"
+      },
+      {
+        "id": 95,
+        "name": "S3"
+      },
+      {
+        "id": 96,
+        "name": "ActiveStorage"
+      },
+      {
+        "id": 97,
+        "name": "IAM"
+      },
+      {
+        "id": 83,
+        "name": "Tutorial"
+      }
+    ],
+    "images": [
+      {
+        "filename": "aws-s3-attach-policies.png",
+        "key": "enu5yvspw3zeerlx6sw6fg7glm4t",
+        "content_type": "image/png"
+      },
+      {
+        "filename": "aws-s3-select-region.png",
+        "key": "84vxl1krnojtpscnus7izyoj9clc",
+        "content_type": "image/png"
+      }
+    ]
+  },
+  {
+    "title": "AWS S3 Photo Embedding in Rails",
+    "slug": "integrating-aws-s3-for-photo-embedding-in-rails",
+    "content": "When I started this blog, I knew embedding photos and a serverless file upload solution (likely S3) for screenshots and custom photos was a feature I definitely needed. And two months ago at the [Boulder Ruby Meetup](https://lu.ma/boulder-ruby), [Kyle Brackman](https://www.linkedin.com/in/kyle-brackman/) gave an excellent talk on using [S3 in Rails](https://youtu.be/xK7AzMV0E2M?si=ftG3UhkuynaJH7EC), which piqued my interest and pointed me in the right direction.\r\n\r\nIn this post, I'll cover:\r\n\r\n1. **Why Serverless, why S3?**\r\n2. **Design**\r\n3. **Implementation**\r\n\r\n# Why Serverless, Why S3?\r\n\r\n---\r\n\r\nServerless means you, the developer, don't have to worry about server management. It's a pay-as-you-go cloud service, so you can focus on the fun stuff, like app building. While my small blog uploads could be hosted server-side, I thought implementing S3 would be a great learning opportunity to gain hands-on experience with an industry-standard tool and avoid server-side rendering for static content.\r\n\r\n**S3** is surprisingly simple to integrate with Rails, even for small apps. Again, while server-side rendering would work well enough for my low-scale blog, solutions like S3 become essential when scaling to millions of users with big-boy companies like YouTube or Twitter.\r\n\r\n> 🔦 Side note: The growing [Anti Cloud movement](https://world.hey.com/dhh/our-cloud-exit-savings-will-now-top-ten-million-over-five-years-c7d9b5bd) in late 2024 is fascinating and I understand that there are reasons to not lock into **S3**. Still, the value of gaining experience with widely used tools like **S3** can't be overstated.\r\n> \r\n\r\n# Design\r\n\r\n---\r\n\r\nThe way I designed this blog was ***without*** a [WYSIWYG](https://en.wikipedia.org/wiki/WYSIWYG) editor. I do almost all my writing in Notion and implementing a WYSIWYG editor in Rails didn’t feel as rewarding. I wanted to go deeper, ya know? Also, I did consider `ActionText`, but it doesn't appear to support code blocks but rather rich text content (a lighter-weight MD solution) based on the [Trix](https://trix-editor.org/) editor. And even though there were some other JavaScript editors that did, they weren’t well maintained. The last thing I wanted to do was get to this point in the build, have some abstracted problem with the editor, check the repo, and see an untouched open PR or Issue about it from a year ago. Plus, Rails has a wonderful [Markdown](https://en.wikipedia.org/wiki/Markdown) to HTML renderer called [Redcarpet](https://github.com/vmg/redcarpet) that I will be hyping up later in this post!\r\n\r\n> **👨‍💻 Current Davis:** I just googled **JS WYSIWYG editors** and found one called called [Quill](https://quilljs.com/) that looks pretty awesome. I still like the current design choice, it’s taught me a lot. But perhaps if I migrate the Frontend to a separate JS app, I’ll give Quill a shot!\r\n> \r\n\r\nThe final decision for the design was settled, `post.content` would be a simple MD string that I would render through a custom [Redcarpet](https://github.com/vmg/redcarpet)/[Rouge](https://github.com/rouge-ruby/rouge) method. I will talk about wrapping Rouge into Redcarpet in another post and using it for code block syntax highlighting. It's awesome! Below is a snapshot of what the `post.content` string looks like.\r\n\r\n![aws-s3-post-content.png]\r\n\r\nBack to photo embedding! In Redcarpet, photos can be embedded with **standard MD syntax**: `![Alt text here](<https://www.example-picture.com/example>)` and uploaded through `ActiveStorage` to **S3**! This takes some basic setup and if you’re curious about that, check out this [blog post where I walk through the process](https://dw-blog-v3.fly.dev/posts/setup-aws-s3-for-rails).\r\n\r\n\r\n## The Problem\r\n\r\nFor images already hosted somewhere on the web, Redcarpet has got it covered. For the images I want to upload for Posts, I had an interesting problem to solve. The Post create/edit text area is just a plain text area and the Post content is just a large MD string. This means I don’t have the S3 URL until that upload takes place.\r\n\r\n#### So how do I reference a photo not immediately uploaded to S3 without a URL..?\r\n\r\n![idk](https://media.giphy.com/media/xT0BKmtQGLbumr5RCM/giphy.gif?cid=ecf05e476r2lah5rlkleftcb7unz5j77jp15zi6bmfip89t4&ep=v1_gifs_related&rid=giphy.gif&ct=g)\r\n\r\n## The Solution\r\n\r\nAs long as I keep file names unique, I can use them as placeholders in my posts like this: `![its-my-photo-1.png]`! But we still need to give S3 time to upload ***AND*** somehow replace the placeholder with the URL for that process. So by extending Redcarpet (something they [encourage](https://github.com/vmg/redcarpet?tab=readme-ov-file#and-you-can-even-cook-your-own) you to do), we can clear this hurdle!\r\n\r\nTypically when you haven’t extended Redcarpet, you just call it’s `markdown` method in your view and pass it the Markdown content like this: `<%= markdown(content) %>` but in order to extract the filename from an otherwise lengthy S3 URL, we can extend the `markdown` render method with this custom banger:\r\n\r\n`app/helpers/application_helper.rb`\r\n\r\n```ruby\r\ndef markdown(content)\r\n  renderer = HTMLWithRouge.new(hard_wrap: true)\r\n  options = {\r\n    fenced_code_blocks: true,\r\n    tables: true,\r\n    autolink: true,\r\n    strikethrough: true,\r\n    footnotes: true,\r\n    superscript: true,\r\n    underline: true,\r\n    highlight: true,\r\n    quote: true\r\n }\r\n  Redcarpet::Markdown.new(renderer, options).render(content).html_safe\r\nend\r\n\r\ndef render_post_content(post)\r\n  text = post.content.dup\r\n\r\n post.images.each do |image|\r\n    filename = image.blob.filename.to_s\r\n    pattern = /!\\\\[#{Regexp.escape(filename)}\\\\]/i\r\n    if text.match?(pattern)\r\n      replacement = %(\r\n      <div class=\"post-content-image-wrapper\">\r\n        <img\r\n        src=\"#{url_for(image)}\"\r\n        alt=\"#{filename}\"\r\n        class=\"post-content-image\"\r\n        data-action=\"click->lightbox#open\"\r\n        data-controller=\"lightbox\"\r\n        />\r\n      </div>\r\n      ).strip\r\n      text.gsub!(pattern, replacement)\r\n    end\r\n  end\r\n\r\n  markdown(text)\r\nend\r\n```\r\n\r\nWe need to replace placeholders in the `post.content` with the corresponding S3 URL formatted as an `<img>`. \r\n\r\n1. Firstly, we dupe the actual `post.content` to make sure we don’t mutate the original data. \r\n2. Then for each associated image, we get the `filename`\r\n3. Define a Regex pattern to match our placeholder `![filename]`\r\n4. Sub it for a custom HTML block containing the `<img>` block with the S3 URL\r\n5. Finally, after all that, we render the enter markdown content string and can call it in the view with: `<%= render_post_content(@post) %>`!\r\n\r\n## (+) Add Photos\r\n\r\nWithin the posts form, we can use methods within `ActiveStorage` for file uploading. Rails makes this very easy per usual!\r\n\r\n`app/views/admin/posts/_form.html.erb`\r\n\r\n```erb\r\n <%= form.label :images, \"Upload Images\", class: \"add-post-form__label\" %>\r\n <%= form.file_field :images, multiple: true, direct_upload: true, class: \"add-post-form__file-upload-input\" %>\r\n```\r\n\r\nThe most important line here is the `form.file_field` which directs uploads to the `post.images` attribute. Also, notable:\r\n\r\n- `multiple: true`: Allows the user to select and upload multiple files at once.\r\n- `direct_upload: true`: Integrates with `ActiveStorage` direct upload feature, enabling files to be uploaded directly to S3 without passing through the Rails server!\r\n\r\n![aws-s3-file-upload-field.png]\r\n\r\nController logic is relatively indifferent from other creation logic\r\n\r\n`app/controllers/admin/posts_controller.rb`\r\n\r\n```ruby\r\ndef create\r\n  @post = Post.new(post_params)\r\n  @post.user = current_user\r\n\r\n  if @post.save\r\n    redirect_to admin_posts_path, notice: \"Post created.\"\r\n  else\r\n    render :new, status: :unprocessable_entity\r\n  end\r\nend\r\n```\r\n\r\nAnd finally within the model, all we have is one simple line!\r\n\r\n`app/models/post.rb`\r\n\r\n```ruby\r\nhas_many_attached :images, dependent: :purge_later\r\n```\r\n\r\nNotably, `dependent: :purge_later` is a callback similar to `dependent: :destroy`. However, it does photo removal in the background rather than immediately.\r\n\r\n## (-) Delete Photos\r\n\r\nNow when it comes to removing photos, initially I hadn’t considered the behavior of resubmitting a post form for updating when there are photos *ALREADY* uploaded. It’s a rather large oversight on my part, can you spot the issue??\r\n\r\n`app/controllers/admin/posts_controller.rb`\r\n\r\n```ruby\r\ndef update\r\n  @post.assign_attributes(post_params) # 👀 Do you see it?!\r\n\r\n  if @post.save\r\n    redirect_to admin_posts_path, notice: \"Post updated.\"\r\n  else\r\n    render :edit, status: :unprocessable_entity\r\n  end\r\nend\r\n```\r\n\r\nNice, you’re correct! We are assigning *ALL* attributes including `:images` which will overwrite the current images at `@post.save` with a blank array effectively deleting any photos we had already uploaded! Oop..\r\n\r\nSo to fix this, we skip assigning the `:images` param directly and then check two things.\r\n\r\n`app/controllers/admin/posts_controller.rb`\r\n\r\n```ruby\r\ndef update\r\n  @post.assign_attributes(post_params.except(:images))\r\n\r\n  if post_params[:images].present?\r\n    @post.images.attach(post_params[:images])\r\n  end\r\n\r\n  if params[:remove_images].present?\r\n    params[:remove_images].each do |blob_id|\r\n      attachment = @post.images.attachments.find_by(blob_id: blob_id)\r\n      attachment&.purge\r\n    end\r\n  end\r\n\r\n  if @post.save\r\n    redirect_to admin_posts_path, notice: \"Post updated.\"\r\n  else\r\n    render :edit, status: :unprocessable_entity\r\n  end\r\nend\r\n```\r\n\r\n1. `post_params[:images].present?`: Checks and attaches new `:images`. `@post.images.attach` is not a clobber action and *will* **append** to the existing array. Nice!\r\n2. `params[:remove_images].present?`: Checks and removes `:images` in the `:remove_images` array with the `.purge` method. We will get to how this is implemented next!\r\n\r\nLet’s get to viewing and removing photos already attached to a post when editing. This is where the `params[:remove_images]` array will come from. We add an additional field to the form with a basic conditional to display only if images exist.\r\n\r\n`app/views/admin/posts/_form.html.erb`\r\n\r\n```erb\r\n<% if @post.images.attached? %>\r\n  <div class=\"add-post-form__field add-post-form__existing-images\">\r\n    <%= form.label :images, \"Existing Images\", class: \"add-post-form__label\" %>\r\n    <% @post.images.each do |img| %>\r\n      <div class=\"existing-image-wrapper\">\r\n        <%= image_tag img, width: 100 %>\r\n        <span class=\"add-post-form__checkbox-label\"><%= img.blob.filename.to_s %></span>\r\n        <label class=\"add-post-form__checkbox-item\">\r\n          <%= check_box_tag \"remove_images[]\", img.blob.id, false, class: \"add-post-form__checkbox\" %>\r\n          <span class=\"add-post-form__checkbox-label\">Remove?</span>\r\n        </label>\r\n      </div>\r\n    <% end %>\r\n  </div>\r\n<% end %>\r\n```\r\n\r\n![aws-s3-existing-files-field.png]\r\n\r\nWe iterate through all the `@post.images` displaying all attached images at a fixed 100px width with a checkbox to add ‘em to the `params[:remove_images]` array and delete them on `@post.save` if we want! Oh and of course we also need to remove or update the placeholder in the editor too.\r\n\r\n##### 💫 That’s it! ⭐️\r\n\r\n# Closing Thoughts\r\n\r\n---\r\n\r\nBuilding this blog has been a rewarding learning experience, especially implementing S3 for serverless file uploads. It reinforced why I love Rails so much, if you think it’s possible to build in Rails, it likely is!\r\n\r\nI hope this post provided some helpful insights or inspiration. A comment section for feedback is on my to-do list, but until then, thanks for reading, and happy coding/uploading!\r\n\r\n![bye](https://media.giphy.com/media/l3q2GD8H7y2lpgFTq/giphy.gif?cid=ecf05e47fntf2ewu9fcibikamylsc5kj0w27lkq372g16l93&ep=v1_gifs_search&rid=giphy.gif&ct=g)\r\n\r\n#### Thanks for reading, remember to commit early and often! 🐒",
+    "status": "published",
+    "created_at": "2025-01-08T20:26:23Z",
+    "updated_at": "2025-01-09T17:37:43Z",
+    "categories": [
+      "frontend",
+      "backend"
+    ],
+    "tags": [
+      {
+        "id": 94,
+        "name": "AWS"
+      },
+      {
+        "id": 95,
+        "name": "S3"
+      },
+      {
+        "id": 99,
+        "name": "Serverless"
+      },
+      {
+        "id": 100,
+        "name": "File Uploads"
+      },
+      {
+        "id": 96,
+        "name": "ActiveStorage"
+      },
+      {
+        "id": 101,
+        "name": "Markdown"
+      },
+      {
+        "id": 102,
+        "name": "Web Development"
+      },
+      {
+        "id": 103,
+        "name": "Redcarpet"
+      },
+      {
+        "id": 93,
+        "name": "Ruby on Rails"
+      }
+    ],
+    "images": [
+      {
+        "filename": "aws-s3-existing-files-field.png",
+        "key": "87hxl8w0as9az9izar5c8uuuhnla",
+        "content_type": "image/png"
+      },
+      {
+        "filename": "aws-s3-file-upload-field.png",
+        "key": "mriw6i1yyeoj7a79hau468v2yvhc",
+        "content_type": "image/png"
+      },
+      {
+        "filename": "aws-s3-post-content.png",
+        "key": "x7vy1egfgndwr75advp7y21lrult",
+        "content_type": "image/png"
+      }
+    ]
+  },
+  {
+    "title": "Album Review: DJ Shadow - The Private Press",
+    "slug": "album-review-dj-shadow-the-private-press",
+    "content": "<iframe style=\"border-radius:12px\" src=\"https://open.spotify.com/embed/album/7x6p4GFg14XIsrycQs4X62?utm_source=generator\" width=\"100%\" height=\"352\" frameBorder=\"0\" allowfullscreen=\"\" allow=\"autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture\" loading=\"lazy\"></iframe>\r\n\r\nWe need to talk about [*DJ Shadow’s*](https://open.spotify.com/artist/5CE2IfdYZEQGIDsfiRm8SI?si=10abdae594534541) - [*The Private Press*](https://open.spotify.com/album/2F3lwYZYeUImbNlGHXRj0L?si=-f3r2eTHRiKtum6t6rfMzA)! This is his second album and so far, I’ve come back to it many times throughout my life. I recall this being an album that a friend put on my iPod back in middle school (2006-ish) along with [*Endtroducing..…*](https://open.spotify.com/album/4tUVkNYSFrrEqqrxBQW9PN?si=2XCUzm3jT_uqqw0jvTC2vA) and it started to make it’s way into the monthly rotation.\r\n\r\nSince then, it’s become one of those albums you forget and then ecstatically rediscover every couple of years. When I was young, all music was fair game, and I explored without much reflection as one does. I hadn’t really discovered my taste yet. As I’ve grown older, I find myself revisiting albums like this and appreciating just how exceptional they are. I know I’m biased haha but I believe there is some science to back up this [phenomenon](https://en.wikipedia.org/wiki/This_Is_Your_Brain_on_Music).\r\n\r\n# The Mix\r\n---\r\n\r\nIf you didn’t know, *DJ Shadow* is one of many legendary producers with a mad passion for crate digging. It sincerely reflects in his music. If you think about it, it’s much less work to use a good sample than trying to doctor up a crappy one (speaking from experience). But, as you can see in the video below, it's not a simple process digging through records to find those good samples.\r\n\r\n<iframe class=\"be-responsive-youtoob\" src=\"https://www.youtube.com/embed/a311ylfbC54?si=uvdbhlc_6Beh-9IC\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\r\n\r\nSo what we have here in this wonderful collection of tracks is a very defined (and well-sampled) hip-hop-driven drumming foundation poached from god knows where! You’ll be bobbing your head to the beat. AND! It’s very original but there are some classic breaks mixed in. Maaaan it’s tasty!\r\n\r\n# The Source Material\r\n---\r\n\r\nNow we can go deeper since we’ve already established that the drum sampling is above average. In my opinion, it seems *DJ Shadow* isn’t just thinking outside the box here, he built his own box. Starting from the top, we get a fun intro from *Letters From Home* and then jump right in to set the mood/tone of the album with *Fixed Income*. \r\n\r\nThis track is **so good** and gives you an idea about the song structure to come with a mixture of traditional hip-hop grooves and unique/ethereal/deliberate sample layering. Just like *Fixed Income*, *Shadow* starts the tracks to follow with a groovy melody (or bassline in this case) and then just builds on it slowly crescendoing up and then breaks it down dynamically.\r\n\r\nHe continues to showcase his skill with this more traditional hip-hop vibe until we start to unwind into some very experimental tracks like *Six Days* and finally into my favorite track on the album *Blood On The Motorway*. This track is not something you might expect on a mostly instrumental hip-hop album, but I think that’s why it shines. It’s a journey and tells a story! I’m surprised I haven’t come across it in a film honestly. It’s also a nice way to wind the album down I think. We wrap up with *You Can’t Go Home Again* which I also think would go well in a film. It’s fast and builds dynamically just like we’ve come to expect from *Shadow.*\r\n\r\n<iframe style=\"border-radius:12px\" src=\"https://open.spotify.com/embed/track/6R3RsaUQjvI4uj57UilTpr?utm_source=generator\" width=\"100%\" height=\"152\" frameBorder=\"0\" allowfullscreen=\"\" allow=\"autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture\" loading=\"lazy\"></iframe>\r\n\r\n# Why This Album Earned Its Spot\r\n---\r\n\r\nWhen I get around to making music, and now reflecting on this album as I write this, I think I understand why I like *The Private Press* so much. It has influenced not just what I like musically, but also how I create my music. I absolutely love the depth and detail of some of the samples found throughout and the space they take up!\r\n\r\nIt takes a lot of patience to find samples you can work with. Sometimes a sample just works first try, sometimes it takes some work to blend it in and sometimes you have to just scrap it and find something else entirely. So what I’m getting at is I’m ***really*** impressed with the alchemy and cohesion of these tracks since they are really just an amalgamation of individual samples plucked from records in *Shadow’s* collection. And that’s it really. Nothing else to say really, this album speaks for itself! What a BANGER!",
+    "status": "published",
+    "created_at": "2025-01-13T22:29:42Z",
+    "updated_at": "2025-01-13T22:30:11Z",
+    "categories": [
+      "music"
+    ],
+    "tags": [
+      {
+        "id": 104,
+        "name": "DJ Shadow"
+      },
+      {
+        "id": 105,
+        "name": "Hip Hop"
+      },
+      {
+        "id": 106,
+        "name": "Experimental"
+      },
+      {
+        "id": 107,
+        "name": "Instrumental"
+      },
+      {
+        "id": 108,
+        "name": "Downtempo"
+      }
+    ],
+    "images": []
+  },
+  {
+    "title": "Diving Into C# From Ruby",
+    "slug": "diving-into-c-from-ruby",
+    "content": "I recently landed a full-time Software Engineer role working with C# and .NET, and so far, it’s been fantastic! Transitioning from Ruby and Rails is a learning curve, but I’m really enjoying the deliberate, statically-typed nature of compile-time coding. Who would’ve thought?!\r\n\r\nAs you might guess, in the same way that Ruby has gems, .NET has a package manager called NuGet and provides the same tools & libraries you need for development. However, where the process starts to differ a bit from Ruby is what C# is capable of in terms of class structure and design. All of this, of course, is new to me.\r\n\r\nI want to walk through a simple Class declaration to show the similarities between the language syntax. Also, I'm definitely planning on writing a separate post that discusses the depths of class design specific to C# too, which I'll link here eventually. Fortunately, it’s very easy to get started with C# & .NET with a powerful sandbox IDE called [LINQPad](https://www.linqpad.net/) compatible with both Windows & MacOS! You will also need to install [.NET](https://dotnet.microsoft.com/en-us/download), LINQPad will detect .NET installs but doesn’t install it automatically. \r\n\r\n# Type Safety\r\n\r\n---\r\n\r\nI am a big fan of quantifying topics when learning and before anything, it’s important to touch on the realm of type safety since that’s the first difference we find between Ruby & C#. \r\n\r\nIn C#, type safety is enforced at compile time. This means that when you declare a variable (say, as basic as an `int`), the compiler checks that you only assign values of that type, catching errors before the program even runs. For example, if you try to assign a string to an int, the code won’t compile:\r\n\r\n```csharp\r\nint number = 5; // The type 'int' is set at compile time and cannot change.\r\nnumber = \"hello\"; // CS0029: Cannot implicitly convert type 'int' to 'string'\r\n```\r\n\r\nIn contrast, Ruby checks types at runtime and while Ruby is also strongly typed (meaning you can’t seamlessly mix incompatible types) it only raises errors when the problematic code is executed. Another example is how syntax errors are handled. For instance, many syntax errors in C# are caught before compilation, preventing the program from running until you fix them, whereas in Ruby those same errors only appear when the affected code is executed, hitting ya with a runtime stack trace.\r\n\r\n# Class on Classes\r\n\r\n---\r\n\r\nI want to start with the basic class structure that we can compare between Ruby & C#. The exciting realization is that this basic structure in Ruby is the same in C# with some different semantics! Below is an example of a basic class in C# & Ruby that achieves the same goal: “Playing” and album\r\n\r\n### Basic C# Class\r\n\r\n```csharp\r\npublic class Album\r\n{\r\n    public string Title { get; set; }\r\n    public string Artist { get; set; }\r\n    \r\n\t\tpublic Album(string title, string artist)\r\n\t\t{\r\n\t\t    Title = title;\r\n\t\t    Artist = artist;\r\n\t\t}\r\n\t\t\r\n    public void Play()\r\n    {\r\n        Console.WriteLine($\"Now playing: {Title} by {Artist}\");\r\n    }\r\n}\r\n\r\n// Test\r\nvoid Main()\r\n{\r\n    var album = new Album(title: \"Grace\", artist: \"Jeff Buckley\");\r\n    album.Play();\r\n}\r\n```\r\n\r\n### Basic Ruby Class\r\n\r\n```ruby\r\nclass Album\r\n  attr_accessor :title, :artist\r\n\r\n  def initialize(title, artist)\r\n    @title = title\r\n    @artist = artist\r\n  end\r\n\r\n  def play\r\n    puts \"Now playing: #{@title} by #{@artist}\"\r\n  end\r\nend\r\n\r\n# Test\r\nalbum = Album.new(\"Grace\", \"Jeff Buckley\")\r\nalbum.play\r\n```\r\n\r\n>You can start to draw lines between the two and honestly, in my opinion, Ruby wins out here. There are a couple differences I’d like to specifically note!\r\n\r\n![learnin!](https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExb2dxaWs2ZDd3MGV3dW9kN3NybTduejNzcGxtMmU5M3BmbWM0OGd4biZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/FrqU6wyZWRUQqpISRt/giphy.gif)\r\n\r\n## Property Accessors (Getters and Setters)\r\n\r\n### `C#`\r\n\r\nIn C#, we have properties that encapsulate data by combining a field-like syntax with the benefits of method calls. Properties are conventionally like attributes in Ruby. The syntax below defines two public properties with automatic getters and setters:\r\n\r\n```csharp\r\npublic string Title { get; set; }\r\npublic string Artist { get; set; }\r\n```\r\n\r\nThese properties are public and define both the automatic getter and setter. But just like in Ruby, you can customize a bit further if needed by defining a setter as private:  `public string Title { get; private set; }` or even define a read-only property: `public bool IsReleased { get; }`. You can also expand the property definition for more control with the `get` or `set`.\r\n\r\n### Ruby\r\n\r\nRuby takes a more concise approach with property access using the `attr_accessor` method\r\n\r\n```ruby\r\nattr_accessor :title, :artist\r\n```\r\n\r\nThis one line automatically creates both getter and setter methods for the specified symbols (`:title` and `:artist`). It’s simple and straightforward! You can also use `attr_reader` or `attr_writer` for read-only or write-only attributes respectively, or define custom methods for additional control.\r\n\r\n## Constructor Syntax\r\n\r\n### `C#`\r\n\r\nConstructors in C# are special methods used to initialize new instances of a class just the same as in Ruby. They share the class name and may accept parameters to set up object state at creation:\r\n\r\n```csharp\r\npublic Album(string title, string artist)\r\n{\r\n    Title = title;\r\n    Artist = artist;\r\n}\r\n```\r\n\r\nThis example shows a parameterized constructor for the `Album` class, where incoming values are assigned to the class properties. Remember that read-only property I mentioned above? This is where we would set it: `IsReleased = true`. \r\n\r\n### Ruby\r\n\r\nRuby uses the `initialize` method as its constructor, which is automatically invoked when a new instance is created using the `.new` method. Looks very similar!\r\n\r\n```ruby\r\ndef initialize(title, artist)\r\n  @title = title\r\n  @artist = artist\r\nend\r\n```\r\n\r\nHere, the `initialize` method assigns its parameters to instance variables (denoted with the `@` symbol). Again, it definitely feels more straightforward and intuitive than the C# constructor.\r\n\r\n### Entry Point\r\n\r\n### `C#`\r\n\r\nEvery C# application requires a clearly defined entry point, something I’m getting used to. Usually, the method where execution begins is called `Main`. \r\n\r\n```csharp\r\nvoid Main()\r\n{\r\n    var album = new Album(title: \"Grace\", artist: \"Jeff Buckley\");\r\n    album.Play();\r\n}\r\n```\r\n\r\nHere you can see the `Main` method instantiates the `Album` class and then calls its `Play` method. \r\n\r\n### Ruby\r\n\r\nRuby does not require a formal entry point like C#. When a Ruby script is executed, the interpreter processes the file sequentially from top to bottom.\r\n\r\n```ruby\r\nalbum = Album.new(\"Grace\", \"Jeff Buckley\")\r\nalbum.play\r\n```\r\n\r\nWhatever is called at the bottom (or last) in your file is the de facto entry point. There is no special method required to kick off the program. This is great for smaller applications or scripts where a rigid structure is unnecessary.\r\n\r\n# Wrapping up\r\n\r\n---\r\n\r\nThere are obvious pros and cons to both C# & Ruby and like with any programming language or framework, you use what best suits your situation. In my current role, I’m working with some extremely sophisticated tools built entirely in C#. They require a much more explicit, verbose approach and don’t necessarily need the MVC structure you’d typically find in a web framework like Rails. \r\n\r\nIt’s really awesome to get a chance to build in a language like C# and learn about this approach. Ruby is on the back burner for now, reserved for side projects (like this blog! 🤩), but I will always appreciate the simplicity it carries that allowed me to learn OOP incredibly quickly! I definitely wouldn’t have been able to dive headfirst into C# & .NET without the strong foundation I received from learning Ruby first.",
+    "status": "published",
+    "created_at": "2025-02-18T13:43:37Z",
+    "updated_at": "2025-02-18T13:54:46Z",
+    "categories": [
+      "backend",
+      "personal"
+    ],
+    "tags": [
+      {
+        "id": 109,
+        "name": "C#"
+      },
+      {
+        "id": 110,
+        "name": "DotNET"
+      },
+      {
+        "id": 67,
+        "name": "Ruby"
+      },
+      {
+        "id": 111,
+        "name": "OOP"
+      },
+      {
+        "id": 112,
+        "name": "Class Design"
+      },
+      {
+        "id": 113,
+        "name": "Type Safety"
+      }
+    ],
+    "images": []
+  },
+  {
+    "title": "Regex is fun! I'm being serious",
+    "slug": "regex-is-fun-i-m-being-serious",
+    "content": "Regex is inevitable! Maybe it’s not the tool for everyday use, but I am finding myself reaching for it a lot more than usual lately. There were two main ways I was getting my regex:\r\n\r\n1. For complex regex like emails and password validation, [stackoverflow.com](http://stackoverflow.com) has many posts. \r\n2. For a more specific regex, an LLM usually handles the job.\r\n\r\nAnd that was it! Never really thought about it much more than that because I had moved on to the next task. However, it occurred to me recently that starting to learn it could prove to be an interesting and helpful side quest on my software writing journey! \r\n\r\n### Behold: A side quest! ⚔️\r\n\r\nDuring my normal workday with Playwright .NET RPA, I encounter a lot of situations where I have an ID or number that I need to match to another in the form of strings (since they either come from HTML or JSON). In this particular instance, the number to match came from an API as `“001”`, but in the other system, grabbing records via RPA, it was `“EXT001\"`. I smell a REGEX quest! This was the perfect opportunity, I felt, to learn and effectively start writing my own Regex. \r\n\r\n![](https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExbXd4dGMyeHJtdDVqMncyc20zMHhjYW9jZnU3a3kwMHV2cWlxZDF6cCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ElSNi8FdSB7RS/giphy.gif)\r\n\r\n# The Initial Problem\r\n\r\n---\r\n\r\nThe task is straightforward: extract the number `'001'` from `'EXT001'` and `'100'` from `'TRN100'`.  But to play it safe, I spent some time working through [RegexOne](https://regexone.com/)’s interactive lessons to understand the syntax and patterning. Then I started to experiment on https://regex101.com/ (which I highly recommend, it’s great):\r\n\r\n- For 'EXT001', I settled on `@“^EXT(\\d+)$”`.\r\n- For 'TRN100', I similarly settled on `@“^TRN(\\d+)$”`.\r\n\r\nThese patterns are great, and here’s how they work:\r\n\r\n- `^EXT` or `^TRN`: Matches the literal string `'EXT'` or `'TRN'` at the start.\r\n- `(\\d+)`: Captures one or infinite digits into a group.\r\n- `$`: Ensures the pattern matches the entire string.\r\n\r\nThese patterns reliably extract `'001'` or `‘111’` or `‘123’` etc. Great, time to turn in the quest, right? …right? Why are you shaking your head? 🥲\r\n\r\n## Curveball: The Side Quest Continues\r\n\r\nJust when I thought I had it figured out and got it deployed in production: \r\n\r\n#### `“EXTINT-001”` joined the chat...\r\n\r\n \r\n\r\n![](https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbTA5bmllc3NqeHpxbzl4bzB4eHdhdnRlOG1xNHRtaWtjOGtna2h3diZlcD12MV9naWZzX3NlYXJjaCZjdD1n/LyJ6KPlrFdKnK/giphy.gif)\r\n\r\nSuper cool! Let’s get this bread!! Now, I needed to extract `'INT-001'`, but also STILL `'001'`. And `@“^EXT(\\d+)$”` was not gonna cut it for the new `'INT-'` part. \r\n\r\n## First Attempt: Missing the Mark\r\n\r\n```csharp\r\n@“^EXT(?:[A-Z]{3}-)?(\\d+)$”\r\n```\r\n\r\nThis was my first attempt to handle `'EXTINT-001'`. This pattern has some new stuff in it, I was experimenting with from [regex101.com](http://regex101.com) like:\r\n\r\n- `{}`: Let's you define the absolute count of chars or a range. Ex. `{3,6}`\r\n- `(?:)?`: A non-capturing group that optionally matches but does not group.\r\n\r\nNeat! But it doesn’t work. Why? \r\n\r\nThis pattern only captures `'001'` from `'EXTINT-001'`,  and excludes the `'INT-'` part, because the capturing group only included the digits. I needed the entire `'INT-001'` in one group. Whack.\r\n\r\n## Second Attempt: No dice\r\n\r\n```csharp\r\n@“^EXT(?:([A-Z]{3}-\\d{3})|\\d{3})$”\r\n```\r\n\r\nMy next attempt. This pattern uses the alternation operator to match either `'INT-001'` or `'001'`:\r\n\r\n- `([A-Z]{3}-\\d{3})`: Captures three letters, a hyphen, and three digits.\r\n- `|\\d{3}`: Alternatively matches three digits.\r\n\r\nThis worked for `'EXTINT-001'`, capturing `'INT-001'`, but I forgot about the original `‘001’` for `'EXT001'` because it required exactly three digits or the `'INT-'` structure. Since `'EXT001'` could have a variable number of digits, this pattern was too restrictive.\r\n\r\n## Third Attempt: Getting Closer\r\n\r\n```csharp\r\n@“^EXT((?:[A-Z]{3}-)?(\\d+))$”\r\n```\r\n\r\nThird time's a charm, sometimes. This pattern was closer to the solution:\r\n\r\n- `(?:[A-Z]{3}-)?`: Optionally matches three letters and a hyphen.\r\n- `(\\d+)`: Captures the digits.\r\n- The outer `()`: Captures the entire group, including the optional `'INT-'`.\r\n\r\nThis pattern worked but created two capturing groups which created unecessary complexityyyy: one for `'INT-001'` and another for `'001'`. I wanted a single group that captured the entire desired output, whether it was `'001'` or `'INT-001'`, so I could grab the value like you see in the example below.\r\n\r\n### Ex.\r\n\r\n```csharp\r\nvar matches = Regex.Match(rpa_obj.CMM_CODE, @”^EXT((?:[A-Z]{3}-)?(\\d+))$”)\r\nvar num = matches.Groups[1].Value\r\n```\r\n\r\n## Final Solution: Let’s goooo\r\n\r\n```csharp\r\n@“^EXT((?:[A-Z]{3}(?:[-])?)?\\d+)$”\r\n```\r\n\r\nAfter several iterations and extensive testing on [regex101.com](https://regex101.com/), we made it y’all! The final pattern! It successfully handles both `'EXT001'` and `'EXTINT-001'` and even `‘EXTINT001’`:\r\n\r\n- `^EXT`: Matches the literal 'EXT' at the start.\r\n- `(`: Starts a capturing group for the desired output.\r\n- `(?:`: Starts a non-capturing group.\r\n    - `[A-Z]{3}`: Matches exactly three uppercase letters (e.g., 'INT').\r\n    - `(?:[-])?`: Optionally matches a hyphen.\r\n- `)?`: Makes the entire non-capturing group optional.\r\n- `\\d+`: Matches one or infinite digits.\r\n- `)`: Ends the capturing group.\r\n- `$`: Ensures the pattern matches the entire string.\r\n\r\n# Testing the Pattern\r\n\r\n---\r\n\r\nAgain, to verify the pattern, I used [regex101.com](https://regex101.com/), and here’s how it performed:\r\n\r\n| Input | Captured Group | Expected Output | Match? |\r\n| --- | --- | --- | --- |\r\n| EXT001 | 001 | 001 | Yes |\r\n| TRN100 | 100 | 100 | Yes |\r\n| EXTINT-001 | INT-001 | INT-001 | Yes |\r\n| EXTINT001 | INT001 | INT001 | Yes |\r\n\r\nThe trick was realizing that the digits were ALWAYS present, just like the `‘EXT’`. The other aspects are optional, and as such, non-capturing groups are perfect. Now watch something like this pop up in prod next lol\r\n\r\n### `“EXTINTZZZ-4-1.OK”`\r\n\r\n![](https://media.giphy.com/media/ysoK6qc1xpNxm/giphy.gif?cid=ecf05e4743d8nomy6pwppgh8r1wyfupfjij90je4m1u02lnz&ep=v1_gifs_search&rid=giphy.gif&ct=g)\r\n\r\n## Lessons Learned\r\n\r\nThis was a great side quest, I’m really happy with the new bits I learned regarding regex in .NET:\r\n\r\n1. **Optional Groups**: The `?` quantifier makes a group optional, as seen in `(?:[A-Z]{3}(?:[-])?)?`.\r\n2. **Non-Capturing Groups**: Using `(?:...)` ensures that parts of the pattern aren’t included in the captured output, keeping the result you want clean.\r\n3. **Testing is Crucial**: Tools like [regex101.com](https://regex101.com/) are essential for debugging outside your code and understanding how patterns behave.\r\n4. **Avoiding The Give-Up-and-Ask-ChatGPT Approach**: This took me multiple attempts to get right. Each failed pattern taught me something new, but I kept experimenting, and you can too!\r\n\r\n## Resources\r\n\r\n- [RegexOne](https://regexone.com/): Interactive lessons for learning regex basics.\r\n- [regex101.com](https://regex101.com/): A powerful tool for testing and debugging regex patterns.\r\n- [Microsoft Learn: Grouping Constructs in Regular Expressions](https://learn.microsoft.com/en-us/dotnet/standard/base-types/grouping-constructs-in-regular-expressions): Official documentation for .NET regex features.\r\n\r\n#### Remember to commit early and often, see ya next time! 🤙",
+    "status": "published",
+    "created_at": "2025-05-21T22:03:00Z",
+    "updated_at": "2025-05-21T22:12:40Z",
+    "categories": [
+      "backend"
+    ],
+    "tags": [
+      {
+        "id": 114,
+        "name": "Regex"
+      },
+      {
+        "id": 109,
+        "name": "C#"
+      },
+      {
+        "id": 110,
+        "name": "DotNET"
+      },
+      {
+        "id": 83,
+        "name": "Tutorial"
+      }
+    ],
+    "images": []
+  },
+  {
+    "title": "Python's collections.Counter",
+    "slug": "python-s-collections-counter",
+    "content": "# Finally Diving into DS & A\r\n\r\n---\r\n\r\nI’ve been working through the [Structy.net](https://structy.net/) course recently to gain a deeper understanding of Data Structures & Algorithms (as the aspiring Software Engineer does). The course is great, and Alvin is a terrific teacher! The lessons are slow, methodical, and visual, which I appreciate. I’m also already finding myself thinking of ways to implement some of the concepts I’m learning into my code at work. Pretty neat.\r\n\r\nThe reason I felt compelled to write this post was because of some interesting behavior in the execution times I observed while solving the `most_frequent_char` problem. Specifically, I noticed that Python’s `collections.Counter` was slightly faster than my custom code for counting letter frequencies. This, of course, led me down a rabbit hole, including a [Reddit thread](https://www.reddit.com/r/leetcode/comments/wy506t/why_is_python_collectionscounter_so_much_faster/) that highlighted this observation. Python is written in C, and when you use something like `collections.Counter`  you can see a slightly speedier result than when writing out a counter Hash yourself. There is a bit of back and forth about what `Counter` is using, but it appears to be directly [calling](https://github.com/python/cpython/blob/b7dff8563828b486b27e8373b9171b1136473308/Lib/collections/__init__.py#L540) the C function `_count_elements`. And as the user ***tiedyedvortex*** commented in that Reddit post:\r\n\r\n![reddit-person-says-use-counter.png]\r\n\r\n> **Disclaimer** 🚨: When I say speedier, we are talking `0.02s` compared to `0.07s` from my contrived testing in a small domain. This isn’t even noticable in most cases and I’m purely interested in the min-max mentality of what is under the hood when Python is running. Turns out it’s C (which I didn’t know). This is purely for discovery, not silly over-optimization. It’s just interesting!\r\n> \r\n\r\n## Slow(er) Custom Code\r\n\r\nHere was my initial implementation of the `most_frequent_char` function:\r\n\r\n```python\r\ndef most_frequent_char(s):\r\n    count = {}\r\n    for char in s:\r\n        if char not in count:\r\n            count[char] = 0\r\n        count[char] += 1\r\n\r\n    most = None\r\n    for char in s:\r\n        if most is None or count[char] > count[most]:\r\n            most = char\r\n\r\n    return most\r\n```\r\n\r\nWe initialize our tally object and then iterate through the string:\r\n\r\n1. Creating a dictionary to count the frequency of each character in the string `s`.\r\n2. Iterating through the string again to find the character with the highest count.\r\n\r\nWhile this implementation is fine, when benchmarked, it's slower than using Python’s built-in `collections.Counter` and I’ll get into more detail below.\r\n\r\n# Using collections.Counter\r\n\r\n---\r\n\r\nIn addition to an execution speed boost, using `collections.Counter` simplifies the code as well. Because `collections.Counter` is a subclass of Python’s built-in `dict` and is specifically designed for [counting hashable objects](https://docs.python.org/3/library/collections.html#collections.Counter), it’s a super clean and efficient way to count elements in an iterable, such as a string.\r\n\r\n```python\r\nfrom collections import Counter\r\n\r\ndef most_frequent_char(s):\r\n    return Counter(s).most_common(1)[0][0]\r\n```\r\n\r\n## Testing collections.Counter\r\n\r\nHere’s where we can actually set up a test to see all the hype around saving milliseconds lol. Below is a basic test to see some of the different ways `collections.Counter` takes first place against a manual Hash map.\r\n\r\n#### Most Frequent Char\r\n\r\n```python\r\nfrom collections import Counter\r\nimport time\r\nimport random\r\nimport string\r\n\r\ndef custom_most_frequent_char(s):\r\n    count = {}\r\n    for char in s:\r\n        if char not in count:\r\n            count[char] = 0\r\n        count[char] += 1\r\n    \r\n    most = None\r\n    for char in s:\r\n        if most is None or count[char] > count[most]:\r\n            most = char\r\n    \r\n    return most\r\n\r\ndef counter_most_frequent_char(s):\r\n    return Counter(s).most_common(1)[0][0]\r\n\r\ndef run_test(test_name, input_string):\r\n    print(f\"\\n{test_name}\")\r\n    \r\n    start = time.time()\r\n    result_custom = custom_most_frequent_char(input_string)\r\n    custom_time = time.time() - start\r\n    print(f\"Custom implementation: Result = {result_custom}, Time = {custom_time:.8f} seconds\")\r\n    \r\n    start = time.time()\r\n    result_counter = counter_most_frequent_char(input_string)\r\n    counter_time = time.time() - start\r\n    print(f\"Counter implementation: Result = {result_counter}, Time = {counter_time:.8f} seconds\")\r\n\r\n# Test Case 1: Uniform distribution (random characters)\r\nrandom.seed(42)\r\nuniform_string = ''.join(random.choices(string.ascii_lowercase, k=1000000))\r\nrun_test(\"Test 1: Uniform distribution (random lowercase letters)\", uniform_string)\r\n\r\n# Test Case 2: Skewed distribution (mostly 'a' with some other characters)\r\nskewed_string = 'a' * 900000 + ''.join(random.choices(string.ascii_lowercase, k=100000))\r\nrun_test(\"Test 2: Skewed distribution (90% 'a')\", skewed_string)\r\n\r\n# Test Case 3: Single character (all 'x')\r\nsingle_char_string = 'x' * 1000000\r\nrun_test(\"Test 3: Single character (all 'x')\", single_char_string)\r\n\r\n# Test Case 4: Mixed case with spaces (simulating text)\r\nmixed_string = ''.join(random.choices(string.ascii_letters + ' ', k=1000000))\r\nrun_test(\"Test 4: Mixed case with spaces\", mixed_string)\r\n```\r\n\r\n#### Output\r\n\r\nMileage may vary. Here’s what I got when running on my M1\r\n\r\n```nocopy\r\n❯ python py/most_freq_char.py\r\n\r\nTest 1: Uniform distribution (random lowercase letters)\r\nCustom implementation: Result = q, Time = 0.07745409 seconds\r\nCounter implementation: Result = q, Time = 0.03135109 seconds\r\n\r\nTest 2: Skewed distribution (90% 'a')\r\nCustom implementation: Result = a, Time = 0.07405376 seconds\r\nCounter implementation: Result = a, Time = 0.02743888 seconds\r\n\r\nTest 3: Single character (all 'x')\r\nCustom implementation: Result = x, Time = 0.07211709 seconds\r\nCounter implementation: Result = x, Time = 0.02716064 seconds\r\n\r\nTest 4: Mixed case with spaces\r\nCustom implementation: Result = P, Time = 0.08189106 seconds\r\nCounter implementation: Result = P, Time = 0.03045082 seconds\r\n```\r\n\r\nAnd there you have it. It is \"faster\", but again, this is not something that's going to make or break your code. It's cool to see the actual numbers, but using `collections.Counter` is more about the cleaner solution it provides rather than the \"speed boost\"!\r\n\r\n# Wrapping Up\r\n\r\n---\r\n\r\n| Aspect | Custom Implementation | collections.Counter |\r\n| --- | --- | --- |\r\n| **Language** | Python (interpreted) | C (compiled) |\r\n| **Counting Method** | Manual loop with dictionary updates | Optimized `_count_elements` C function |\r\n| **Method Lookups** | Repeated Python-level lookups (e.g., in, get) | Minimal, handled in C |\r\n| **Code Complexity** | More lines, explicit loops | Concise, single method call |\r\n\r\nThe performance difference between `collections.Counter` and my custom implementation comes down to how `Counter` is implemented under the hood. A lot of the heavy lifting has already been done in Python to accommodate developer needs when it comes to these kinds of data structures. I would say this was a worthwhile detour. I learned a bit more about Python, including that it is C-based. As I keep progressing in my DS&A journey, I’m even more excited to keep exploring Python’s standard library and community veterans’ insights to write better, more-informed code.\r\n\r\n#### Remember to commit early and often, see ya next time! 🏁",
+    "status": "published",
+    "created_at": "2025-07-14T22:37:40Z",
+    "updated_at": "2025-07-25T16:39:37Z",
+    "categories": [
+      "backend",
+      "personal"
+    ],
+    "tags": [
+      {
+        "id": 115,
+        "name": "Python"
+      },
+      {
+        "id": 116,
+        "name": "C"
+      },
+      {
+        "id": 117,
+        "name": "Data Structures"
+      },
+      {
+        "id": 118,
+        "name": "Algorithms"
+      },
+      {
+        "id": 119,
+        "name": "Collections Counter"
+      },
+      {
+        "id": 120,
+        "name": "Performance"
+      }
+    ],
+    "images": [
+      {
+        "filename": "reddit-person-says-use-counter.png",
+        "key": "uz49012t8rkcl6658glt22lw5nyu",
+        "content_type": "image/png"
+      }
+    ]
+  },
+  {
+    "title": "A Simple C# Class on Base Classes",
+    "slug": "a-simple-c-class-on-base-classes",
+    "content": "Enter **base classes**, **virtual methods**, and **override functionality.** I’ve been using this OOP design pattern quite a bit at work. These patterns are a fundamental layer in OOP and can help extend and make code very reusable (*by eliminating unnecessary copy/paste!*). As always, I wanted to explore these concepts through a verrrry simple music-themed lens. Let’s dive in.\r\n\r\n## Base Classes and Inheritance\r\n\r\nSo, a **base class** in C# defines shared properties and behaviors that derived classes inherit. Very straightforward and a good example is something like an `Instrument` class. An instrument can have countless variations and complexities, but will always be an instrument. \r\n\r\n### Example: The `Instrument` Base Class\r\n\r\nHere’s a base class for instruments:\r\n\r\n```csharp\r\npublic class Instrument\r\n{\r\n    public string Name { get; set; }\r\n    public int Volume { get; set; }\r\n\r\n    public Instrument(string name, int volume)\r\n    {\r\n        Name = name;\r\n        Volume = volume;\r\n    }\r\n\r\n    public virtual void Play()\r\n    {\r\n        Console.WriteLine($\"{Name} produces sound at volume {Volume}.\");\r\n    }\r\n}\r\n\r\n```\r\n\r\nThe `Instrument` class includes `Name` and `Volume` properties and a `virtual` `Play` method (more on that in a second), which derived classes can override. This base class serves as a template for all instruments, keeping it consistent across all derived types, like guitars, drums, ukuleles, vuvuzelas, bassons, accordions, etc, etc, **etc**! \r\n\r\n## Virtual Methods and Override Functionality\r\n\r\nSo what does the `virtual` keyword in a base class mean? It marks a method as overridable! And that lets you `override` that specific method in a derived class. Boom! Surprise **Polymorphism**!\r\n\r\n### Example: Overriding with `Guitar`\r\n\r\nConsider a `Guitar` class that inherits from `Instrument`:\r\n\r\n```csharp\r\npublic class Guitar : Instrument\r\n{\r\n    public int NumberOfStrings { get; set; }\r\n\r\n    public Guitar(string name, int volume, int numberOfStrings)\r\n        : base(name, volume)\r\n    {\r\n        NumberOfStrings = numberOfStrings;\r\n    }\r\n\r\n    public override void Play()\r\n    {\r\n        Console.WriteLine($\"{Name}, a {NumberOfStrings}-string guitar, plays a melody at volume {Volume}.\");\r\n    }\r\n}\r\n\r\n```\r\n\r\nAs you can see, the `Guitar` class overrides the `Play` method to provide guitar-specific information, incorporating the number of strings.\r\n\r\n### Example: Overriding with `Drums`\r\n\r\nSimilarly, a `Drums` class can override `Play`:\r\n\r\n```csharp\r\npublic class Drums : Instrument\r\n{\r\n    public int NumberOfDrums { get; set; }\r\n\r\n    public Drums(string name, int volume, int numberOfDrums)\r\n        : base(name, volume)\r\n    {\r\n        NumberOfDrums = numberOfDrums;\r\n    }\r\n\r\n    public override void Play()\r\n    {\r\n        Console.WriteLine($\"{Name}, a {NumberOfDrums}-piece drum kit, plays a rhythm at volume {Volume}.\");\r\n    }\r\n}\r\n\r\n```\r\n\r\n# Using the Base Keyword\r\n\r\n---\r\n\r\nPerhaps you’ve noticed, in the constructor of our derived `Guitar` and `Drums` classes, we aren't explicitly calling the `Instrument` class in the chain. That’s because we can use the `base` keyword! This lets us call the base class’s constructor (or methods), properly initializing and providing the derived class access to the virtual methods.\r\n\r\n## Example: Constructor Chaining\r\n\r\nHere it is again for the folks in the back. In the `Guitar` class, the constructor uses `base` to initialize inherited members:\r\n\r\n```csharp\r\npublic Guitar(string name, int volume, int numberOfStrings)\r\n    : base(name, volume)\r\n{\r\n    NumberOfStrings = numberOfStrings;\r\n}\r\n\r\n```\r\n\r\nThis ensures `Name` and `Volume` are set by the `Instrument` constructor before `NumberOfStrings` is initialized.\r\n\r\n### Band practice below!\r\n\r\nHere’s how the classes work together:\r\n\r\n```csharp\r\nclass Program\r\n{\r\n    static void Main()\r\n    {\r\n        Instrument guitar = new Guitar(\"Stratocaster\", 8, 6);\r\n        Instrument drums = new Drums(\"Pearl Kit\", 9, 5);\r\n\r\n        guitar.Play();\r\n        drums.Play();\r\n    }\r\n}\r\n\r\n```\r\n\r\n#### Output\r\n\r\n```nocopy\r\nStratocaster, a 6-string guitar, plays a melody at volume 8.\r\nPearl Kit, a 5-piece drum kit, plays a rhythm at volume 9.\r\n```\r\n\r\n## Breakdown (in conclusion)\r\n\r\n- **Base Class**: `Instrument` provides a common structure for properties and methods.\r\n- **Virtual and Override**: The `virtual` `Play` method allows derived classes to customize behavior, enabling polymorphism.\r\n- **Base Keyword**: Ensures proper initialization of inherited members, maintaining consistency.\r\n\r\nThis design pattern is available in most major OOP languages (if you’ve used Rails, you’ve seen it like this `DerivedController > ApplicationController` ) and something I just wanted to take a moment to reflect on. Up next, Access Modifiers and Abstraction. See you there!",
+    "status": "published",
+    "created_at": "2025-09-01T21:43:11Z",
+    "updated_at": "2025-10-27T15:00:58Z",
+    "categories": [
+      "fullstack"
+    ],
+    "tags": [
+      {
+        "id": 109,
+        "name": "C#"
+      },
+      {
+        "id": 121,
+        "name": "Base Classes"
+      },
+      {
+        "id": 122,
+        "name": "Virtual Methods"
+      },
+      {
+        "id": 123,
+        "name": "Override Functionality"
+      },
+      {
+        "id": 111,
+        "name": "OOP"
+      },
+      {
+        "id": 112,
+        "name": "Class Design"
+      }
+    ],
+    "images": []
+  },
+  {
+    "title": "Getting Rid of Mobile Overscroll",
+    "slug": "getting-rid-of-mobile-overscroll",
+    "content": "Howdy! Have you ever built a site (primarily on mobile) and gotten frustrated by the white space peeking out when you scroll past the top or bottom of the page? It's like the browser's way of saying, \"Hey, nothing here. Wanna see my boring default white background?\" It’s a detail I can’t help but notice, and I made it my mission to obliterate it when possible from Frontend apps. So without further ado, I’d like to share a CSS technique that locks your background in place while letting the content scroll smoothly. \r\n\r\nI initially cooked this up for this very blog, but it's pure HTML/CSS magic and (should) work anywhere. *The secret?* Use a fixed pseudo-element on the body for the background, so it stays glued to the viewport. Your actual content lives in the body, which scrolls as usual.\r\n\r\nLet’s walk through a basic HTML/CSS tutorial you can spin up in your IDE. I like hands-on learning, you do too right?!\r\n\r\n> 🤖 **Disclaimer:** As with all code techniques, I have been using this `::before` w/o any issues in my projects. But if you’re reading this and know of a better way and/or have reasons why you should avoid `::before` (perhaps due to acessibility issues?), please let me know! Always looking to learn and you can email me via the Contact form (in the Menu dropdown)\r\n> \r\n\r\n## The Core Idea\r\n\r\n- Set `html` and `body` to full viewport size (100% width/height, no margins/padding).\r\n- Make `body` a flex container with `overflow: auto` so it handles scrolling.\r\n- Add a `::before` pseudo-element to `body` that's `position: fixed`, covering the whole screen, and slap your background (color, image, gradient—whatever) on it with a low `z-index`.\r\n- Your `main` content grows to fill the space and centers everything nicely.\r\n\r\nThis way, the background is \"pinned\" and doesn't budge, even on overscroll. Perfect for dark modes, gradients, or fixed images.\r\n\r\n# A Basic HTML/CSS Example\r\n\r\n---\r\n\r\nHere's a stripped-down version. Drop this into an HTML file. I've used a simple black-to-gray gradient, but swap it if you like.\r\n\r\n```html\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n  <meta charset=\"UTF-8\">\r\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n  <title>Locked Background Demo</title>\r\n  <style>\r\n    html, body {\r\n      margin: 0;\r\n      padding: 0;\r\n      width: 100%;\r\n      height: 100%;\r\n      min-height: 100vh;\r\n      box-sizing: border-box;\r\n      color: #FFF; /* White text for contrast */\r\n    }\r\n\r\n    body {\r\n      display: flex;\r\n      padding: 1rem;\r\n      flex-direction: column;\r\n      align-items: center;\r\n      justify-content: flex-start;\r\n      position: relative;\r\n      overflow: auto;\r\n      background: none;\r\n      min-height: 100vh;\r\n    }\r\n\r\n    body::before {\r\n      content: \"\";\r\n      position: fixed;\r\n      top: 0;\r\n      left: 0;\r\n      width: 100%;\r\n      height: 100%;\r\n      background: linear-gradient(180deg, #000 0%, #121212 100%); /* Your favorite gradient here! */\r\n      z-index: -1;\r\n    }\r\n\r\n    main {\r\n      flex-grow: 1;\r\n      display: flex;\r\n      flex-direction: column;\r\n      justify-content: center;\r\n      align-items: center;\r\n      width: 100%;\r\n      box-sizing: border-box;\r\n    }\r\n\r\n    /* Just some dummy content to force scrolling */\r\n    section {\r\n      margin: 2rem 0;\r\n      text-align: center;\r\n    }\r\n  </style>\r\n</head>\r\n<body>\r\n  <main>\r\n    <section>\r\n      <h1>Welcome to the Demo!</h1>\r\n      <p>Scroll up and down—notice no white space? Magic!</p>\r\n    </section>\r\n    <section>\r\n      <p>Here's some more content to make it scrollable. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>\r\n    </section>\r\n    <section>\r\n      <p>Even more! Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>\r\n    </section>\r\n    <!-- Add more to test scrolling! -->\r\n  </main>\r\n</body>\r\n</html>\r\n\r\n```\r\n\r\nOpen this in your browser, switch to mobile view, and try pulling the page up or down. The gradient stays put, no white flashes. If you're using variables (e.g., `--Black-Gradient`), just define them in `:root` for easy theming.\r\n\r\n## Goodbye Overscroll\r\n\r\nSo there ya go! It's lightweight, no JS needed, and it plays nicely with frameworks like Rails, React, etc. Plus, it's great for immersive designs like this blog or portfolios, apps, and landing pages where you want that polished feel.\r\n\r\nTry it out in your next project, and let me know if you have any questions or feedback! Hit me up via the Contact form in the menu! I’d love to hear from you.",
+    "status": "published",
+    "created_at": "2025-10-19T20:56:34Z",
+    "updated_at": "2025-10-19T21:02:31Z",
+    "categories": [
+      "frontend"
+    ],
+    "tags": [
+      {
+        "id": 124,
+        "name": "CSS"
+      },
+      {
+        "id": 125,
+        "name": "HTML"
+      },
+      {
+        "id": 102,
+        "name": "Web Development"
+      },
+      {
+        "id": 126,
+        "name": "UI Design"
+      },
+      {
+        "id": 83,
+        "name": "Tutorial"
+      }
+    ],
+    "images": []
+  },
+  {
+    "title": "My Top 12 from the (updated) Ruby Koans",
+    "slug": "my-top-12-from-the-updated-ruby-koans",
+    "content": "I just completed the [updated Ruby Koans](https://github.com/edgecase/ruby_koans) (still the classic edgecase repo, with only minor tweaks needed for modern Ruby), and I’m genuinely impressed by how well they’ve aged. The core experience is almost unchanged, and it delivers very satisfying progression. There is real intent in where you start, all the way to the end. I picked up a ton of idiomatic Ruby tricks and deeper language intuition along the way, more than I was anticipating.\r\n\r\n***One small note:*** if you’re new to object-oriented programming and Ruby, the Koans might feel a bit sparse on explanation. They seem designed for someone who already has a solid mid-level grasp of OOP concepts (inheritance, message passing, etc.). Beginners might want to pair them with a more introductory resource first.\r\n\r\nThe format, though? Still brilliant. The red/green reflect cycle is kinda addictive and forces you to truly understand each concept before moving on. Test-driven enlightenment, you could say 😉\r\n\r\n### Running the Koans Without Touching Your Host Machine\r\n\r\nI didn’t want to install Ruby locally on my Windows machine 🤡, so I spun them up in a VS Code dev container. It was super straightforward and portable, too!\r\n\r\nHere’s the minimal `devcontainer.json` I used:\r\n\r\n```json\r\n{\r\n  \"name\": \"Ruby Koans\",\r\n  \"image\": \"mcr.microsoft.com/vscode/devcontainers/ruby:3.3\",\r\n  \"postCreateCommand\": \"gem install rake --no-document\"\r\n}\r\n```\r\n\r\n### Debugging the Koans\r\n\r\nSince I spend most of my days in .NET land and Visual Studio, I’m hooked on that excellent debugger. Thankfully, [pry-byebug](https://github.com/deivid-rodriguez/pry-byebug) offers a very similar experience to Ruby, with breakpoints and inspection all in the terminal.\r\n\r\n---\r\n# Top 12\r\n\r\nThe process of fixing one failing test at a time forces you to really *understand* why things work the way they do. This is where I really identified the intent behind the progression. It kept me honest; I didn’t want to progress until I felt I had *completely* grasped the concept. So, here are the bits I enjoyed the most (and things I learned):\r\n\r\n## 1. **Symbols are immutable, immortal, and definitely not strings.**\r\n\r\nSymbols are unique singletons that live forever (during the execution lifecycle in memory) and can't be changed. Great for hash keys and method names. The concept is relayed through the comparison of `object_id`.\r\n\r\n> [Singletons](https://en.wikipedia.org/wiki/Singleton_pattern) are also an important concept I am familiarizing myself with post-koans. Basically, if your class represents something, like a single instance of a log file or connection (you only have one of), it should be a singleton. If it does not, no singleton.\r\n> \r\n\r\n```ruby\r\n:hello.object_id          # => same every time\r\n:hello.object_id          # => identical to above\r\n\"hello\".object_id         # => different each time\r\n\"hello\".object_id         # => different again\r\n\r\n:hello << \"world\"          # => NoMethodError (symbols are immutable)\r\n```\r\n\r\n## **2. Small integers are immediate values with predictable object IDs.**\r\n\r\nThis is just interesting, but turns out Ruby embeds small integers directly in the pointer, so their `object_id` is deterministic with this equation: `2 * value + 1`. Looks like Fibonacci at first! 😵‍💫\r\n\r\n```ruby\r\n1.object_id   # => 3    (2*1 + 1)\r\n5.object_id   # => 11   (2*5 + 1)\r\n100.object_id # => 201  (2*100 + 1)\r\n```\r\n\r\n## **3. Go for `obj.nil?` over `obj == nil`.**\r\n\r\nIt's more idiomatic and clearly expresses intent. Also `nil?` is safe and cannot be overridden. It’s possible to override operators like `==` in a class and therefore screw up the assumed behaviour!\r\n\r\n```ruby\r\nvalue = nil\r\n\r\nif value.nil?          # preferred\r\n  puts \"it's nil\"\r\nend\r\n\r\nif value == nil        # works, but less clear\r\n  puts \"it's nil\"\r\nend\r\n```\r\n\r\n## **4. Know when to use `Hash#[]` vs `Hash#fetch`.**\r\n\r\n`[]` silently returns `nil` for missing keys; `fetch` demands you handle the absence. So in other words, `hash[key]` returns `nil` when the key is missing (or the default if set). `fetch` lets you provide a fallback value or even a block! This is super useful for avoiding `NoMethodError` on `nil`.\r\n\r\n```ruby\r\nh = { name: \"Davis\" }\r\n\r\nh[:name]               # => \"Davis\"\r\nh[:age]                # => nil (quiet)\r\n\r\nh.fetch(:name)         # => \"Davis\"\r\nh.fetch(:age)          # => KeyError\r\nh.fetch(:age, 30)      # => 30 (default value)\r\nh.fetch(:age) { |k| 25 } # => 25 (block default)\r\n```\r\n\r\n## **5. Class constants behave differently in lexical vs inheritance scope.**\r\n\r\nConstants are lexically scoped when you look them up inside the class definition, but inheritance still works normally. Lexical scope lets nested classes see (and shadow) outer constants even though the outer module isn’t in the inheritance chain. But that lexical visibility does not propagate to external subclasses. To make a constant reliably available to subclasses, define it directly in the superclass (or use a fully-qualified name like `::Outer::CONSTANT` to reopen).\r\n\r\n#### Scenario 1: Relying on lexical lookup only\r\n\r\n```ruby\r\nmodule Outer\r\n  CONSTANT = \"Hello from Outer\"\r\n\r\n  class Inner\r\n    def self.value\r\n      CONSTANT\r\n    end\r\n  end\r\nend\r\n\r\nclass Subclass < Outer::Inner; end\r\n\r\nOuter::Inner.value   # => \"Hello from Outer\" (lexical fallback through nesting)\r\nSubclass.value       # => NameError (no access to Outer’s constant via inheritance)\r\n```\r\n\r\n#### Scenario 2: Explicitly defining (*shadowing*) the constant in the nested class\r\n\r\n```ruby\r\nmodule Outer\r\n  CONSTANT = \"Hello from Outer\"\r\n\r\n  class Inner\r\n    CONSTANT = \"Hello from Inner\"   # now defined on Inner itself\r\n\r\n    def self.value\r\n      CONSTANT\r\n    end\r\n  end\r\nend\r\n\r\nclass Subclass < Outer::Inner; end\r\n\r\nOuter::Inner.value   # => \"Hello from Inner\"\r\nSubclass.value       # => \"Hello from Inner\" (inherited via normal hierarchy)\r\n```\r\n\r\n## **6. Regex shortcuts**\r\n\r\nI’ve written a bit already about [using regex in C# here](https://dw-code-blog.dev/posts/regex-is-fun-i-m-being-serious), but I did want to shout out The Koans’ very well constructed walk through of Ruby regex with great examples. Here’s a quick map:\r\n\r\n1. a `?` means optional, `+` means one or more, and `*` means 0 or more\r\n2. `\\d` is a substitute for `[0123456789]` \r\n3. You can define a char range as `[0-9]` instead of `[0123456789]`\r\n4. `\\s` is a shortcut for whitespace chars\r\n5. `\\w` is a substitute for the word char class `[a-zA-Z0-9_]` \r\n6. `.` is a shortcut for and non-newline char `\\n`. Ex: `assert_equal \"abc\", \"abc\\n123\"[/a.+/]`\r\n7. `^` negates a char class. Ex: `assert_equal \"the number\", \"the number is 42\"[/[^0-9]+/]`\r\n8. Capital char class negates as well. \r\n    \r\n    ```ruby\r\n    assert_equal \"the number is \", \"the number is 42\"[/\\D+/]\r\n    assert_equal \"space:\", \"space: \\t\\n\"[/\\S+/]\r\n    # ... a programmer would most likely do\r\n    assert_equal \" = \", \"variable_1 = 42\"[/[^a-zA-Z0-9_]+/]\r\n    assert_equal \" = \", \"variable_1 = 42\"[/\\W+/] \r\n    ```\r\n    \r\n9. `\\A` anchors start of string. \r\n10. `\\z` anchors end of string\r\n11. `()` group contents. Ex: `assert_equal \"hahaha\", \"ahahaha\"[/(ha)+/]`\r\n\r\n```ruby\r\n\"abc123\"[/\\d+/]           # => \"123\"      (\\d = digit)\r\n\"hello world\"[/\\s+/]      # => \" \"        (\\s = whitespace)\r\n\"var_1\"[/\\w+/]            # => \"var_1\"    (\\w = word char)\r\n\r\n\"the number 42\"[/\\D+/]    # => \"the number \" (\\D = non-digit)\r\n\"hello\\nworld\"[/./]       # => \"h\"        (. = any except \\n)\r\n\r\n\"ahahaha\"[/ (ha)+ /]      # => \"hahaha\"   (group + repetition)\r\n\r\n\"line1\\nline2\"[/^line.+/] # => \"line1\"    (^ = start of line in default mode)\r\n\"line1\\nline2\"[/\\Aline.+/] # => nil      (\\A = true string start)\r\n```\r\n\r\n## **7. `.inject` is Ruby’s version for `.reduce`.**\r\n\r\n```ruby\r\n[1, 2, 3, 4].inject(0) { |sum, n| sum + n }  # => 10\r\n[1, 2, 3, 4].inject(:*)                      # => 24\r\n```\r\n\r\n> Note: `:` is the shorthand operator for `[1, 2, 3].inject { |acc, el| acc.*(el) }` giving you `1 * 2 * 3 * 4`. You could also use `:+`, `:-`, `:/` or even custom methods. Whoa!\r\n> \r\n\r\n## **8. Attr methods save you from boilerplate.**\r\n\r\nHonestly, since you have to deliberately write `{ get; set; }` in C#, I always forget about `attr` in Ruby. But it does beat writing our boilerplate just to read an attribute! \r\n\r\n```ruby\r\nclass Person\r\n  attr_accessor :name, :age   # getter + setter\r\n\r\n  # equivalent to:\r\n  # def name; @name; end\r\n  # def name=(val); @name = val; end\r\n  # def age; @age; end\r\n  # def age=(val); @age = val; end\r\nend\r\n\r\np = Person.new\r\np.name = \"Davis\"\r\np.name  # => \"Davis\"\r\n```\r\n\r\n## **9. `super` intelligently forwards arguments to the parent.**\r\n\r\nI love this, it’s one of the idiomatic beauties of Ruby. Just remember what your return type is!\r\n\r\n```ruby\r\nclass Parent\r\n  def greet(name)\r\n    \"Hello, #{name}\"\r\n  end\r\nend\r\n\r\nclass Child < Parent\r\n  def greet(name)\r\n    super + \" from Child!\"  # automatically passes name\r\n  end\r\nend\r\n\r\nChild.new.greet(\"Davis\")  # => \"Hello, Davis from Child!\"\r\n```\r\n\r\n## **10. There are *many* ways to define class methods**\r\n\r\nThis singleton syntax is something I’ve never seen before, but it allows for concise grouping when defining multiple class methods. We love the shovel operator ❤️ \r\n\r\n```ruby\r\nclass Dog\r\n  class << self\r\n    def bark\r\n      \"woof!\"\r\n    end\r\n\r\n    def species\r\n      \"Canis familiaris\"\r\n    end\r\n  end\r\nend\r\n\r\nDog.bark      # => \"woof!\"\r\nDog.species   # => \"Canis familiaris\"\r\n```\r\n\r\n## **11. `__send__` bypasses visibility restrictions.**\r\n\r\nWhy does `__send__` have two underscores? Consider how often you might use that in a class, and potentially override it! What if you had a `Message` class? You’ll definetely have a local `.send` method I’d wager. Also, I had no idea you could deliberately ignore simple access modifiers like this in Ruby.\r\n\r\n```ruby\r\nclass Secret\r\n  private\r\n\r\n  def hidden\r\n    \"shhh\"\r\n  end\r\nend\r\n\r\ns = Secret.new\r\ns.send(:hidden)     # => MethodError (respects private)\r\ns.__send__(:hidden) # => \"shhh\" (ignores visibility)\r\n```\r\n\r\n## **12. The Proxy object project is dope!**\r\n\r\nOne of the final “projects” you complete is fascinating! You are tasked with updating a predefined (but empty) `Proxy` class that should be able to initialize the proxy object with ***any*** object. Any messages sent to the proxy object should be forwarded to the target object.  As each message is sent, the proxy should record the name of the method. This one is brain-bendy, but one of my favorite parts since I think it does an excellent job of tying in concepts previously used throughout the koans (like `__send__`)!\r\n\r\n---\r\n\r\n# Final thoughts\r\n\r\nThis post is a bit longer than I anticipated, but I could’ve easily done my top 20 from the Ruby koans! Overall, I highly recommend giving them a pass if you’re curious at all and have a good Ruby baseline already. I will definitely be taking a swing at the [C# koans](https://github.com/DotNetKoans/DotNetKoans) soon. I’ll share my thoughts on those, too, if I like them!\r\n\r\n![complete-ruby-koans.png]\r\n",
+    "status": "published",
+    "created_at": "2026-02-02T16:55:28Z",
+    "updated_at": "2026-02-02T17:38:32Z",
+    "categories": [
+      "backend",
+      "personal"
+    ],
+    "tags": [
+      {
+        "id": 67,
+        "name": "Ruby"
+      },
+      {
+        "id": 132,
+        "name": "Koans"
+      },
+      {
+        "id": 111,
+        "name": "OOP"
+      },
+      {
+        "id": 89,
+        "name": "Fun!"
+      }
+    ],
+    "images": [
+      {
+        "filename": "complete-ruby-koans.png",
+        "key": "fyjzuy9i5k9s3oy17tzmms0mzq6z",
+        "content_type": "image/png"
+      }
+    ]
+  },
+  {
+    "title": "SSH key pair setup on Windows with PowerShell (not Git Bash)",
+    "slug": "ssh-key-pair-setup-on-windows-with-powershell-not-git-bash",
+    "content": "I’ve realized it would be helpful to walk through this quickly since I am setting up a new Windows machine for .NET and C++ development. The [GitHub guide](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) I’ve always used recommends Git Bash, but this is totally possible with PowerShell.\r\n\r\n# 1. Check your install\r\n\r\n`OpenSSH.Client` should already be installed and running as a service on your Windows machine. But it’s always nice to check, so run a new PowerShell window **as an Administrator** and drop this command in:\r\n\r\n```powershell\r\nGet-WindowsCapability -Online | Where-Object Name -like 'OpenSSH.Client*'\r\n```\r\n\r\nWe are looking for a state of `Installed` in the output.\r\n\r\n```nocopy\r\nName  : OpenSSH.Client~~~~0.0.1.0\r\nState : Installed\r\n```\r\n\r\nIf you see this, yippee! If not, install the Client using this command, restart the Admin terminal, and check again.\r\n\r\n```powershell\r\nAdd-WindowsCapability -Online -Name OpenSSH.Client~~~~0.0.1.0\r\n```\r\n\r\n> Note: No need to install `OpenSSH.Server`. Just the `Client` since this is purely about connecting to GitHub\r\n\r\n---\r\n\r\n# 2. Key generation\r\n\r\nNow it’s back to a regular terminal session and ssh commands like you would normally run. Generate your key pair and walk through the steps:\r\n\r\n```powershell\r\nssh-keygen -t ed25519 -C \"your_email@example.com\"\r\n```\r\n\r\n---\r\n\r\n# 3. Start the agent and copy your public key\r\n\r\nNow that you have your key pair generated, we will need to copy the public key and, if this is a new Windows box, start the `ssh-agent` service. \r\n\r\n## Start up `ssh-agent`\r\n\r\nFor an **Administrator** terminal window, first configure ssh-agent to start automatically:\r\n\r\n```powershell\r\nGet-Service -Name ssh-agent | Set-Service -StartupType Automatic\r\n```\r\n\r\nThen start it up:\r\n\r\n```powershell\r\nStart-Service ssh-agent\r\n```\r\n\r\nAdd your private key\r\n\r\n```powershell\r\nssh-add C:\\path\\to\\your\\id_ed25519\r\n```\r\n\r\n## Copy your public key\r\n\r\nYou can do this however you like; the convenient way is to add it to your clipboard with this convoluted PowerShell command:\r\n\r\n```powershell\r\nGet-Content \"C:\\path\\to\\your\\id_ed25519.pub\" | Set-Clipboard\r\n```\r\n\r\nYou could also use the `type` command and manually copy the output. Whatever!\r\n\r\n```powershell\r\n type C:\\path\\to\\your\\id_ed25519.pub\r\n```\r\n\r\n---\r\n\r\n# 4. Add to GitHub and check the connection\r\n\r\nAnd now it’s back to SSH business pt. II! Add your key to GitHub, hurry!\r\n\r\n1. Go to GitHub.com → your profile → **Settings** → **SSH and GPG keys** → **New SSH key**.\r\n2. Give it a descriptive title (e.g., \"Windows Laptop 2026\").\r\n3. Paste the key (Ctrl+V) into the \"Key\" field.\r\n4. Click **Add SSH key**.\r\n\r\nNow you can test your connection and make some commits!\r\n\r\n```powershell\r\nssh -T git@github.com\r\n```",
+    "status": "published",
+    "created_at": "2026-02-12T23:24:10Z",
+    "updated_at": "2026-02-16T20:36:36Z",
+    "categories": [
+      "fullstack"
+    ],
+    "tags": [
+      {
+        "id": 133,
+        "name": "Git"
+      },
+      {
+        "id": 134,
+        "name": "PowerShell"
+      },
+      {
+        "id": 135,
+        "name": "SSH"
+      },
+      {
+        "id": 83,
+        "name": "Tutorial"
+      }
+    ],
+    "images": []
+  }
+]

@@ -12,7 +12,8 @@
     "astro": "astro",
     "generate-types": "wrangler types",
     "test": "playwright test",
-    "check": "astro check"
+    "check": "astro check",
+    "img": "node --env-file=.env scripts/img.ts"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.3",
@@ -49,8 +50,10 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@aws-sdk/client-s3": "^3.1163.0",
     "@playwright/test": "^1.64.1",
     "@types/hast": "^3.0.5",
+    "sharp": "^0.35.5",
     "typescript": "^6.0.3"
   }
 }
