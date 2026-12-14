@@ -35,6 +35,11 @@
     --shadow-glow-purple: 0 0 60px -10px var(--color-electro-purple);
     --shadow-glow-orange: 0 0 60px -10px var(--color-electro-orange);
 
+    --color-electro-violet: #8159ff;  /* the purple lift: Music, Work's audio era, Archived (reads on black) */
+    --color-readout: #8f8e8d;         /* corner readouts and labels */
+
+    /* Breakpoints: the HUD designs switch layouts at 820px, so md moves from 768 to 820. */
+    --breakpoint-md: 51.25rem;
 }
 
 /* The black gradients, as utilities: class="bg-ink-radial" etc. */
@@ -92,6 +97,7 @@
 }
 
 @layer base {
+    :root { --accent: var(--color-electro-green); }
     * { @apply border-border outline-ring/50; }
     html { color-scheme: dark; }
     body {
