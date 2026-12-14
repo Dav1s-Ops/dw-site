@@ -1,5 +1,9 @@
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
+import { EASE, DUR } from "./tokens";
+import "./effects";
+
+gsap.defaults({ ease: EASE.out, duration: DUR.base });
 
 if (typeof window !== 'undefined') {
     const { ScrambleTextPlugin } = await import('gsap/ScrambleTextPlugin');
@@ -9,6 +13,7 @@ if (typeof window !== 'undefined') {
 }
 
 export { gsap, useGSAP };
+export * from './tokens';
 
 export const reducedMotion = () =>
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce').matches;
