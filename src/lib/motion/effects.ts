@@ -8,7 +8,7 @@ import { DUR, EASE } from "./tokens";
 // **CRT switch-on
 gsap.registerEffect({
     name: "crtOn",
-    extendedTimeline: true,
+    extendTimeline: true,
     defaults: {},
     effect: (targets: gsap.TweenTarget) =>
         gsap
@@ -36,9 +36,9 @@ gsap.registerEffect({
 // ** CRT switch-off
 gsap.registerEffect({
     name: 'crtOff',
-    extendedTimeline: true,
+    extendTimeline: true,
     defaults: {},
-    effects: (targets: gsap.TweenTarget) =>
+    effect: (targets: gsap.TweenTarget) =>
         gsap
             .timeline()
             .to(targets, {
@@ -58,7 +58,7 @@ gsap.registerEffect({
 // ** Decode text
 gsap.registerEffect({
     name: 'decode',
-    extendedTimeline: true,
+    extendTimeline: true,
     defaults: { duration: DUR.decode },
     effect: (targets: gsap.TweenTarget, config: { duration: number, text?: string }) => {
         const els = gsap.utils.toArray<HTMLElement>(targets);
@@ -81,7 +81,7 @@ gsap.registerEffect({
 // ** Bracket stroke snap-in
 gsap.registerEffect({
     name: 'bracketsIn',
-    extendedTimeline: true,
+    extendTimeline: true,
     defaults: { stagger: 0.06 },
     effect: (targets: gsap.TweenTarget, config: { stagger: number }) =>
         gsap.from(targets, {
@@ -96,7 +96,7 @@ gsap.registerEffect({
 // ** Rows fading into place
 gsap.registerEffect({
     name: 'riseIn',
-    extendedTimeline: true,
+    extendTimeline: true,
     defaults: { stagger: 0.05, y: 8 },
     effect: (targets: gsap.TweenTarget, config: { stagger: number; y: number }) =>
         gsap.from(targets, { autoAlpha: 0, y: config.y, duration: DUR.base, ease: EASE.out, stagger: config.stagger }),
