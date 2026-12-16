@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { useStore } from "@nanostores/react";
-import { House, Briefcase, CodeXml, BookOpen, Mail, Volume2, VolumeX } from "lucide-react";
-import { canHover } from "@/lib/motion";
+import { House, Briefcase, CodeXml, BookOpen, Mail, Volume2, VolumeX, Menu, X } from "lucide-react";
+import { gsap, useGSAP, canHover, reducedMotion } from "@/lib/motion";
 import { NAV, sectionFor, type NavKey } from "@/lib/nav";
 import { $soundEnabled, sfx } from "@/stores/sound";
 import { $uplink, $uplinkReady } from "@/stores/hud";
@@ -29,6 +29,7 @@ export function DockNav({ path: initialPath }: Props) {
     const sound = useStore($soundEnabled);
     const uplink = useStore($uplink);
     const [hover, setHover] = useState<number | null>(null);
+    const [menuOpen, setMenuOpen] = useState(false);
 
     const current = uplink ? 'contact' : sectionFor(path);
     const currentIdx = NAV.findIndex((n) => n.key === current);
@@ -51,6 +52,59 @@ export function DockNav({ path: initialPath }: Props) {
         if (key === 'contact' && $uplinkReady.get()) {
             e.preventDefault();
             $uplink.set('open');
+        }
+    };
+
+    // the phone/responsive menu
+    const menuRef = useRef<HTMLDivElement>(null);
+    const menuBtn = useRef<HTMLButtonElement>(null);
+    const tl = useRef<gsap.core.Timeline>(null);
+
+    useGSAP(() => {
+        tl.current = gsap
+            .timeline({
+                paused: true,
+                onComplete: () => menuRef.current?.querySelector<HTMLElement>('.hud-mi')?.focus({ preventScroll: true}),
+                onReverseComplete: () => gsap.set(menuRef.current, { display: 'none' }),
+            })
+            .set(menuRef.current, { display: 'flex'})
+            .fromTo(menuRef.current, { backgroundColor: 'rgba(0,0,0,0)', backgroundFilter: 'blur(0px)'}, { backgroundColor: 'rgba(0,0,0,0.94', backdropFilter: 'blur(8px)', duration: 0.25})
+            .riseIn('.hud-mi [data-menu-close], [data-menu-title]', { stagger: 0.04, y: -12 }, '<0.05' );
+    }, { scope: menuRef});
+
+    useEffect(() => {
+        const t = tl.current;
+        if (!t) return;
+        const instant = reducedMotion();
+        if (menuOpen) {
+            if (instant) {
+                t.progress(1, false);
+            } else {
+                t.timeScale(1).play();
+            } 
+        } else if (t.progress() > 0) {
+            if (instant) {
+                t.progress(0);
+                gsap.set(menuRef.current, { display: 'none' });
+            } else {
+                t.timeScale(1.6).reverse(); // close a little faster than it opened
+            }
+        }
+    }, [menuOpen]);
+
+    // Esc closes the menu wherever focus is
+    useEffect(() => {
+        if (!menuOpen) return;
+        const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') toggleMenu(); };
+        document.addEventListener('keydown', onKey);
+        return () => document.removeEventListener('keydown', onKey);
+    });
+
+    const toggleMenu = () => {
+        sfx(menuOpen ? 'down' : 'blade', 0.2);
+        if (menuOpen) {
+            menuBtn.current?.focus({ preventScroll: true });
+            setMenuOpen(!menuOpen);
         }
     };
 
@@ -92,6 +146,39 @@ export function DockNav({ path: initialPath }: Props) {
                     </span>
                 </span>
             </nav>
+            {/* Small screens: sound + menu buttons, top right */}
+            <div className="fixed top-4 right-4 z-40 flex gap-2.5 xl:hidden">
+                <button type="button" className="hud-btn" style={{ '--s': '44px' } as React.CSSProperties} aria-label="Sound" aria-pressed={!!sound} onClick={toggleSound}>
+                    <span className="b cut" /><span className="f cut"><SoundIcon size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+                </button>
+                <button ref={menuBtn} type="button" className="hud-btn" style={{ '--s': '44px' } as React.CSSProperties} aria-label="Open menu" aria-expanded={menuOpen} onClick={toggleMenu}>
+                    <span className="b cut" /><span className="f cut"><Menu size={20} strokeWidth={2} aria-hidden="true" /></span>
+                </button>
+            </div>
+
+            <div
+                ref={menuRef}
+                className="fixed inset-0 z-50 hidden flex-col items-center justify-center gap-3 p-6"
+            >
+                <button data-menu-close type="button" className="hud-btn absolute top-4 right-4" style={{ '--s': '44px' } as React.CSSProperties} aria-label="Close menu" onClick={toggleMenu}>
+                    <span className="b cut" /><span className="f cut"><X size={20} strokeWidth={2} aria-hidden="true" /></span>
+                </button>
+                <p data-menu-title aria-hidden="true" className="readout mb-3">// navigate</p>
+                <nav aria-label="Main" className="flex w-[min(100%,420px)] flex-col gap-2.5">
+                {NAV.map((n, i) => {
+                    const Icon = ICONS[n.key];
+                    return (
+                    <a key={n.key} href={n.href} className="hud-mi cut" aria-current={current === n.key ? 'page' : undefined} onPointerEnter={() => canHover() && sfx('back', 0.15)} onClick={onNav(n.key)} tabIndex={menuOpen ? 0 : -1}>
+                        <span className="in cut">
+                        <span className="font-mono text-[11px] font-bold opacity-60">0{i + 1}</span>
+                            <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
+                            {n.label}
+                        </span>
+                    </a>
+                    );
+                })}
+                </nav>
+            </div>
         </>
     );
 }
