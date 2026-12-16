@@ -16,7 +16,7 @@ const pos = mode === 'fixed' ? 'fixed' : 'absolute';
                 {WAVES.map((d) => <path d={d}/>)}
             </g>
         </defs>
-        <g class="hud-breathe" style="animation-duration: 23s' animation-delay -9s">
+        <g class="hud-breathe" style="animation-name: hud-drift; animation-duration: 23s; animation-delay: -9s">
             <use href="#hud-waves" stroke="#363636" stroke-width="1.6" transform="translate(-70 46)" />
         </g>
         <g class="hud-breathe">
@@ -39,3 +39,12 @@ const pos = mode === 'fixed' ? 'fixed' : 'absolute';
     animation: hud-scan 7s linear infinite;
   }
 </style>
+
+<script>
+    const sync = () =>
+        document.querySelectorAll('.hud-breathe, .hud-sweep').forEach((el) =>
+            el.getAnimations().forEach((a) => { a.startTime = 0; }),
+            );
+    document.addEventListener('astro:after-swap', sync);
+    sync();
+</script>

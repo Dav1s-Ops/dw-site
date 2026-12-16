@@ -30,6 +30,7 @@
 @keyframes hud-pop { from { transform: scale(0) rotate(-90deg); opacity: 0; } }
 @keyframes hud-flick { 0%, 92%, 100% { opacity: 1; } 94% { opacity: 0.1; } 96% { opacity: 1; } 97% { opacity: 0.2; } }
 @keyframes hud-corner { from { opacity: 0; transform: scale(2.2); } }
+@keyframes hud-drift { 50% { transform: translate(40px, 14px) rotate(-2deg) scale(1.08, 0.96); } }
 
 /* Components ──────────────────────────────────────────────────────── */
 @layer components {

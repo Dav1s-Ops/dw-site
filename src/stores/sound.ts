@@ -46,9 +46,9 @@ export function playSound(src: string, volume = 0.2) {
   let audio = cache.get(src);
   if (!audio) {
     audio = new Audio(src);
-    audio.volume = volume;
     cache.set(src, audio);
   }
+  audio.volume = volume;
   audio.currentTime = 0;
   audio.play().catch(() => {});
 }

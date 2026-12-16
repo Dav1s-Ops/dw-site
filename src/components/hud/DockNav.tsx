@@ -48,10 +48,13 @@ export function DockNav({ path: initialPath }: Props) {
     };
 
     const onNav = (key: NavKey) => (e: React.MouseEvent) => {
-        sfx('blade');
+        sfx('bladeOpen');
+        setMenuOpen(false);
         if (key === 'contact' && $uplinkReady.get()) {
             e.preventDefault();
             $uplink.set('open');
+        } else if (!e.metaKey && !e.ctrlKey && !e.shiftKey) {
+            setPath(NAV.find((n) => n.key === key)!.href);
         }
     };
 
@@ -68,8 +71,8 @@ export function DockNav({ path: initialPath }: Props) {
                 onReverseComplete: () => gsap.set(menuRef.current, { display: 'none' }),
             })
             .set(menuRef.current, { display: 'flex'})
-            .fromTo(menuRef.current, { backgroundColor: 'rgba(0,0,0,0)', backgroundFilter: 'blur(0px)'}, { backgroundColor: 'rgba(0,0,0,0.94', backdropFilter: 'blur(8px)', duration: 0.25})
-            .riseIn('.hud-mi [data-menu-close], [data-menu-title]', { stagger: 0.04, y: -12 }, '<0.05' );
+            .fromTo(menuRef.current, { backgroundColor: 'rgba(0,0,0,0)', backdropFilter: 'blur(0px)'}, { backgroundColor: 'rgba(0,0,0,0.94)', backdropFilter: 'blur(8px)', duration: 0.25})
+            .riseIn('.hud-mi, [data-menu-close], [data-menu-title]', { stagger: 0.04, y: -12 }, '<0.05' );
     }, { scope: menuRef});
 
     useEffect(() => {
@@ -104,8 +107,8 @@ export function DockNav({ path: initialPath }: Props) {
         sfx(menuOpen ? 'down' : 'blade', 0.2);
         if (menuOpen) {
             menuBtn.current?.focus({ preventScroll: true });
-            setMenuOpen(!menuOpen);
         }
+        setMenuOpen(!menuOpen);
     };
 
     const SoundIcon = sound ? Volume2 : VolumeX;
@@ -158,6 +161,7 @@ export function DockNav({ path: initialPath }: Props) {
 
             <div
                 ref={menuRef}
+                onClick={(e) => { if (e.target === e.currentTarget) toggleMenu(); }}
                 className="fixed inset-0 z-50 hidden flex-col items-center justify-center gap-3 p-6"
             >
                 <button data-menu-close type="button" className="hud-btn absolute top-4 right-4" style={{ '--s': '44px' } as React.CSSProperties} aria-label="Close menu" onClick={toggleMenu}>

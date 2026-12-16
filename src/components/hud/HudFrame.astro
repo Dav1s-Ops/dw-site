@@ -20,7 +20,7 @@ for (let row = 0; row <= 4; row++) for (let col = 0; col <= 4; col++) {
   plus.push({x: col * 25, y: row * 25, d: row + col, flick: (row * 5 + col) % 3 === 0});
 }
 const cells = [];
-for (let row = 0; row <= 4; row++) for (let col = 0; col <= 4; col++) {
+for (let row = 0; row < 4; row++) for (let col = 0; col < 4; col++) {
   cells.push({ col, row });
 }
 ---
@@ -68,7 +68,7 @@ for (let row = 0; row <= 4; row++) for (let col = 0; col <= 4; col++) {
   <div class="relative flex flex-col gap-5.5"><slot /></div>
 
   <div aria-hidden="true" class="readout relative flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-    <span>51.55°N -1.69°W · Stonehenge, UK</span>
+    <span>37.2431°N, 115.7930°W</span>
     <span data-hud-readout>{readout}</span>
   </div>
 </div>
@@ -88,8 +88,8 @@ for (let row = 0; row <= 4; row++) for (let col = 0; col <= 4; col++) {
     const frame = document.querySelector<HTMLElement>('[data-hud-frame]');
     if (!frame || frame.dataset.hudReady) return; // already setup guard
     frame.dataset.hudReady = '1';
-    const clockEl = frame.querySelector<HTMLElement>('[data-hud-readout]');
-    const readoutEl = frame.querySelector<HTMLElement>('[data-hud-readout');
+    const clockEl = frame.querySelector<HTMLElement>('[data-hud-clock]');
+    const readoutEl = frame.querySelector<HTMLElement>('[data-hud-readout]');
     const fallback = frame.dataset.readout ?? '';
     let cell = '';
     
@@ -127,15 +127,15 @@ for (let row = 0; row <= 4; row++) for (let col = 0; col <= 4; col++) {
       if (next === cell) return;
       const prev = rectangles.get(cell);
       ctx.add(() => {
-        if (prev) gsap.to(prev, { opacity: 0, duration: 0.9, ease: 'power1.out', overwrite: true});
+        if (prev) gsap.to(prev, { opacity: 0, duration: 0.9, ease: 'power1.out', overwrite: true });
         const hit = rectangles.get(next);
-        if (hit) gsap.to(hit, { opacity: 0.09, duration: 0.16, overwrite: true});
+        if (hit) gsap.to(hit, { opacity: 0.09, duration: 0.15, overwrite: true });
       });
       cell = next;
       paint();
     };
     const onLeave = () => {
-      ctx.add(() => { const prev = rectangles.get(cell); if (prev) gsap.to(prev, { opacity: 0.9, overwrite: true }); });
+      ctx.add(() => { const prev = rectangles.get(cell); if (prev) gsap.to(prev, { opacity: 0, duration: 0.9, overwrite: true }); });
       cell = '';
       paint();
     };
