@@ -7,8 +7,6 @@
 
 @import "./hud.css";
 
-@import "tw-animate-css";
-
 @theme {
     --font-display: "Unbounded Variable", sans-serif;
     --font-sans: "Open Sans Variable", sans-serif;
