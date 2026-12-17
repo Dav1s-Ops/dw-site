@@ -72,7 +72,7 @@ export function DockNav({ path: initialPath }: Props) {
             })
             .set(menuRef.current, { display: 'flex'})
             .fromTo(menuRef.current, { backgroundColor: 'rgba(0,0,0,0)', backdropFilter: 'blur(0px)'}, { backgroundColor: 'rgba(0,0,0,0.94)', backdropFilter: 'blur(8px)', duration: 0.25})
-            .riseIn('.hud-mi, [data-menu-close], [data-menu-title]', { stagger: 0.04, y: -12 }, '<0.05' );
+            .riseIn('[data-menu-item], [data-menu-title]', { stagger: 0.04, y: -12 }, '<0.05' );
     }, { scope: menuRef});
 
     useEffect(() => {
@@ -93,6 +93,12 @@ export function DockNav({ path: initialPath }: Props) {
                 t.timeScale(1.6).reverse(); // close a little faster than it opened
             }
         }
+    }, [menuOpen]);
+
+    useEffect(() => {
+        if (!menuOpen) return;
+        document.documentElement.style.overflow = 'hidden';
+        return () => { document.documentElement.style.overflow = ''; };
     }, [menuOpen]);
 
     // Esc closes the menu wherever focus is
@@ -172,13 +178,22 @@ export function DockNav({ path: initialPath }: Props) {
                 {NAV.map((n, i) => {
                     const Icon = ICONS[n.key];
                     return (
-                    <a key={n.key} href={n.href} className="hud-mi cut" aria-current={current === n.key ? 'page' : undefined} onPointerEnter={() => canHover() && sfx('back', 0.15)} onClick={onNav(n.key)} tabIndex={menuOpen ? 0 : -1}>
-                        <span className="in cut">
-                        <span className="font-mono text-[11px] font-bold opacity-60">0{i + 1}</span>
-                            <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
-                            {n.label}
-                        </span>
-                    </a>
+                        <div key={n.key} data-menu-item>
+                            <a 
+                                href={n.href} 
+                                className="hud-mi cut" 
+                                aria-current={current === n.key ? 'page' : undefined} 
+                                onPointerEnter={() => canHover() && sfx('back', 0.15)} 
+                                onClick={onNav(n.key)} 
+                                tabIndex={menuOpen ? 0 : -1}
+                            >
+                                <span className="in cut">
+                                <span className="font-mono text-[11px] font-bold opacity-60">0{i + 1}</span>
+                                    <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
+                                    {n.label}
+                                </span>
+                            </a>
+                        </div>
                     );
                 })}
                 </nav>

@@ -100,7 +100,10 @@
 @layer base {
     :root { --accent: var(--color-electro-green); }
     * { @apply border-border outline-ring/50; }
-    html { color-scheme: dark; }
+    html { 
+        color-scheme: dark; 
+        scrollbar-gutter: stable;
+    }
     body {
         min-height: 100dvh;
         background-color: var(--color-ink-1);
