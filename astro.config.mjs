@@ -24,7 +24,7 @@ export default defineConfig({
       },
     }),
     react(),
-    sitemap(),
+    sitemap({ filter: (page) => !page.includes('/lab') }),
     pagefind(),
   ],
   adapter: cloudflare({imageService: 'compile'}),
@@ -43,8 +43,8 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
-    optimizeDeps: { include: ['nanostores', '@nanostores/react'] },
-    ssr: { optimizeDeps: { include: ['nanostores', '@nanostores/react'] } },
+    optimizeDeps: { include: ['nanostores', '@nanostores/react', 'gsap', '@gsap/react'] },
+    ssr: { optimizeDeps: { include: ['nanostores', '@nanostores/react', 'gsap', '@gsap/react'] } },
   },
   markdown: {
     processor: unified({

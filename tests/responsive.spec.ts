@@ -10,11 +10,11 @@ for (const path of pages) {
     expect(overflow, `page is ${overflow}px wider than the viewport`).toBeLessThanOrEqual(0);
   });
 
-  test(`${path} header touch targets are at least 44px`, async ({ page }) => {
+    test(`${path} nav touch targets are at least 44px`, async ({ page }) => {
     await page.goto(path);
-    for (const el of await page.locator('header:not(article header)').locator('a:visible, button:visible, summary:visible').all()) {
+    for (const el of await page.locator('.hud-btn:visible, .hud-dk:visible').all()) {
       const box = await el.boundingBox();
-      expect(box!.height, await el.innerText()).toBeGreaterThanOrEqual(44);
+      expect(box!.height, (await el.getAttribute('aria-label')) ?? '').toBeGreaterThanOrEqual(44);
     }
   });
 }

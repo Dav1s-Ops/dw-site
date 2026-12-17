@@ -36,7 +36,7 @@ export function ContactForm() {
       </label> */}
       {/* Adds a hidden cf-turnstile-response input to the form */}
       <Turnstile siteKey={PUBLIC_TURNSTILE_SITE_KEY} options={{ theme: 'dark', size: 'flexible', appearance: 'interaction-only' }} />
-      <SoundButton type="submit" variant="electro" size="touch" disabled={status === 'sending'}>
+      <SoundButton color="" type="submit" disabled={status === 'sending'}>
         {status === 'sending' ? 'Sending…' : 'Send'}
       </SoundButton>
       <p role="status" className={status === 'error' ? 'text-electro-red' : 'text-electro-green'}>

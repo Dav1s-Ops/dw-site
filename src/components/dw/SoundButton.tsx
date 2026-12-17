@@ -1,30 +1,37 @@
 import * as React from 'react';
-import { Button } from '@/components/ui/button';
-import { playSound } from '@/stores/sound';
+import { cn } from "@/lib/utils";
+import { canHover } from '@/lib/motion';
+import { sfx, type Sfx } from '@/stores/sound';
 
-const canHover = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-type Props = React.ComponentProps<typeof Button> & { hoverSound?: string; clickSound?: string };
+type Props = React.ComponentProps<'button'> & { 
+  color: string;
+  hoverSound?: Sfx; 
+  clickSound?: Sfx;
+};
 
 /** shadcn Button + the portfolio's sound design. Hover blips only fire on mouse devices. */
 export function SoundButton({
-  hoverSound = '/sounds/vk_Focus.wav',
-  clickSound = '/sounds/vk_Select.wav',
+  color,
+  hoverSound = 'focus',
+  clickSound = 'select',
+  className,
+  style,
+  children,
   onPointerEnter,
   onClick,
   ...props
 }: Props) {
   return (
-    <Button
+    <button
       {...props}
-      onPointerEnter={(e) => {
-        if (canHover()) playSound(hoverSound);
-        onPointerEnter?.(e);
-      }}
-      onClick={(e) => {
-        playSound(clickSound);
-        onClick?.(e);
-      }}
-    />
+      className={cn('hud-tbtn', className)}
+      style={{ ...(color ? { '--c': color } : {}), ...style } as React.CSSProperties}
+      onPointerEnter={(e) => { if (canHover()) sfx(hoverSound, 0.12); onPointerEnter?.(e); }}
+      onClick={(e) => { sfx(clickSound); onClick?.(e); }}
+    >
+      <span className='in'>
+        {children}
+      </span>
+    </button>
   );
 }

@@ -1,0 +1,12 @@
+---
+import Base from "@/layouts/Base.astro";
+import { GsapLab } from "@/components/lab/GsapLab";
+import { SoundBoard } from "@/components/lab/SoundBoard";
+---
+
+<Base title="GSAP lab">
+    <h1 class="font-display text-3xl font-semibold">Sound Lab</h1>
+    <SoundBoard client:only="react" />
+    <h1 class="font-disaply text-3xl font-semibold">GSAP Lab</h1>
+    <GsapLab client:load />
+</Base>

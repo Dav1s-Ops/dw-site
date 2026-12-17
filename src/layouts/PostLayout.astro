@@ -9,7 +9,7 @@ interface Props { post: Post }
 const { post } = Astro.props;
 const { title, description, pubDate, updatedDate, categories, tags } = post.data;
 ---
-<Base title={title} description={description}>
+<Base title={title} description={description} bg="page" grid={false}>
   <article class="w-full max-w-[980px] rounded-xl border border-gray bg-ink-panel px-5 py-8 shadow-md sm:px-8 md:p-12">
     <header class="mb-8 flex flex-col items-center gap-3 text-center">
       <h1 class="font-display text-[clamp(1.75rem,5vw,2.25rem)] font-medium break-words text-smoke">{title}</h1>
