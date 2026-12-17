@@ -48,7 +48,7 @@ export function DockNav({ path: initialPath }: Props) {
     };
 
     const onNav = (key: NavKey) => (e: React.MouseEvent) => {
-        sfx('bladeOpen');
+        sfx('select', 0.1);
         setMenuOpen(false);
         if (key === 'contact' && $uplinkReady.get()) {
             e.preventDefault();
@@ -110,7 +110,7 @@ export function DockNav({ path: initialPath }: Props) {
     });
 
     const toggleMenu = () => {
-        sfx(menuOpen ? 'down' : 'blade', 0.2);
+        sfx(menuOpen ? 'hudClose' : 'hudOpen', 0.2);
         if (menuOpen) {
             menuBtn.current?.focus({ preventScroll: true });
         }
@@ -136,6 +136,7 @@ export function DockNav({ path: initialPath }: Props) {
                                     aria-current={current === n.key ? 'page' : undefined}
                                     className="hud-dk"
                                     onPointerEnter={() => enter(i)}
+                                    onMouseDown={() => sfx('focus', 0.1)}
                                     onFocus={() => setHover(i)}
                                     onClick={onNav(n.key)}
                                 >
@@ -182,7 +183,8 @@ export function DockNav({ path: initialPath }: Props) {
                             <a 
                                 href={n.href} 
                                 className="hud-mi cut" 
-                                aria-current={current === n.key ? 'page' : undefined} 
+                                aria-current={current === n.key ? 'page' : undefined}
+                                onMouseDown={() => sfx('focus', 0.1)} 
                                 onPointerEnter={() => canHover() && sfx('back', 0.15)} 
                                 onClick={onNav(n.key)} 
                                 tabIndex={menuOpen ? 0 : -1}
