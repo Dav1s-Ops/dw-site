@@ -1,5 +1,5 @@
 ---
-import { NAV, type NavKey } from "@/lib/nav";
+import { NAV, type NavKey } from '@/lib/nav';
 
 interface Props {
   section: NavKey;
@@ -7,23 +7,26 @@ interface Props {
   readout?: string;
   grid?: boolean;
   pin?: boolean;
-  class?: string; 
+  class?: string;
 }
 
-const { section, label = section, readout = '', grid = true, pin = false, class: extra} = Astro.props;
+const { section, label = section, readout = '', grid = true, pin = false, class: extra } = Astro.props;
 const node = String(NAV.find((n) => n.key === section)?.node ?? 1).padStart(2, '0');
 
 const lines = [25, 50, 75];
 const plus = [];
-for (let row = 0; row <= 4; row++) for (let col = 0; col <= 4; col++) {
-  if ((row === 0 || row === 4) && (col === 0 || col === 4)) continue;
-  plus.push({x: col * 25, y: row * 25, d: row + col, flick: (row * 5 + col) % 3 === 0});
-}
+for (let row = 0; row <= 4; row++)
+  for (let col = 0; col <= 4; col++) {
+    if ((row === 0 || row === 4) && (col === 0 || col === 4)) continue;
+    plus.push({ x: col * 25, y: row * 25, d: row + col, flick: (row * 5 + col) % 3 === 0 });
+  }
 const cells = [];
-for (let row = 0; row < 4; row++) for (let col = 0; col < 4; col++) {
-  cells.push({ col, row });
-}
+for (let row = 0; row < 4; row++)
+  for (let col = 0; col < 4; col++) {
+    cells.push({ col, row });
+  }
 ---
+
 <div
   class:list={[
     'hud-frame relative flex w-full max-w-270 flex-col gap-5.5 px-[clamp(16px,4vw,52px)] py-5.5',
@@ -34,15 +37,27 @@ for (let row = 0; row < 4; row++) for (let col = 0; col < 4; col++) {
   data-hud-frame
   data-readout={readout}
 >
-   <svg aria-hidden="true" class="pointer-events-none absolute inset-0 size-full overflow-visible">
+  <svg aria-hidden="true" class="pointer-events-none absolute inset-0 size-full overflow-visible">
     {grid && (
       <g class="max-md:hidden">
         {cells.map(({ col, row }) => (
-          <rect data-cell={`C${col + 1}·R${row + 1}`} x={`${col * 25}%`} y={`${row * 25}%`} width="25%" height="25%" fill="var(--accent)" opacity="0" />
+          <rect
+            data-cell={`C${col + 1}·R${row + 1}`}
+            x={`${col * 25}%`}
+            y={`${row * 25}%`}
+            width="25%"
+            height="25%"
+            fill="var(--accent)"
+            opacity="0"
+          />
         ))}
         <g stroke="#363636" stroke-width="1" stroke-dasharray="2 6">
-          {lines.map((p) => <line x1={`${p}%`} y1="0" x2={`${p}%`} y2="100%" />)}
-          {lines.map((p) => <line x1="0" y1={`${p}%`} x2="100%" y2={`${p}%`} />)}
+          {lines.map((p) => (
+            <line x1={`${p}%`} y1="0" x2={`${p}%`} y2="100%" />
+          ))}
+          {lines.map((p) => (
+            <line x1="0" y1={`${p}%`} x2="100%" y2={`${p}%`} />
+          ))}
         </g>
         <g stroke="#f5f5f5" stroke-width="1.5" opacity="0.6">
           {plus.map((p) => (
@@ -55,17 +70,29 @@ for (let row = 0; row < 4; row++) for (let col = 0; col < 4; col++) {
     )}
     <g stroke="var(--accent)" stroke-width="2" fill="none">
       <path class="hud-corner" d="M0 34V0h34" />
-      <svg x="100%" overflow="visible"><path class="hud-corner" d="M-34 0H0v34" /></svg>
-      <svg y="100%" overflow="visible"><path class="hud-corner" d="M0 -34V0h34" /></svg>
-      <svg x="100%" y="100%" overflow="visible"><path class="hud-corner" d="M-34 0H0v-34" /></svg>
+      <svg x="100%" overflow="visible">
+        <path class="hud-corner" d="M-34 0H0v34" />
+      </svg>
+      <svg y="100%" overflow="visible">
+        <path class="hud-corner" d="M0 -34V0h34" />
+      </svg>
+      <svg x="100%" y="100%" overflow="visible">
+        <path class="hud-corner" d="M-34 0H0v-34" />
+      </svg>
     </g>
-  </svg> 
-<div aria-hidden="true" class="readout relative flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-    <span class="inline-flex items-center gap-3"><span class="hazard inline-block h-2 w-16"></span>DW // {label} — node {node}</span>
-    <span>DEN <span data-hud-clock>--:--:--</span></span>
+  </svg>
+  <div aria-hidden="true" class="readout relative flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+    <span class="inline-flex items-center gap-3">
+      <span class="hazard inline-block h-2 w-16"></span>DW // {label} — node {node}
+    </span>
+    <span>
+      DEN <span data-hud-clock>--:--:--</span>
+    </span>
   </div>
 
-  <div class="relative flex flex-col gap-5.5"><slot /></div>
+  <div class="relative flex flex-col gap-5.5">
+    <slot />
+  </div>
 
   <div aria-hidden="true" class="readout relative flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
     <span>37.2431°N, 115.7930°W</span>
@@ -74,13 +101,15 @@ for (let row = 0; row < 4; row++) for (let col = 0; col < 4; col++) {
 </div>
 
 <style>
-  .flick { animation: hud-flick 5s 2s infinite; }
+  .flick {
+    animation: hud-flick 5s 2s infinite;
+  }
 </style>
 
 <script>
-  import { gsap, canHover, reducedMotion } from "@/lib/motion";
-  import { $readout } from "@/stores/hud";
-  import { $soundEnabled } from "@/stores/sound";
+  import { gsap, canHover, reducedMotion } from '@/lib/motion';
+  import { $readout } from '@/stores/hud';
+  import { $soundEnabled } from '@/stores/sound';
 
   let cleanup: (() => void) | undefined;
 
@@ -92,10 +121,17 @@ for (let row = 0; row < 4; row++) for (let col = 0; col < 4; col++) {
     const readoutEl = frame.querySelector<HTMLElement>('[data-hud-readout]');
     const fallback = frame.dataset.readout ?? '';
     let cell = '';
-    
+
     // Clock
-    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Denver', hour: '2-digit', minute: '2-digit', second: '2-digit'});
-    const tick = () => { if (clockEl) clockEl.textContent = fmt.format(new Date()); };
+    const fmt = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'America/Denver',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    });
+    const tick = () => {
+      if (clockEl) clockEl.textContent = fmt.format(new Date());
+    };
     tick();
     const timer = setInterval(tick, 1000);
 
@@ -112,13 +148,19 @@ for (let row = 0; row < 4; row++) for (let col = 0; col < 4; col++) {
     const ctx = gsap.context(() => {
       if (!reducedMotion()) {
         gsap.from('.hud-plus', {
-          scale: 0, rotation: -90, autoAlpha: 0, duration: 0.45, ease: 'back.out(2)',
+          scale: 0,
+          rotation: -90,
+          autoAlpha: 0,
+          duration: 0.45,
+          ease: 'back.out(2)',
           delay: (_i: number, el: Element) => 0.25 + Number((el as HTMLElement).dataset.d) * 0.11,
         });
       }
     }, frame);
 
-    const rectangles = new Map([...frame.querySelectorAll<SVGRectElement>('rect[data-cell]')].map((r) => [r.dataset.cell!, r]));
+    const rectangles = new Map(
+      [...frame.querySelectorAll<SVGRectElement>('rect[data-cell]')].map((r) => [r.dataset.cell!, r]),
+    );
     const onMove = (e: PointerEvent) => {
       const box = frame.getBoundingClientRect();
       const col = Math.min(3, Math.floor(((e.clientX - box.left) / box.width) * 4));
@@ -135,24 +177,36 @@ for (let row = 0; row < 4; row++) for (let col = 0; col < 4; col++) {
       paint();
     };
     const onLeave = () => {
-      ctx.add(() => { const prev = rectangles.get(cell); if (prev) gsap.to(prev, { opacity: 0, duration: 0.9, overwrite: true }); });
+      ctx.add(() => {
+        const prev = rectangles.get(cell);
+        if (prev) gsap.to(prev, { opacity: 0, duration: 0.9, overwrite: true });
+      });
       cell = '';
       paint();
     };
     const hover = canHover() && rectangles.size > 0;
-    if (hover) { frame.addEventListener('pointermove', onMove); frame.addEventListener('pointerleave', onLeave)};
+    if (hover) {
+      frame.addEventListener('pointermove', onMove);
+      frame.addEventListener('pointerleave', onLeave);
+    }
 
     cleanup = () => {
       clearInterval(timer);
       unsubsribe.forEach((u) => u());
       ctx.revert();
-      if (hover) { frame.removeEventListener('pointermove', onMove); frame.removeEventListener('pointerleave', onLeave); }
+      if (hover) {
+        frame.removeEventListener('pointermove', onMove);
+        frame.removeEventListener('pointerleave', onLeave);
+      }
       $readout.set(null);
     };
   }
 
   document.addEventListener('astro:page-load', setup);
-  document.addEventListener('astro:before-swap', () => { cleanup?.(); cleanup = undefined; });
+  document.addEventListener('astro:before-swap', () => {
+    cleanup?.();
+    cleanup = undefined;
+  });
 
   setup();
 </script>

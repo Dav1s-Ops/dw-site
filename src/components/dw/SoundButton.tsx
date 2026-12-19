@@ -1,11 +1,11 @@
 import * as React from 'react';
-import { cn } from "@/lib/utils";
+import { cn } from '@/lib/utils';
 import { canHover } from '@/lib/motion';
 import { sfx, type Sfx } from '@/stores/sound';
 
-type Props = React.ComponentProps<'button'> & { 
+type Props = React.ComponentProps<'button'> & {
   color: string;
-  hoverSound?: Sfx; 
+  hoverSound?: Sfx;
   clickSound?: Sfx;
 };
 
@@ -26,12 +26,16 @@ export function SoundButton({
       {...props}
       className={cn('hud-tbtn', className)}
       style={{ ...(color ? { '--c': color } : {}), ...style } as React.CSSProperties}
-      onPointerEnter={(e) => { if (canHover()) sfx(hoverSound, 0.12); onPointerEnter?.(e); }}
-      onClick={(e) => { sfx(clickSound); onClick?.(e); }}
+      onPointerEnter={(e) => {
+        if (canHover()) sfx(hoverSound, 0.12);
+        onPointerEnter?.(e);
+      }}
+      onClick={(e) => {
+        sfx(clickSound);
+        onClick?.(e);
+      }}
     >
-      <span className='in'>
-        {children}
-      </span>
+      <span className="in">{children}</span>
     </button>
   );
 }

@@ -1,5 +1,5 @@
-import { visit } from "unist-util-visit";
-import type { Root } from "hast";
+import { visit } from 'unist-util-visit';
+import type { Root } from 'hast';
 
 export default function rehypeLightbox() {
   return (tree: Root) => {

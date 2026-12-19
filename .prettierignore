@@ -1,0 +1,11 @@
+dist
+.astro
+.wrangler
+node_modules
+test-results
+migration
+public
+package-lock.json
+worker-configuration.d.ts
+# Posts hold code samples in other languages; leave their formatting alone
+src/content/posts

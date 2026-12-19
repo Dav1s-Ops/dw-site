@@ -16,9 +16,14 @@ export const getStaticPaths = (async () => {
 
 const { category, posts } = Astro.props;
 ---
+
 <Base title={`${CATEGORIES[category].label} posts`}>
   <CategoryBar active={category} />
   <section class="flex w-full max-w-[825px] flex-col gap-4">
-    {posts.length ? posts.map((post) => <PostCard post={post} />) : <p class="text-center text-gray-light">Nothing here yet.</p>}
+    {posts.length ? (
+      posts.map((post) => <PostCard post={post} />)
+    ) : (
+      <p class="text-center text-gray-light">Nothing here yet.</p>
+    )}
   </section>
 </Base>

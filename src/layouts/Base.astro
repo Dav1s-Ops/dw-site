@@ -1,13 +1,13 @@
 ---
 import '@/styles/global.css';
 import { ClientRouter } from 'astro:transitions';
-import HudBackground from "@/components/hud/HudBackground.astro";
+import HudBackground from '@/components/hud/HudBackground.astro';
 import HudFrame from '@/components/hud/HudFrame.astro';
 import { DockNav } from '@/components/hud/DockNav';
 import { sectionFor, type NavKey } from '@/lib/nav';
 
-interface Props { 
-  title: string; 
+interface Props {
+  title: string;
   description?: string;
   section?: NavKey;
   label?: string;
@@ -17,8 +17,8 @@ interface Props {
   pin?: boolean;
 }
 const path = Astro.url.pathname;
-const { 
-  title, 
+const {
+  title,
   description = 'Davis Weimer — fullstack developer. Portfolio and code blog.',
   section = sectionFor(path),
   label,
@@ -28,6 +28,7 @@ const {
   pin = false,
 } = Astro.props;
 ---
+
 <!doctype html>
 <html lang="en">
   <head>

@@ -1,6 +1,16 @@
 import { test, expect } from '@playwright/test';
 
-const pages = ['/', '/styleguide', '/blog', '/blog/a-simple-c-class-on-base-classes', '/blog/category/fullstack', '/blog/tags/aws', '/work', '/projects', '/contact'];
+const pages = [
+  '/',
+  '/styleguide',
+  '/blog',
+  '/blog/a-simple-c-class-on-base-classes',
+  '/blog/category/fullstack',
+  '/blog/tags/aws',
+  '/work',
+  '/projects',
+  '/contact',
+];
 for (const path of pages) {
   test(`${path} has no horizontal scroll`, async ({ page }) => {
     await page.goto(path);
@@ -10,7 +20,7 @@ for (const path of pages) {
     expect(overflow, `page is ${overflow}px wider than the viewport`).toBeLessThanOrEqual(0);
   });
 
-    test(`${path} nav touch targets are at least 44px`, async ({ page }) => {
+  test(`${path} nav touch targets are at least 44px`, async ({ page }) => {
     await page.goto(path);
     for (const el of await page.locator('.hud-btn:visible, .hud-dk:visible').all()) {
       const box = await el.boundingBox();

@@ -1,12 +1,15 @@
 ---
 import Base from '@/layouts/Base.astro';
-import Logo from '@/assets/dw-logo.svg'
+import Logo from '@/assets/dw-logo.svg';
+import { RoleBox } from '@/components/home/RoleBox';
 ---
+
 <Base title="Home">
   <div class="flex min-h-[clamp(420px,56vh,540px)] flex-col items-start justify-center gap-7">
     <h1 class="logo w-full max-w-160 leading-none">
       <Logo role="img" aria-label="Davis Weimer" class="h-auto w-full overflow-visible text-accent" />
     </h1>
+    <RoleBox client:load />
   </div>
 </Base>
 
@@ -15,7 +18,26 @@ import Logo from '@/assets/dw-logo.svg'
     animation: logo-boot 1.2s steps(14) both;
   }
   @keyframes logo-boot {
-    from { clip-path: inset(0 100% 0 0); }
-    to { clip-path: inset(0 0 0 0); }
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  /* Hover RGB-split jitter */
+  .logo:hover :global(svg) {
+    animation: logo-glitch 0.5s steps(2) infinite;
+  }
+  @keyframes logo-glitch {
+    0% {
+      filter: drop-shadow(4px 0 0 #f42053) drop-shadow(-4px 0 0 #30c2f6);
+      transform: translate(1px, -1px);
+    }
+    20% {
+      filter: drop-shadow(-3px 0 0 #f42053) drop-shadow(3px 0 0 #30c2f6);
+      transform: translate(-1px, 1px);
+    }
   }
 </style>

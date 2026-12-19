@@ -26,7 +26,14 @@ export function SoundBoard() {
         </button>
         <label className="flex h-11 items-center gap-3 font-mono text-xs">
           Volume
-          <input type="range" min="0" max="1" step="0.01" value={volume} onChange={(e) => setVolume(Number(e.target.value))} />
+          <input
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            value={volume}
+            onChange={(e) => setVolume(Number(e.target.value))}
+          />
           {Math.round(volume * 100)}%
         </label>
       </div>
@@ -35,7 +42,12 @@ export function SoundBoard() {
         <h2 className="font-display text-lg">All sounds</h2>
         <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
           {names.map((name) => (
-            <button key={name} type="button" className="flex flex-col items-start border border-gray p-3 text-left hover:border-electro-green" onClick={() => play(name)}>
+            <button
+              key={name}
+              type="button"
+              className="flex flex-col items-start border border-gray p-3 text-left hover:border-electro-green"
+              onClick={() => play(name)}
+            >
               <span className="font-mono text-sm">{name}</span>
               <span className="font-mono text-[10px] break-all opacity-60">{file(name)}</span>
             </button>
@@ -49,17 +61,42 @@ export function SoundBoard() {
           {(Object.keys(slots) as Slot[]).map((slot) => (
             <label key={slot} className="flex flex-col gap-1 font-mono text-xs uppercase">
               {slot}
-              <select className="h-11 border border-gray bg-ink-2 px-2 normal-case" value={pick[slot]} onChange={(e) => { const name = e.target.value as Sfx; setPick({ ...pick, [slot]: name }); play(name); }}>
-                {names.map((name) => <option key={name} value={name}>{name}</option>)}
+              <select
+                className="h-11 border border-gray bg-ink-2 px-2 normal-case"
+                value={pick[slot]}
+                onChange={(e) => {
+                  const name = e.target.value as Sfx;
+                  setPick({ ...pick, [slot]: name });
+                  play(name);
+                }}
+              >
+                {names.map((name) => (
+                  <option key={name} value={name}>
+                    {name}
+                  </option>
+                ))}
               </select>
             </label>
           ))}
         </div>
         <div className="flex flex-col items-start gap-3">
-          <button type="button" className={btn} onPointerEnter={() => play(pick.hover)} onClick={() => { play(open ? pick.close : pick.open); setOpen(!open); }}>
+          <button
+            type="button"
+            className={btn}
+            onPointerEnter={() => play(pick.hover)}
+            onClick={() => {
+              play(open ? pick.close : pick.open);
+              setOpen(!open);
+            }}
+          >
             {open ? 'Close panel' : 'Open panel'}
           </button>
-          <button type="button" className={btn} onPointerEnter={() => play(pick.hover)} onClick={() => play(pick.click)}>
+          <button
+            type="button"
+            className={btn}
+            onPointerEnter={() => play(pick.hover)}
+            onClick={() => play(pick.click)}
+          >
             Plain button
           </button>
           {open && <div className="w-72 border border-electro-green p-6 font-mono text-xs">PANEL OPEN</div>}
