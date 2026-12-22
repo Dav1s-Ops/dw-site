@@ -2,10 +2,13 @@
 import { CATEGORIES, type Category } from '@/lib/categories';
 import { cn } from '@/lib/utils';
 
-interface Props { active?: Category }
+interface Props {
+  active?: Category;
+}
 const { active } = Astro.props;
 ---
-<nav aria-label="Categories" class="w-full max-w-[825px] overflow-hidden rounded-xl border border-gray">
+
+<nav aria-label="Categories" class="w-full max-w-206.25 overflow-hidden rounded-xl border border-gray">
   <h2 class="bg-ink-radial py-2 text-center font-display text-base font-semibold tracking-wide shadow-lg">
     {active ? `${CATEGORIES[active].label} Posts` : 'All Posts'}
   </h2>

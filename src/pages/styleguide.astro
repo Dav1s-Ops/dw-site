@@ -2,35 +2,54 @@
 import Base from '@/layouts/Base.astro';
 import { SoundButton } from '@/components/dw/SoundButton';
 import { CATEGORIES } from '@/lib/categories';
+import { RoleBox } from '@/components/home/RoleBox';
+import { LinkButtons } from '@/components/home/LinkButtons';
 
 const swatches = [
   ...Object.values(CATEGORIES).map((c) => ({ label: c.label, bg: c.bg })),
   { label: 'Violet lift', bg: 'bg-electro-violet' },
 ];
 ---
+
 <Base title="Styleguide" label="styleguide" readout="Styleguide → all parts">
   <h1 class="font-display text-[clamp(30px,4vw,44px)] leading-none font-semibold uppercase">Styleguide</h1>
-
   <section class="flex flex-col gap-3">
     <h2 class="readout">Colors</h2>
     <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-      {swatches.map((s) => <div class={`cut flex h-20 items-end p-3 font-display text-xs text-ink-0 ${s.bg}`}>{s.label}</div>)}
+      {swatches.map((s) => (
+        <div class={`cut flex h-20 items-end p-3 font-display text-xs text-ink-0 ${s.bg}`}>{s.label}</div>
+      ))}
     </div>
   </section>
-
   <section class="flex flex-col gap-3">
     <h2 class="readout">Text buttons · links</h2>
     <div class="flex flex-wrap items-center gap-3">
-      <a class="hud-tbtn" href="/blog"><span class="in">All posts</span></a>
-      <a class="hud-tbtn" href="https://github.com/Dav1s-Ops" style="--c: var(--color-electro-blue)"><span class="in">GitHub ↗</span></a>
-      <SoundButton client:visible color="var(--color-electro-yellow)">With sound</SoundButton>
-      <a class="hud-link" href="/work" style="--c: var(--color-electro-orange)">A text link in a card</a>
+      <a class="hud-tbtn" href="/blog">
+        <span class="in">All posts</span>
+      </a>
+      <a class="hud-tbtn" href="https://github.com/Dav1s-Ops" style="--c: var(--color-electro-blue)">
+        <span class="in">GitHub ↗</span>
+      </a>
+      <SoundButton client:visible color="var(--color-electro-yellow)">
+        With sound
+      </SoundButton>
+      <a class="hud-link" href="/work" style="--c: var(--color-electro-orange)">
+        A text link in a card
+      </a>
     </div>
   </section>
-
   <section class="flex flex-col gap-3">
     <h2 class="readout">Readouts</h2>
-    <p class="readout inline-flex items-center gap-3"><span class="hazard inline-block h-2 w-16"></span>DW // styleguide — node 00</p>
-    <p class="readout inline-flex items-center gap-3"><span class="hazard inline-block h-2 w-16" style="--c: var(--color-electro-red)"></span>Hazard in red</p>
+    <p class="readout inline-flex items-center gap-3">
+      <span class="hazard inline-block h-2 w-16"></span>DW // styleguide — node 00
+    </p>
+    <p class="readout inline-flex items-center gap-3">
+      <span class="hazard inline-block h-2 w-16" style="--c: var(--color-electro-red)"></span>Hazard in red
+    </p>
+  </section>
+  <section class="flex flex-col gap-3">
+    <h2 class="readout">Home · role box · icon buttons</h2>
+    <RoleBox client:visible />
+    <LinkButtons client:visible />
   </section>
 </Base>

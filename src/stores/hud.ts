@@ -1,4 +1,4 @@
-import { atom } from "nanostores";
+import { atom } from 'nanostores';
 
 export const $readout = atom<string | null>(null);
 export const $uplink = atom<null | 'open' | 'tx' | 'ack'>(null);

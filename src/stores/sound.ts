@@ -10,19 +10,21 @@ if (typeof window !== 'undefined') {
     if (saved !== null) $soundEnabled.set(saved === 'true');
   } catch {}
   $soundEnabled.listen((value) => {
-    try { localStorage.setItem(KEY, String(value)); } catch {}
+    try {
+      localStorage.setItem(KEY, String(value));
+    } catch {}
   });
 }
 
 // HUD sound library
 export const SFX = {
-  focus: '/sounds/vk_Focus.wav',          // link hover
-  select: '/sounds/vk_Select.wav',        // link / button click
-  back: '/sounds/btn_backG.wav',          // nav hover
-  blade: '/sounds/BladeSwitch_1.wav',     // nav click, menu open, uplink open
+  focus: '/sounds/vk_Focus.wav', // link hover
+  select: '/sounds/vk_Select.wav', // link / button click
+  back: '/sounds/btn_backG.wav', // nav hover
+  blade: '/sounds/BladeSwitch_1.wav', // nav click, menu open, uplink open
   up: '/sounds/snd_channelup.wav',
-  down: '/sounds/snd_channeldown.wav',    // close, sound off, errors
-  notify: '/sounds/NotifyPopup.wav',      // sound on, message sent
+  down: '/sounds/snd_channeldown.wav', // close, sound off, errors
+  notify: '/sounds/NotifyPopup.wav', // sound on, message sent
 
   // Unassigned for now, will update names as they get assigned to jobs
   hudOpen: '/sounds/HUD_open.wav',
