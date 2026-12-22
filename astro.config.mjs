@@ -9,6 +9,21 @@ import rehypeExternalLinks from 'rehype-external-links';
 import expressiveCode from 'astro-expressive-code';
 import rehypeLightbox from './src/plugins/rehype-lightbox.ts';
 import pagefind from 'astro-pagefind';
+import { fileURLToPath } from 'node:url';
+
+// Real GSAP can't load inside workerd's global scope (ticker uses setTimeout), so the
+// server/prerender environments get a no-op stub. Client builds are unaffected.
+const gsapServerStub = fileURLToPath(new URL('./src/lib/motion/gsap-server-stub.ts', import.meta.url));
+/** @type {import('vite').Plugin} */
+const gsapServerAlias = {
+  name: 'gsap-server-stub',
+  enforce: 'pre',
+  resolveId(source) {
+    if (this.environment?.name === 'client') return null;
+    if (source === 'gsap' || source.startsWith('gsap/') || source === '@gsap/react') return gsapServerStub;
+    return null;
+  },
+};
 
 // https://astro.build/config
 export default defineConfig({
@@ -42,9 +57,9 @@ export default defineConfig({
     },
   },
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), gsapServerAlias],
     optimizeDeps: { include: ['nanostores', '@nanostores/react', 'gsap', '@gsap/react'] },
-    ssr: { optimizeDeps: { include: ['nanostores', '@nanostores/react', 'gsap', '@gsap/react'] } },
+    ssr: { optimizeDeps: { include: ['nanostores', '@nanostores/react'] } },
   },
   markdown: {
     processor: unified({

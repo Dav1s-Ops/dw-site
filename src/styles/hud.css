@@ -289,6 +289,16 @@
     box-shadow: 0 1px 0 var(--c, var(--accent));
   }
 
+    /* Icon-button brackets: two strokes outside the top-left and bottom-right cuts that slide in on hover. */
+  .hud-br {
+    position: absolute; inset: -10px; width: calc(100% + 20px); height: calc(100% + 20px);
+    fill: none; stroke: var(--accent); stroke-width: 2; overflow: visible; pointer-events: none;
+  }
+  .hud-br path { opacity: 0; transition: opacity 0.22s ease-out, transform 0.22s ease-out; }
+  .hud-br .tl { transform: translate(-6px, -6px); }
+  .hud-br .br { transform: translate(6px, 6px); }
+  .hud-btn:is(:hover, :focus-visible) .hud-br path { opacity: 1; transform: none; }
+
   .hud-caret {
     display: inline-block;
     width: 0.55em;
