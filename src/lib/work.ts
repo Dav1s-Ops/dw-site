@@ -49,6 +49,21 @@ export function buildTrace(entries: CollectionEntry<'work'>[], now = new Date())
       span: { left: pct(start), width: Math.max(0.8, pct(end) - pct(start) - 0.35), row },
     };
   });
+  const ticks = Array.from({ length: t1 - t0 + 1 }, (_, k) => ({
+    left: pct(t0 + k),
+    label: k === t1 - t0 ? '' : `'${String(t0 + k).slice(2)}`,
+  }));
 
-  return { nodes, from: t0 }
+  const eras = (Object.keys(ERAS) as Era[]).map((era) => {
+    const inEra = nodes.filter((n) => n.era === era);
+    const left = Math.min(...inEra.map((n) => n.span.left));
+    const right = Math.max(...inEra.map((n) => n.span.left + n.span.width));
+    return { era, ...ERAS[era], left, width: right - left };
+  });
+
+  const lastAudio = nodes.findLast((n) => n.era === 'audio')?.pos ?? 0;
+  const firstCode = nodes.find((n) => n.era === 'code')?.pos ?? 100;
+  const trace = `linear-gradient(90deg, ${ERAS.audio.color} ${lastAudio}%, ${ERAS.code.color} ${firstCode}%)`;
+
+  return { nodes, ticks, eras, trace, from: t0 }
 }
