@@ -17,9 +17,19 @@ export function buildTrace(entries: CollectionEntry<'work'>[], now = new Date())
   const t0 = Math.floor(years(jobs[0].start));
   const t1 = Math.floor(years(now)) + 1;
   const pct = (y: number) => ((y - t0) / (t1 - t0)) * 100;
+  const rows: number[] = [];
 
   const nodes = jobs.map((job, i) => {
+    const start = years(job.start);
+    const end = years(job.end ?? now);
+    const months = Math.max(1, Math.round((end - start) * 12));
+    let row = 0;
+    while (rows[row] != null && rows[row] > start + 0.01) row++;
+    rows[row] = end;
+
     const era: Era = job.start < CODE_ERA ? 'audio' : 'code';
+    const y0 = job.start.getUTCFullYear();
+    const y1 = (job.end ?? now).getUTCFullYear();
     const num = String(i + 1).padStart(2, '0');
 
     return {
@@ -29,7 +39,14 @@ export function buildTrace(entries: CollectionEntry<'work'>[], now = new Date())
       era,
       color: ERAS[era].color,
       current: !job.end,
-      host: job.website ? new URL(job.website).host.replace(/^ww\./, '') : '',
+      host: job.website ? new URL(job.website).host.replace(/^www\./, '') : '',
+      pos: (i / (jobs.length - 1)) * 100,
+      align: i < 2 ? 'left' : i > jobs.length - 3 ? 'right' : 'center',
+      year: job.end ? String(y0) : 'NOW',
+      range: !job.end ? `${y0} - now` : y0 === y1 ? String(y0) : `${y0} - ${y1}`,
+      duration: !job.end ? 'Current' : months < 12 ? `${months} mo` : `${Math.round(months / 12)} yr${months >= 18 ? 's' : ''}`,
+      lit: Math.max(1, Math.min(12, Math.ceil(months / 4))),
+      span: { left: pct(start), width: Math.max(0.8, pct(end) - pct(start) - 0.35), row },
     };
   });
 
