@@ -8,7 +8,7 @@
 @keyframes wk-packet { from { transform: translateX(-90px); } to { transform: translateX(1200px); } }
 
 /* ── Nodes: a circle that morphs into a diamond when its job is open ───── */
-.wk-nd { position: absolute; top: 330px; width: 0; height: 0; z-index: 1; }
+.wk-nd { position: absolute; top: 314px; width: 0; height: 0; z-index: 1; }
 .wk-nd.is-open { z-index: 4; }
 .wk-node {
   position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; padding: 0; border: 0;

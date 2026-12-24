@@ -114,10 +114,10 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
           <span className="wk-ghost-num">{cur.num}</span>
           <span className="readout">Node {cur.num} / {nodes.length} · {cur.label}</span>
         </div>
-        <div aria-hidden="true" className="absolute inset-x-0 top-82.5 h-px bg-gray" />
-        <div aria-hidden="true" className="wk-ticks absolute inset-x-0 top-81.75 h-1.75" />
-        <div aria-hidden="true" className="wk-trace absolute inset-x-7 top-82.25 h-0.75" style={{ background: trace }} />
-        <div aria-hidden="true" className="wk-packet absolute inset-x-7 top-81.75 h-1.75 overflow-hidden"><span /></div>
+        <div aria-hidden="true" className="absolute inset-x-0 top-78.5 h-px bg-gray" />
+        <div aria-hidden="true" className="wk-ticks absolute inset-x-0 top-77.75 h-1.75" />
+        <div aria-hidden="true" className="wk-trace absolute inset-x-7 top-78.25 h-0.75" style={{ background: trace }} />
+        <div aria-hidden="true" className="wk-packet absolute inset-x-7 top-77.75 h-1.75 overflow-hidden"><span /></div>
         <div className="wk-track absolute inset-x-7 inset-y-0">
           {nodes.map((n) => {
             const isOpen = n.i === open;
