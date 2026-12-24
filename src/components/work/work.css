@@ -1,0 +1,94 @@
+.wk-ticks { background: repeating-linear-gradient(90deg, #2a2a2a 0 1px, transparent 1px 24px); }
+.wk-trace { box-shadow: 0 0 14px rgb(13 174 94 / 0.25); transform-origin: 0 50%; }
+.wk-packet span {
+  position: absolute; top: 0; left: 0; width: 90px; height: 7px;
+  background: linear-gradient(90deg, transparent, rgb(245 245 245 / 0.85), transparent);
+  animation: wk-packet 5.5s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+@keyframes wk-packet { from { transform: translateX(-90px); } to { transform: translateX(1200px); } }
+
+/* ── Nodes: a circle that morphs into a diamond when its job is open ───── */
+.wk-nd { position: absolute; top: 330px; width: 0; height: 0; z-index: 1; }
+.wk-nd.is-open { z-index: 4; }
+.wk-node {
+  position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; padding: 0; border: 0;
+  background: none; cursor: pointer; display: grid; place-items: center; outline: none; transition: filter 0.2s;
+}
+.wk-dot { position: relative; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; }
+.wk-dot::before {
+  content: ''; position: absolute; inset: 3px; box-sizing: border-box;
+  border: 2px solid var(--c); border-radius: 50%; background: #0a0a0a;
+  transition: transform 0.42s cubic-bezier(0.2, 0.9, 0.2, 1), background 0.25s;
+}
+.wk-dot i {
+  position: relative; width: 6px; height: 6px; border-radius: 50%; background: var(--c);
+  transition: background 0.25s;
+}
+.wk-edu .wk-dot i { display: none; }
+.wk-node:is(:hover, :focus-visible) .wk-dot::before { transform: scale(1.18); }
+.is-open .wk-dot::before { transform: scale(1.18); background: var(--c); }
+.is-open .wk-dot i { background: #0a0a0a; }
+.wk-node:is(:hover, :focus-visible), .is-open .wk-node { filter: drop-shadow(0 0 10px var(--c)); }
+.wk-node:focus-visible .wk-dot { outline: 2px solid var(--color-smoke); outline-offset: 3px; }
+
+.wk-ring, .wk-ping {
+  position: absolute; left: 2px; top: 2px; width: 40px; height: 40px;
+  fill: none; stroke: var(--c); stroke-width: 1.5; opacity: 0; pointer-events: none;
+}
+.wk-ping { animation: wk-ping 2.4s ease-out infinite; }
+@keyframes wk-ping { from { transform: scale(0.6); opacity: 0.8; } to { transform: scale(1.9); opacity: 0; } }
+
+.wk-year { transition: color 0.2s; }
+.is-open .wk-year { color: var(--color-smoke); }
+
+/* ── The card: opens upward from its node, on a glowing leader line ────── */
+.wk-lead {
+  position: absolute; left: 0; bottom: 14px; width: 1px; height: 30px;
+  background: var(--c); box-shadow: 0 0 8px var(--c); transform-origin: 50% 100%; transform: scaleY(0);
+}
+.is-open .wk-lead { transform: scaleY(1); }
+/* Centered on its node (-200px), but never past either end of the track. 1cqw is 1% of the track's width. */
+.wk-track { container-type: inline-size; z-index: 1; }
+.wk-cw {
+  position: absolute; bottom: 44px; width: 400px; visibility: hidden;
+  left: clamp(-28px - var(--pos) * 1cqw, -200px, 100cqw - 372px - var(--pos) * 1cqw);
+}
+.is-open .wk-cw { visibility: visible; }
+.wk-scan {
+  position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  background: var(--c); box-shadow: 0 0 14px var(--c); opacity: 0; pointer-events: none;
+}
+.wk-tag { margin-left: 8px; padding: 1px 5px; border: 1px solid #5a5a5a; font-weight: 400; color: var(--color-gray-light); }
+.wk-tag.on { border-color: var(--c); color: var(--color-smoke); }
+
+/* ── The calendar strip and the skill icons ────────────────────────────── */
+.wk-months { display: flex; gap: 2px; margin-bottom: 3px; }
+.wk-months i { flex: 1; height: 7px; background: #2c2c2c; }
+.wk-months i.on { background: var(--c); }
+.wk-skill img { display: block; clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); }
+
+/* ── The ghost number behind the stage ─────────────────────────────────── */
+.wk-ghost-num { font: 700 150px/0.9 var(--font-display); color: transparent; -webkit-text-stroke: 1px #3a3a3a; letter-spacing: -0.02em; }
+
+/* ── The timebase ruler ────────────────────────────────────────────────── */
+.wk-span { position: absolute; height: 4px; background: var(--c); opacity: 0.28; transition: opacity 0.3s, box-shadow 0.3s; }
+.wk-span.on { opacity: 1; box-shadow: 0 0 10px var(--c); }
+.wk-tick { position: absolute; top: 22px; width: 1px; height: 9px; background: #5a5a5a; }
+.wk-tick b { position: absolute; top: 13px; left: -14px; width: 28px; text-align: center; font: 400 11px var(--font-mono); color: #a8a7a6; }
+.wk-playhead { position: absolute; top: -6px; width: 1px; height: 38px; background: var(--color-smoke); transition: left 0.5s cubic-bezier(0.2, 0.9, 0.2, 1); }
+.wk-playhead::before { content: ''; position: absolute; left: -5px; top: -4px; border: 5px solid transparent; border-top-color: var(--color-smoke); }
+.wk-era { position: absolute; top: 58px; height: 5px; border: 1px solid var(--c); border-top: 0; opacity: 0.7; }
+.wk-era b { position: absolute; top: 9px; left: 0; font-weight: 400; white-space: nowrap; }
+
+/* ── Phone: the accordion ─────────────────────────────────────────────── */
+.wk-rail::before {
+  content: ''; position: absolute; left: 21px; top: 8px; bottom: 8px; width: 1px;
+  background: linear-gradient(180deg, #0dae5e, #0dae5e 50%, #8159ff 60%, #8159ff);
+}
+.wk-row .wk-dot { width: 19px; height: 19px; }
+.wk-row .wk-dot i { width: 7px; height: 7px; }
+.wk-row.is-open .wk-row-node { filter: drop-shadow(0 0 10px var(--c)); }
+.wk-chev { color: var(--color-readout); transition: transform 0.3s; }
+.wk-row.is-open .wk-chev { transform: rotate(180deg); color: var(--c); }
+.wk-panel { height: 0; overflow: hidden; }
+.wk-row.is-open .wk-panel { height: auto; }

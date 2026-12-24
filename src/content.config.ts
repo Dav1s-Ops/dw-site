@@ -21,13 +21,16 @@ const posts = defineCollection({
 const work = defineCollection({
   loader: file('src/data/work.yaml'),
   schema: z.object({
+    code: z.string(),
     title: z.string(),
     company: z.string(),
     website: z.url().optional(),
     start: z.coerce.date(),
-    end: z.coerce.date().optional(), // omit = current
+    end: z.coerce.date().optional(),
+    edu: z.boolean().default(false),
+    side: z.boolean().default(false), // neither audio nor software: shown in yellow
     summary: z.string(),
-    stack: z.array(z.string()),
+    stack: z.array(z.string()).default([]),
   }),
 });
 
