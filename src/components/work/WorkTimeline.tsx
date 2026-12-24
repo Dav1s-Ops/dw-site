@@ -1,8 +1,10 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ERAS, type Node } from '@/lib/work';
-import { canHover } from '@/lib/motion';
+import { gsap, useGSAP, reducedMotion, canHover } from '@/lib/motion';
 import { sfx } from '@/stores/sound';
 import './work.css';
+import { $readout } from '@/stores/hud';
+import { DESKTOP, hideCards, stageIntro, openCard, closeCard, ghostIn, setRows, listIntro, openRow, closeRow } from './WorkTimeline.motion';
 
 interface Props {
   nodes: Node[];
@@ -20,14 +22,44 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
   const [open, setOpen] = useState(last);
   const openRef = useRef(open);
   const [link, setLink] = useState<string | null>(null);
+  const intro = useRef<gsap.core.Timeline>(null);
+
+  const $ = (sel: string) => root.current!.querySelector(sel)!;
+  const nodeEl = (i: number) => $(`.wk-nd[data-i="${i}"]`);
+  const rowEl = (i: number) => $(`.wk-row[data-i="${i}"]`);
+
+  const { contextSafe } = useGSAP(() => {
+    const mm = gsap.matchMedia();
+    mm.add({ desktop: DESKTOP, reduce: '(prefers-reduced-motion: reduce)' }, ({ conditions }) => {
+      if (conditions!.reduce) return; // CSS alone shows the open job
+      if (conditions!.desktop) {
+        hideCards($('.wk-stage'));
+        intro.current = stageIntro($('.wk-stage'));
+        intro.current.add(() => { if (openRef.current >= 0) openCard(nodeEl(openRef.current)); }, 1.2);
+      } else {
+        setRows($('.wk-rail'), openRef.current);
+        listIntro($('.wk-rail'));
+      }
+    });
+  }, { scope: root });
 
   // Close the old job, open the new one.
-  const select = (i: number) => {
+  const select = contextSafe((i: number) => {
     const prev = openRef.current;
     if (i === prev) return;
+    intro.current?.progress(1); // a click during the intro skips to its end first
     openRef.current = i;
     setOpen(i);
-  };
+    if (reducedMotion()) return;
+
+    if (window.matchMedia(DESKTOP).matches) {
+      if (prev >= 0) closeCard(nodeEl(prev));
+      if (i >= 0) { openCard(nodeEl(i)); ghostIn($('.wk-ghost')); }
+    } else {
+      if (prev >= 0) closeRow(rowEl(prev));
+      if (i >= 0) openRow(rowEl(i));
+    }
+  });
 
   // Desktop: hover opens (with a tick only when it changes), click confirms.
   const hover = (i: number) => {
@@ -52,6 +84,20 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
     const n = Math.min(last, Math.max(0, keys[e.key]));
     root.current!.querySelector<HTMLElement>(`.wk-nd[data-i="${n}"] .wk-node`)?.focus();
   };
+
+  useEffect(() => {
+    const n = nodes[open];
+    $readout.set(link ? `↗ ${link}` : n ? `N${n.num} → ${n.host}` : null);
+  }, [open, link]);
+  useEffect(() => () => $readout.set(null), []);
+
+  const linkProps = (host: string) => ({
+    onPointerEnter: () => { setLink(host); if (canHover()) sfx('focus'); },
+    onPointerLeave: () => setLink(null),
+    onFocus: () => setLink(host),
+    onBlur: () => setLink(null),
+    onClick: () => sfx('select'),
+  });
 
   const cur = nodes[open] ?? nodes[last];
   const label = (n: Node) => `${n.i + 1} of ${nodes.length}: ${n.title}, ${n.company}`;
@@ -115,7 +161,7 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
                       </h2>
                       {n.website && (
                         <a data-reveal className="hud-link inline-flex items-center gap-1.5 self-start pb-0.5"
-                          href={n.website} target="_blank" rel="noopener noreferrer">
+                          href={n.website} target="_blank" rel="noopener noreferrer" {...linkProps(n.host)}>
                           {n.company}<Arrow />
                         </a>
                       )}
@@ -188,7 +234,7 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
                   <Stack items={n.stack} />
                   {n.website && (
                     <a className="hud-link inline-flex items-center gap-1.5 self-start pb-0.5"
-                      href={n.website} target="_blank" rel="noopener noreferrer">
+                      href={n.website} target="_blank" rel="noopener noreferrer" onClick={() => sfx('select')}>
                       {n.host}<Arrow />
                     </a>
                   )}

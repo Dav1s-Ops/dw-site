@@ -1,12 +1,28 @@
 - id: ucd
   code: UCD
-  title: Audio Engineer
+  title: Audio Engineer Student
   company: University of Colorado Denver
   website: https://www.ucdenver.edu/
-  start: 2016-08-01
-  end: 2012-11-01
-  edu: true
+  start: 2012-11-01
+  end: 2016-08-01
   summary: Completed my BA of Science in Recording Arts.
+  edu: true
+- id: illegal-petes
+  code: Illegal Pete's
+  title: Frontline Cook
+  company: Illegal Pete's
+  website: https://www.illegalpetes.com/
+  start: 2015-02-01
+  end: 2017-06-01
+  summary: Assembled food orders, served customers, and ran the register on the front line at Illegal Pete's.
+- id: larimer
+  code: Larimer Lounge
+  title: Live Sound Engineer
+  company: Larimer Lounge
+  website: https://larimerlounge.com/
+  start: 2017-05-01
+  end: 2019-02-01
+  summary: Ran sound for touring and local bands.
 - id: brown-note
   code: Brown Note
   title: A2 — Audio Technician
@@ -31,6 +47,14 @@
   start: 2021-03-01
   end: 2023-01-01
   summary: Upgraded studio to Dante Atmos AoIP, ran Pro Tools sessions in 7.1.4
+- id: camaraderie
+  code: Camaraderie Group
+  title: Specialty Lab Technician
+  company: Camaraderie Group
+  website: https://www.camgroup.com/
+  start: 2020-10-01
+  end: 2022-10-01
+  summary: Operated precision machinery, customized product mixes to meet potency standards, ensured safety through quality testing, and managed inventory audits and processes.
 - id: brown-note-integration
   code: Brown Note
   title: Integration Technician
@@ -41,7 +65,7 @@
   summary: I rejoined Brown Note Productions in the Integration Department, focusing on networking, AVL shipping/receiving, and rack building/design.
 - id: turing
   code: Turing
-  title: Software Engineer
+  title: Software Engineer Student
   company: Turing School of Software & Design
   website: https://turing.edu/
   start: 2023-01-01
@@ -55,7 +79,7 @@
   company: Tack Mobile
   website: https://tackmobile.com/
   start: 2024-01-01
-  end: 2024-05-01
+  end: 2024-06-01
   summary: Worked on Accolader, a web-based employee recognition system.
   stack: [Ruby, Rails, JS, Redis, AWS, Docker, Git]
 - id: thxrex
@@ -64,7 +88,7 @@
   company: ThxRex
   website: https://thxrex.com/
   start: 2024-05-01
-  end: 2024-12-01
+  end: 2025-01-01
   summary: Developed and tested the ThxRex B2B2C food web application.
   stack: [Ruby, Rails, JS, Tailwind, Heroku, Docker, Git]
 - id: calance
@@ -72,7 +96,7 @@
   title: Software Engineer
   company: Calance
   website: https://www.calanceus.com/
-  start: 2025-10-01
+  start: 2025-01-01
   end: 2026-02-01
   summary: Developed RPA tools using .NET Playwright & Selenium.
   stack: [C#, .NET, Linux, AWS]
