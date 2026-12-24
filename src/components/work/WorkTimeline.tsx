@@ -180,7 +180,7 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
         </div>
         {/* The timebase: the same jobs again, this time to scale. */}
         <div aria-hidden="true" className="cut absolute inset-x-3.5 top-92 bg-[linear-gradient(0deg,rgb(0_0_0/0.94),rgb(14_14_14/0.94))] px-3.5 pt-2.5 pb-3">
-          <div className="readout flex justify-between gap-3">
+          <div className="readout flex justify-between gap-5">
             <span>Timebase ≈ to scale</span>
             <span>{cur.range} · {cur.duration}</span>
           </div>
@@ -249,7 +249,7 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
   );
 }
 
-/** The years a job touched, one cell per month, lit for the months you were there. */
+/** One cell per month from the first to the last, with a gap wherever a new year starts. */
 function Duration({ node }: { node: Node }) {
   return (
     <div data-reveal className="flex flex-col gap-1.5">
@@ -257,15 +257,14 @@ function Duration({ node }: { node: Node }) {
         <span>Dur</span>
         <span className="text-smoke">{node.duration}</span>
       </div>
-      <div aria-hidden="true" className="flex gap-1.5">
-        {node.calendar.map((year) => (
-          <div key={year.label} className="flex-1">
-            <div className="wk-months">
-              {year.months.map((on, m) => <i key={m} className={on ? 'on' : ''} />)}
-            </div>
-            <span className="readout">{year.label}</span>
-          </div>
-        ))}
+      <div aria-hidden="true">
+        <div className="wk-months">
+          {node.strip.months.map((newYear, m) => <i key={m} className={newYear ? 'yr' : ''} />)}
+        </div>
+        <div className="readout flex justify-between gap-2.5">
+          <span>{node.strip.from}</span>
+          <span>{node.strip.to}</span>
+        </div>
       </div>
     </div>
   );

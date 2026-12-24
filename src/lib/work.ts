@@ -23,6 +23,9 @@ const formatMonths = (m: number) => {
   return [y && `${y} yr${y > 1 ? 's' : ''}`, mo && `${mo} mo`].filter(Boolean).join(' ');
 };
 
+const monthLabel = (d: Date) =>
+  `${d.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' })} '${String(d.getUTCFullYear()).slice(2)}`;
+
 export type Node = ReturnType<typeof buildTrace>['nodes'][number];
 
 export function buildTrace(entries: CollectionEntry<'work'>[], now = new Date()) {
@@ -60,14 +63,12 @@ export function buildTrace(entries: CollectionEntry<'work'>[], now = new Date())
       year: job.end ? String(y0) : 'NOW',
       range: !job.end ? `${y0} - now` : y0 === y1 ? String(y0) : `${y0} - ${y1}`,
       duration: formatMonths(m1 - m0 + 1),
-      // The calendar strip: each year the job touched, as twelve months that are on or off.
-      calendar: Array.from({ length: y1 - y0 + 1 }, (_, k) => ({
-        label: `'${String(y0 + k).slice(2)}`,
-        months: Array.from({ length: 12 }, (_, m) => {
-          const at = (y0 + k) * 12 + m;
-          return at >= m0 && at <= m1;
-        }),
-      })),
+      // The duration strip: one cell per month from the first to the last. `true` marks a January, where a new year starts.
+      strip: {
+        from: monthLabel(job.start),
+        to: job.end ? monthLabel(job.end) : 'Now',
+        months: Array.from({ length: m1 - m0 + 1 }, (_, k) => k > 0 && (m0 + k) % 12 === 0),
+      },
       span: { left: pct(start), width: Math.max(0.8, pct(end) - pct(start) - 0.35), row },
     };
   });

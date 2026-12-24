@@ -26,7 +26,7 @@ export function openCard(nd: Element) {
   const parts = q(card, '[data-reveal]');
   const title = card.querySelector('[data-text]')!;
   const skills = q(card, '.wk-skill');
-  const months = q(card, '.wk-months i.on');
+  const months = q(card, '.wk-months i');
   const brackets = q(card, '.hud-brk');
   const scan = card.querySelector('.wk-scan');
   const lead = nd.querySelector('.wk-lead');
@@ -93,7 +93,7 @@ export function openRow(row: Element) {
     .timeline()
     .fromTo(panel, { height: panel.offsetHeight }, { height: 'auto', duration: 0.5, ease: EASE.snap }, 0)
     .fromTo(panel.firstElementChild!.children, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.05 }, 0.08)
-    .fromTo(q(panel, '.wk-months i.on'), { opacity: 0.15 }, { opacity: 1, duration: 0.06, stagger: { amount: 0.4 } }, 0.2);
+    .fromTo(q(panel, '.wk-months i'), { opacity: 0.15 }, { opacity: 1, duration: 0.06, stagger: { amount: 0.4 } }, 0.2);
 }
 
 export function closeRow(row: Element) {
