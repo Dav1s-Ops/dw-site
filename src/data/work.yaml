@@ -14,6 +14,7 @@
   website: https://www.illegalpetes.com/
   start: 2015-02-01
   end: 2017-06-01
+  side: true
   summary: Assembled food orders, served customers, and ran the register on the front line at Illegal Pete's.
 - id: larimer
   code: Larimer Lounge
@@ -54,6 +55,7 @@
   website: https://www.camgroup.com/
   start: 2020-10-01
   end: 2022-10-01
+  side: true
   summary: Operated precision machinery, customized product mixes to meet potency standards, ensured safety through quality testing, and managed inventory audits and processes.
 - id: brown-note-integration
   code: Brown Note

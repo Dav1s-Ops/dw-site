@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import { WorkTimeline } from '@/components/work/WorkTimeline';
-import { buildTrace, ERAS } from '@/lib/work';
+import { buildTrace, ERAS, SIDE } from '@/lib/work';
 
 const { nodes, ticks, eras, trace, from } = buildTrace(await getCollection('work'));
 ---
@@ -13,7 +13,7 @@ const { nodes, ticks, eras, trace, from } = buildTrace(await getCollection('work
       <p class="readout">Career trace · {nodes.length} nodes · {from} → now</p>
     </div>
     <div class="readout flex flex-wrap items-center gap-x-5.5 gap-y-2.5">
-      {Object.values(ERAS).map((era) => (
+      {[...Object.values(ERAS), SIDE].map((era) => (
         <span class="inline-flex items-center gap-2">
           <span class="size-2.5 rounded-full bg-(--c) shadow-[0_0_8px_var(--c)]" style={`--c: ${era.color}`}></span>
           {era.legend}

@@ -28,6 +28,7 @@ const work = defineCollection({
     start: z.coerce.date(),
     end: z.coerce.date().optional(),
     edu: z.boolean().default(false),
+    side: z.boolean().default(false), // neither audio nor software: shown in yellow
     summary: z.string(),
     stack: z.array(z.string()).default([]),
   }),

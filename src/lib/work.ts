@@ -6,9 +6,22 @@ export const ERAS = {
 } as const;
 export type Era = keyof typeof ERAS;
 
+/** Jobs marked `side: true` in work.yaml: part of the timeline, but not of either craft. */
+export const SIDE = { label: 'Side job', legend: 'Side job', color: '#f0aa05' } as const;
+
 const CODE_ERA = new Date('2023-01-01');
 
 const years = (d: Date) => d.getUTCFullYear() + d.getUTCMonth() / 12;
+
+/** Months since year 0, so month math is plain subtraction. */
+const monthIndex = (d: Date) => d.getUTCFullYear() * 12 + d.getUTCMonth();
+
+/** 5 → "5 mo", 14 → "1 yr 2 mo", 24 → "2 yrs". */
+const formatMonths = (m: number) => {
+  const y = Math.floor(m / 12);
+  const mo = m % 12;
+  return [y && `${y} yr${y > 1 ? 's' : ''}`, mo && `${mo} mo`].filter(Boolean).join(' ');
+};
 
 export type Node = ReturnType<typeof buildTrace>['nodes'][number];
 
@@ -22,7 +35,6 @@ export function buildTrace(entries: CollectionEntry<'work'>[], now = new Date())
   const nodes = jobs.map((job, i) => {
     const start = years(job.start);
     const end = years(job.end ?? now);
-    const months = Math.max(1, Math.round((end - start) * 12));
     let row = 0;
     while (rows[row] != null && rows[row] > start + 0.01) row++;
     rows[row] = end;
@@ -30,6 +42,9 @@ export function buildTrace(entries: CollectionEntry<'work'>[], now = new Date())
     const era: Era = job.start < CODE_ERA ? 'audio' : 'code';
     const y0 = job.start.getUTCFullYear();
     const y1 = (job.end ?? now).getUTCFullYear();
+    // Every month you worked there, counting both the first and the last.
+    const m0 = monthIndex(job.start);
+    const m1 = monthIndex(job.end ?? now);
     const num = String(i + 1).padStart(2, '0');
 
     return {
@@ -37,15 +52,22 @@ export function buildTrace(entries: CollectionEntry<'work'>[], now = new Date())
       i,
       num,
       era,
-      color: ERAS[era].color,
+      color: job.side ? SIDE.color : ERAS[era].color,
+      label: job.side ? SIDE.label : ERAS[era].label,
       current: !job.end,
       host: job.website ? new URL(job.website).host.replace(/^www\./, '') : '',
       pos: (i / (jobs.length - 1)) * 100,
-      align: i < 2 ? 'left' : i > jobs.length - 3 ? 'right' : 'center',
       year: job.end ? String(y0) : 'NOW',
       range: !job.end ? `${y0} - now` : y0 === y1 ? String(y0) : `${y0} - ${y1}`,
-      duration: !job.end ? 'Current' : months < 12 ? `${months} mo` : `${Math.round(months / 12)} yr${months >= 18 ? 's' : ''}`,
-      lit: Math.max(1, Math.min(12, Math.ceil(months / 4))),
+      duration: formatMonths(m1 - m0 + 1),
+      // The calendar strip: each year the job touched, as twelve months that are on or off.
+      calendar: Array.from({ length: y1 - y0 + 1 }, (_, k) => ({
+        label: `'${String(y0 + k).slice(2)}`,
+        months: Array.from({ length: 12 }, (_, m) => {
+          const at = (y0 + k) * 12 + m;
+          return at >= m0 && at <= m1;
+        }),
+      })),
       span: { left: pct(start), width: Math.max(0.8, pct(end) - pct(start) - 0.35), row },
     };
   });
@@ -54,10 +76,11 @@ export function buildTrace(entries: CollectionEntry<'work'>[], now = new Date())
     label: k === t1 - t0 ? '' : `'${String(t0 + k).slice(2)}`,
   }));
 
+  // Era brackets: the first runs up to CODE_ERA, the second from there to today, so they always meet.
+  const handover = pct(years(CODE_ERA));
+  const bounds = { audio: [nodes[0].span.left, handover - 0.35], code: [handover, pct(years(now))] };
   const eras = (Object.keys(ERAS) as Era[]).map((era) => {
-    const inEra = nodes.filter((n) => n.era === era);
-    const left = Math.min(...inEra.map((n) => n.span.left));
-    const right = Math.max(...inEra.map((n) => n.span.left + n.span.width));
+    const [left, right] = bounds[era];
     return { era, ...ERAS[era], left, width: right - left };
   });
 
