@@ -8,7 +8,7 @@
 @keyframes wk-packet { from { transform: translateX(-90px); } to { transform: translateX(1200px); } }
 
 /* ── Nodes: a circle that morphs into a diamond when its job is open ───── */
-.wk-nd { position: absolute; top: 330px; width: 0; height: 0; z-index: 1; }
+.wk-nd { position: absolute; top: 314px; width: 0; height: 0; z-index: 1; }
 .wk-nd.is-open { z-index: 4; }
 .wk-node {
   position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; padding: 0; border: 0;
@@ -61,10 +61,10 @@
 .wk-tag { margin-left: 8px; padding: 1px 5px; border: 1px solid #5a5a5a; font-weight: 400; color: var(--color-gray-light); }
 .wk-tag.on { border-color: var(--c); color: var(--color-smoke); }
 
-/* ── The calendar strip and the skill icons ────────────────────────────── */
+/* ── The duration strip and the skill icons ────────────────────────────── */
 .wk-months { display: flex; gap: 2px; margin-bottom: 3px; }
-.wk-months i { flex: 1; height: 7px; background: #2c2c2c; }
-.wk-months i.on { background: var(--c); }
+.wk-months i { flex: 1; height: 7px; background: var(--c); }
+.wk-months i.yr { margin-left: 5px; } /* January: a new year starts here */
 .wk-skill img { display: block; clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); }
 
 /* ── The ghost number behind the stage ─────────────────────────────────── */

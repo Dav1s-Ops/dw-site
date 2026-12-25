@@ -70,8 +70,8 @@
   title: Software Engineer Student
   company: Turing School of Software & Design
   website: https://turing.edu/
-  start: 2023-01-01
-  end: 2023-09-01
+  start: 2023-03-01
+  end: 2023-11-01
   edu: true
   summary: Began my journey into Software Engineering after completing the Backend Engineering program.
   stack: [Ruby, Rails, JS, React, GraphQL, Git]
