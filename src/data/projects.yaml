@@ -1,17 +1,181 @@
-- id: personal-blog
-  title: Personal Blog
-  stack: Ruby on Rails
-  image: ../assets/projects/personal-blog.png
+- id: digital-factory
   order: 1
+  code: Digital Factory
+  title: Digital Factory platform
+  clearance: classified
+  tag: Work · Sonepar
+  initials: DF
+  origin: Work · Sonepar US
+  role: Fullstack Developer II
+  status: Active · 2026 — now
+  brief: Full-stack work on Sonepar US's Digital Factory, its omnichannel platform, across C# / .NET services, MongoDB data and the cloud infrastructure they run on.
+  topics:
+    - What I own on the team day to day
+    - Working in large C# / .NET / Java and MongoDB codebases
+    - Shipping services to Azure
+  stack: [C#, .NET, MongoDB, Java, Azure, Kubernetes]
+  lock: Proprietary · no public uplink
+- id: dav1s-dev
+  order: 2
+  code: dav1s.dev
+  title: dav1s.dev
+  clearance: open
+  tag: Personal · Astro
+  initials: DW
+  stamp: You are here
+  origin: Personal
+  role: Design + build
+  status: Live
+  source: Dav1s-Ops/dw-site
+  brief: 'This site. My portfolio and blog merged into one Astro site: posts are markdown in git, motion is GSAP, and the whole thing ships as a Cloudflare Worker.'
+  stack: [Astro, React, TypeScript, GSAP, Tailwind, Cloudflare]
+  links:
+    - { label: Website, href: 'https://dav1s.dev/' }
+- id: blazor-library
+  order: 3
+  code: Blazor Lib
+  title: Blazor Component Library
+  clearance: classified
+  tag: Internal · Blazor · .NET
+  initials: BCL
+  origin: Internal tooling
+  role: Builder + maintainer
+  status: Internal tool
+  brief: A Blazor component NuGet library that gives that supports internal web project UIs
+  topics:
+    - Exposing a component library to internal projects
+    - Designing components to match brands and specs
+    - Updating documentation for added team clarity
+  stack: [TypeScript, Node.js, .NET, Blazor]
+  lock: Internal · no public uplink
+- id: proximity
+  order: 4
+  code: Proximity
+  title: Store Proximity Finder
+  clearance: classified
+  tag: R&D · Blazor
+  initials: SP
+  origin: R&D · concept
+  role: Prototype build
+  status: Prototype
+  brief: 'A concept app for finding nearby stores: Blazor Server queries the Google Places API and plots the results on a Leaflet + OpenStreetMap map.'
+  topics:
+    - Calling Google Places from Blazor Server
+    - Mapping results with Leaflet + OpenStreetMap
+    - Why server-side Blazor for a quick prototype
+  stack: [Blazor, C#, Places API, Leaflet, OSM]
+  lock: Private prototype · no public uplink
+- id: rpa
+  order: 5
+  code: RPA
+  title: RPA Toolkit
+  clearance: classified
+  tag: Work · Calance
+  initials: RP
+  origin: Work · Calance
+  role: Software Engineer
+  status: 2025 — 2026
+  brief: "Robotic process automation tools: .NET services that drive web apps through Playwright and Selenium to take repetitive work off people's plates."
+  topics:
+    - Choosing Playwright or Selenium for a given flow
+    - Keeping browser bots stable when pages change
+    - Running unattended jobs on Linux and AWS
+  stack: [C#, .NET, Playwright, Selenium, Linux, AWS]
+  lock: Proprietary · no public uplink
+- id: accolader
+  order: 6
+  code: Accolader
+  title: Accolader.io
+  clearance: open
+  tag: Client · Tack
+  image: ../assets/projects/accolader.png
+  origin: Client · Tack Mobile
+  role: Software Engineer
+  status: Live product
+  source: Private repo
+  brief: A web-based employee recognition system. I worked on it as an intern at Tack Mobile.
+  stack: [Ruby, Rails, Redis, AWS, Docker]
+  lock: Code · client-owned
+  links:
+    - { label: Website, href: 'https://accolader.io/' }
+- id: personal-blog
+  order: 7
+  code: dw-blog-v3
+  title: Personal Blog
+  clearance: archive
+  tag: Personal · Rails
+  image: ../assets/projects/personal-blog.png
+  stamp: Archived
+  origin: Personal
+  role: Solo build
+  status: Retired · merged into dav1s.dev
+  source: Public repo
+  brief: My Rails + Postgres blog. Its black gradients and six accent colors became the palette for dav1s.dev.
+  stack: [Ruby, Rails, PostgreSQL, Fly.io]
   links:
     - { label: Website, href: 'https://dw-blog-v3.fly.dev/' }
     - { label: Code, href: 'https://github.com/Dav1s-Ops/dw-blog-v3' }
+- id: personal-portfolio
+  order: 8
+  code: dw-portfolio
+  title: Personal Portfolio
+  clearance: archive
+  tag: Personal · React
+  initials: PP
+  stamp: Archived
+  origin: Personal
+  role: Solo build
+  status: Retired · merged into dav1s.dev
+  source: Public repo
+  brief: 'My previous portfolio at dw-portfolio.com: a React + Vite single-page app with a scrolling work timeline, a self-typing role box and sound buttons. Its best ideas carried over to this site.'
+  stack: [React, Vite, Tailwind, Framer Motion]
+  links:
+    - { label: Website, href: 'https://dw-portfolio.com/' }
+    - { label: Code, href: 'https://github.com/Dav1s-Ops/personal-portfolio' }
 - id: whether-sweater
+  order: 9
+  code: Whether Sweater
   title: Whether Sweater
-  stack: React // Ruby on Rails
+  clearance: open
+  tag: Turing · React
   image: ../assets/projects/whether-sweater.png
-  order: 2
+  origin: Turing School
+  role: Full stack
+  status: Live demo
+  source: Public repos
+  brief: 'A weather app split in two: a React front end talking to a Ruby on Rails API.'
+  stack: [React, Ruby, Rails, Vercel]
   links:
     - { label: Website, href: 'https://whether-sweater-fe.vercel.app/' }
     - { label: Frontend, href: 'https://github.com/Dav1s-Ops/whether-sweater-fe' }
     - { label: Backend, href: 'https://github.com/Dav1s-Ops/whether_sweater_api' }
+- id: one-billion-seconds
+  order: 10
+  code: 1B Seconds
+  title: Seconds I’ve Been Alive
+  clearance: open
+  tag: Personal · JS
+  image: ../assets/projects/one-billion-seconds.png
+  origin: Personal
+  role: Solo build
+  status: Live
+  source: Public repo
+  brief: A small vanilla JavaScript page that counts the seconds you’ve been alive.
+  stack: [JavaScript, HTML, CSS, Vercel]
+  links:
+    - { label: Website, href: 'https://one-billion-seconds.vercel.app/' }
+    - { label: Code, href: 'https://github.com/Dav1s-Ops/one-billion-seconds' }
+- id: codedrills
+  order: 11
+  code: CodeDrills
+  title: CodeDrills
+  clearance: dev
+  tag: Personal · .NET
+  initials: CD
+  origin: Personal
+  role: Design + build
+  status: Planning
+  source: Not yet public
+  brief: 'A daily coding drill platform modeled on TOCA soccer training: short, focused reps you come back to every day.'
+  stack: [C#, .NET 10, Blazor]
+  lock: In planning · no uplink yet
