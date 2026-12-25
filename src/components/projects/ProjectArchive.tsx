@@ -2,10 +2,24 @@ import { useRef, useState, useEffect } from 'react';
 import type { Filter, FilterChip, ProjectFile } from '@/lib/projects';
 import { FileCard, FileRow } from './FileCard';
 import { Dossier, Panel, type LinkProps } from './Dossier';
-import { canHover } from '@/lib/motion';
+import { gsap, useGSAP, reducedMotion, canHover, Flip } from '@/lib/motion';
 import { $readout } from '@/stores/hud';
 import { sfx } from '@/stores/sound';
 import './projects.css';
+import {
+  DESKTOP,
+  hideDossiers,
+  setRows,
+  archiveIntro,
+  openDossier,
+  closeDossier,
+  openRow,
+  closeRow,
+  flipFilter,
+  tilt,
+  untilt,
+  type FlipState,
+} from './ProjectArchive.motion';
 
 type Vars = React.CSSProperties & Record<`--${string}`, string>;
 
@@ -19,6 +33,8 @@ export function ProjectArchive({ files, filters, index }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const rack = useRef<HTMLDivElement>(null);
+  const intro = useRef<gsap.core.Timeline>(null);
+  const flip = useRef<{ state: FlipState; height: number } | null>(null);
   const [open, setOpen] = useState(0);
   const [row, setRow] = useState(0);
   const [rackLabel, setRackLabel] = useState('');
@@ -30,6 +46,7 @@ export function ProjectArchive({ files, filters, index }: Props) {
   const shown = (f: ProjectFile, k = filter) => k === 'all' || f.clearance === k;
   const visible = (k = filter) => files.filter((f) => shown(f, k)).map((f) => f.i);
   const el = (sel: string) => root.current!.querySelector<HTMLElement>(sel)!;
+  const isDesktop = () => window.matchMedia(DESKTOP).matches;
 
   const paintRack = () => {
     const r = rack.current;
@@ -42,29 +59,71 @@ export function ProjectArchive({ files, filters, index }: Props) {
   };
   useEffect(paintRack, []);
 
-  const select = (i: number) => {
-    if (i === openRef.current || i < 0) return;
+  const { contextSafe } = useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add({ desktop: DESKTOP, reduce: '(prefers-reduced-motion: reduce)' }, ({ conditions }) => {
+        if (conditions!.reduce) return;
+        if (conditions!.desktop) {
+          hideDossiers(el('.pj-stage'));
+          intro.current = archiveIntro(root.current!, true).add(() => {
+            openDossier(el(`.pj-dossier[data-i="${openRef.current}"]`));
+          }, 0.65);
+        } else {
+          setRows(list.current!, rowRef.current);
+          intro.current = archiveIntro(root.current!, false).add(() => {
+            if (rowRef.current >= 0) openRow(el(`.pj-row[data-i="${rowRef.current}"]`));
+          }, 0.65);
+        }
+      });
+    },
+    { scope: root },
+  );
+
+  /** Desktop: load a file. Sticky: there's always one loaded. */
+  const select = contextSafe((i: number) => {
+    const prev = openRef.current;
+    if (i === prev || i < 0) return;
+    intro.current?.progress(1);
     openRef.current = i;
     setOpen(i);
-  };
+    if (!isDesktop()) return;
+    el(`.pj-file[data-i="${i}"]`).scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
+    if (reducedMotion()) return;
+    closeDossier(el(`.pj-dossier[data-i="${prev}"]`));
+    openDossier(el(`.pj-dossier[data-i="${i}"]`));
+  });
 
-  const toggle = (i: number) => {
-    const next = i === rowRef.current ? -1 : i;
+  /** Phone: open a row, or close it if it's the open one. */
+  const toggle = contextSafe((i: number) => {
+    const prev = rowRef.current;
+    const next = i === prev ? -1 : i;
+    intro.current?.progress(1);
     rowRef.current = next;
     setRow(next);
-  };
+    if (reducedMotion()) return;
+    if (prev >= 0) closeRow(el(`.pj-row[data-i="${prev}"]`));
+    if (next >= 0) openRow(el(`.pj-row[data-i="${next}"]`));
+  });
 
-  const pickFilter = (k: Filter) => {
+  /** Clicking the active chip again goes back to All. */
+  const pickFilter = contextSafe((k: Filter) => {
     const next = k === filter ? 'all' : k;
     if (next === filter) return;
+    intro.current?.progress(1);
     sfx('select');
+    if (!reducedMotion()) {
+      const items = root.current!.querySelectorAll(isDesktop() ? '.pj-file' : '.pj-row');
+      flip.current = { state: Flip.getState(items), height: list.current!.offsetHeight };
+    }
     setFilter(next);
 
     // Never leave a hidden file loaded, or a hidden row open.
     const vis = visible(next);
     if (!vis.includes(openRef.current)) select(vis[0]);
     if (rowRef.current >= 0 && !vis.includes(rowRef.current)) toggle(rowRef.current);
-  };
+    if (reducedMotion()) requestAnimationFrame(paintRack);
+  });
 
   const onRackKey = (e: React.KeyboardEvent) => {
     const vis = visible();
@@ -88,6 +147,13 @@ export function ProjectArchive({ files, filters, index }: Props) {
     select(n);
   };
 
+  const onTilt = contextSafe((e: React.PointerEvent<HTMLButtonElement>) => {
+    if (canHover() && !reducedMotion()) tilt(e.currentTarget, e);
+  });
+  const onUntilt = contextSafe((e: React.PointerEvent<HTMLButtonElement>) => {
+    if (!reducedMotion()) untilt(e.currentTarget);
+  });
+
   useEffect(() => {
     const f = files[open];
     $readout.set(link ? `↗ ${link}` : `F${f.num} → ${f.label}`);
@@ -105,6 +171,16 @@ export function ProjectArchive({ files, filters, index }: Props) {
     onClick: () => sfx('bladeOpen'),
   });
   const phoneLinks: LinkProps = () => ({ onClick: () => sfx('select') });
+
+  useGSAP(
+    () => {
+      const f = flip.current;
+      if (!f) return;
+      flip.current = null;
+      flipFilter(f.state, isDesktop() ? null : list.current, f.height, paintRack);
+    },
+    { dependencies: [filter], scope: root },
+  );
 
   return (
     <div ref={root} className="flex flex-col gap-5.5">
@@ -167,6 +243,8 @@ export function ProjectArchive({ files, filters, index }: Props) {
               onEnter={() => {
                 if (canHover() && f.i !== openRef.current) sfx('focus');
               }}
+              onMove={onTilt}
+              onLeave={onUntilt}
             />
           ))}
         </div>

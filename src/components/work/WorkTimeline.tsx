@@ -3,9 +3,21 @@ import { type Node } from '@/lib/work';
 import { skillIcon } from '@/lib/skills';
 import { gsap, useGSAP, reducedMotion, canHover } from '@/lib/motion';
 import { sfx } from '@/stores/sound';
-import './work.css';
 import { $readout } from '@/stores/hud';
-import { DESKTOP, hideCards, stageIntro, openCard, closeCard, ghostIn, setRows, listIntro, openRow, closeRow } from './WorkTimeline.motion';
+import {
+  DESKTOP,
+  hideCards,
+  stageIntro,
+  openCard,
+  closeCard,
+  ghostIn,
+  setRows,
+  listIntro,
+  openRow,
+  closeRow,
+} from './WorkTimeline.motion';
+import { Arrow } from '../hud/parts';
+import './work.css';
 
 interface Props {
   nodes: Node[];
@@ -29,20 +41,25 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
   const nodeEl = (i: number) => $(`.wk-nd[data-i="${i}"]`);
   const rowEl = (i: number) => $(`.wk-row[data-i="${i}"]`);
 
-  const { contextSafe } = useGSAP(() => {
-    const mm = gsap.matchMedia();
-    mm.add({ desktop: DESKTOP, reduce: '(prefers-reduced-motion: reduce)' }, ({ conditions }) => {
-      if (conditions!.reduce) return; // CSS alone shows the open job
-      if (conditions!.desktop) {
-        hideCards($('.wk-stage'));
-        intro.current = stageIntro($('.wk-stage'));
-        intro.current.add(() => { if (openRef.current >= 0) openCard(nodeEl(openRef.current)); }, 1.2);
-      } else {
-        setRows($('.wk-rail'), openRef.current);
-        listIntro($('.wk-rail'));
-      }
-    });
-  }, { scope: root });
+  const { contextSafe } = useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add({ desktop: DESKTOP, reduce: '(prefers-reduced-motion: reduce)' }, ({ conditions }) => {
+        if (conditions!.reduce) return; // CSS alone shows the open job
+        if (conditions!.desktop) {
+          hideCards($('.wk-stage'));
+          intro.current = stageIntro($('.wk-stage'));
+          intro.current.add(() => {
+            if (openRef.current >= 0) openCard(nodeEl(openRef.current));
+          }, 1.2);
+        } else {
+          setRows($('.wk-rail'), openRef.current);
+          listIntro($('.wk-rail'));
+        }
+      });
+    },
+    { scope: root },
+  );
 
   // Close the old job, open the new one.
   const select = contextSafe((i: number) => {
@@ -55,7 +72,10 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
 
     if (window.matchMedia(DESKTOP).matches) {
       if (prev >= 0) closeCard(nodeEl(prev));
-      if (i >= 0) { openCard(nodeEl(i)); ghostIn($('.wk-ghost')); }
+      if (i >= 0) {
+        openCard(nodeEl(i));
+        ghostIn($('.wk-ghost'));
+      }
     } else {
       if (prev >= 0) closeRow(rowEl(prev));
       if (i >= 0) openRow(rowEl(i));
@@ -93,7 +113,10 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
   useEffect(() => () => $readout.set(null), []);
 
   const linkProps = (host: string) => ({
-    onPointerEnter: () => { setLink(host); if (canHover()) sfx('focus'); },
+    onPointerEnter: () => {
+      setLink(host);
+      if (canHover()) sfx('focus');
+    },
     onPointerLeave: () => setLink(null),
     onFocus: () => setLink(host),
     onBlur: () => setLink(null),
@@ -112,12 +135,20 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
           className={`wk-ghost pointer-events-none absolute top-1 flex flex-col gap-1.5 ${cur.era === 'audio' ? 'right-7 items-end' : 'left-7'}`}
         >
           <span className="wk-ghost-num">{cur.num}</span>
-          <span className="readout">Node {cur.num} / {nodes.length} · {cur.label}</span>
+          <span className="readout">
+            Node {cur.num} / {nodes.length} · {cur.label}
+          </span>
         </div>
         <div aria-hidden="true" className="absolute inset-x-0 top-78.5 h-px bg-gray" />
         <div aria-hidden="true" className="wk-ticks absolute inset-x-0 top-77.75 h-1.75" />
-        <div aria-hidden="true" className="wk-trace absolute inset-x-7 top-78.25 h-0.75" style={{ background: trace }} />
-        <div aria-hidden="true" className="wk-packet absolute inset-x-7 top-77.75 h-1.75 overflow-hidden"><span /></div>
+        <div
+          aria-hidden="true"
+          className="wk-trace absolute inset-x-7 top-78.25 h-0.75"
+          style={{ background: trace }}
+        />
+        <div aria-hidden="true" className="wk-packet absolute inset-x-7 top-77.75 h-1.75 overflow-hidden">
+          <span />
+        </div>
         <div className="wk-track absolute inset-x-7 inset-y-0">
           {nodes.map((n) => {
             const isOpen = n.i === open;
@@ -137,13 +168,26 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
                   aria-controls={`wk-card-${n.i}`}
                   onPointerEnter={() => hover(n.i)}
                   onFocus={() => select(n.i)}
-                  onClick={() => { sfx('select'); select(n.i); }}
+                  onClick={() => {
+                    sfx('select');
+                    select(n.i);
+                  }}
                 >
-                  <svg className="wk-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" /></svg>
-                  {n.current && <svg className="wk-ping" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="10" /></svg>}
-                  <span className="wk-dot"><i /></span>
+                  <svg className="wk-ring" viewBox="0 0 40 40" aria-hidden="true">
+                    <circle cx="20" cy="20" r="18" />
+                  </svg>
+                  {n.current && (
+                    <svg className="wk-ping" viewBox="0 0 40 40" aria-hidden="true">
+                      <circle cx="20" cy="20" r="10" />
+                    </svg>
+                  )}
+                  <span className="wk-dot">
+                    <i />
+                  </span>
                 </button>
-                <span aria-hidden="true" className="wk-year readout absolute top-6 -left-10 w-20 text-center">{n.year}</span>
+                <span aria-hidden="true" className="wk-year readout absolute top-6 -left-10 w-20 text-center">
+                  {n.year}
+                </span>
                 <div className="wk-cw" id={`wk-card-${n.i}`} role="region" aria-label={label(n)}>
                   <div className="cut bg-gray p-px">
                     <div className="cut relative flex flex-col gap-2.25 bg-ink-rise px-4.5 pt-4 pb-4.5">
@@ -158,47 +202,75 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
                       </div>
                       <h2 className="relative font-display text-lg/tight font-medium text-smoke">
                         <span className="opacity-0">{n.title}</span>
-                        <span data-text={n.title} aria-hidden="true" className="absolute inset-0 overflow-hidden">{n.title}</span>
+                        <span data-text={n.title} aria-hidden="true" className="absolute inset-0 overflow-hidden">
+                          {n.title}
+                        </span>
                       </h2>
                       {n.website && (
-                        <a data-reveal className="hud-link inline-flex items-center gap-1.5 self-start pb-0.5"
-                          href={n.website} target="_blank" rel="noopener noreferrer" {...linkProps(n.host)}>
-                          {n.company}<Arrow />
+                        <a
+                          data-reveal
+                          className="hud-link inline-flex items-center gap-1.5 self-start pb-0.5"
+                          href={n.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          {...linkProps(n.host)}
+                        >
+                          {n.company}
+                          <Arrow />
                         </a>
                       )}
-                      <p data-reveal className="text-[13px]/[1.55] text-gray-light">{n.summary}</p>
+                      <p data-reveal className="text-[13px]/[1.55] text-gray-light">
+                        {n.summary}
+                      </p>
                       <Duration node={n} />
                       <Stack items={n.stack} />
                     </div>
                   </div>
-                  <svg className="hud-brk tl" viewBox="0 0 34 34" aria-hidden="true"><path d="M2 26V14L14 2h12" /></svg>
-                  <svg className="hud-brk br" viewBox="0 0 34 34" aria-hidden="true"><path d="M32 8v12L20 32H8" /></svg>
+                  <svg className="hud-brk tl" viewBox="0 0 34 34" aria-hidden="true">
+                    <path d="M2 26V14L14 2h12" />
+                  </svg>
+                  <svg className="hud-brk br" viewBox="0 0 34 34" aria-hidden="true">
+                    <path d="M32 8v12L20 32H8" />
+                  </svg>
                 </div>
               </div>
             );
           })}
         </div>
         {/* The timebase: the same jobs again, this time to scale. */}
-        <div aria-hidden="true" className="cut absolute inset-x-3.5 top-92 bg-[linear-gradient(0deg,rgb(0_0_0/0.94),rgb(14_14_14/0.94))] px-3.5 pt-2.5 pb-3">
+        <div
+          aria-hidden="true"
+          className="cut absolute inset-x-3.5 top-92 bg-[linear-gradient(0deg,rgb(0_0_0/0.94),rgb(14_14_14/0.94))] px-3.5 pt-2.5 pb-3"
+        >
           <div className="readout flex justify-between gap-5">
             <span>Timebase ≈ to scale</span>
-            <span>{cur.range} · {cur.duration}</span>
+            <span>
+              {cur.range} · {cur.duration}
+            </span>
           </div>
           <div className="relative mt-3 h-20">
             {nodes.map((n) => (
               <span
                 key={n.i}
                 className={`wk-span ${n.i === open ? 'on' : ''}`}
-                style={{ left: `${n.span.left}%`, width: `${n.span.width}%`, top: n.span.row * 7, '--c': n.color } as Vars}
+                style={
+                  { left: `${n.span.left}%`, width: `${n.span.width}%`, top: n.span.row * 7, '--c': n.color } as Vars
+                }
               />
             ))}
             <span className="absolute inset-x-0 top-6.5 h-px bg-gray" />
             {ticks.map((t) => (
-              <span key={t.left} className="wk-tick" style={{ left: `${t.left}%` }}><b>{t.label}</b></span>
+              <span key={t.left} className="wk-tick" style={{ left: `${t.left}%` }}>
+                <b>{t.label}</b>
+              </span>
             ))}
             <span className="wk-playhead" style={{ left: `${cur.span.left}%` }} />
             {eras.map((e) => (
-              <span key={e.era} className="wk-era" style={{ left: `${e.left}%`, width: `${e.width}%`, '--c': e.color } as Vars}>
+              <span
+                key={e.era}
+                className="wk-era"
+                style={{ left: `${e.left}%`, width: `${e.width}%`, '--c': e.color } as Vars}
+              >
                 <b className="readout">{e.label}</b>
               </span>
             ))}
@@ -210,7 +282,12 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
         {[...nodes].reverse().map((n) => {
           const isOpen = n.i === open;
           return (
-            <li key={n.i} data-i={n.i} className={`wk-row ${n.edu ? 'wk-edu' : ''} ${isOpen ? 'is-open' : ''}`} style={{ '--c': n.color } as Vars}>
+            <li
+              key={n.i}
+              data-i={n.i}
+              className={`wk-row ${n.edu ? 'wk-edu' : ''} ${isOpen ? 'is-open' : ''}`}
+              style={{ '--c': n.color } as Vars}
+            >
               <button
                 type="button"
                 className="grid min-h-18 w-full grid-cols-[43px_minmax(0,1fr)_18px] items-center py-2.5 text-left text-smoke"
@@ -218,13 +295,28 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
                 aria-controls={`wk-panel-${n.i}`}
                 onClick={() => toggle(n.i)}
               >
-                <span aria-hidden="true" className="wk-row-node grid place-items-center"><span className="wk-dot"><i /></span></span>
+                <span aria-hidden="true" className="wk-row-node grid place-items-center">
+                  <span className="wk-dot">
+                    <i />
+                  </span>
+                </span>
                 <span className="flex min-w-0 flex-col gap-0.75">
-                  <span className="readout">{n.range} · N{n.num}</span>
+                  <span className="readout">
+                    {n.range} · N{n.num}
+                  </span>
                   <span className="font-display text-[15px]/[1.3] font-medium">{n.title}</span>
                   <span className="text-[13px] text-gray-light">{n.company}</span>
                 </span>
-                <svg className="wk-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <svg
+                  className="wk-chev"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
                   <path d="M6 9l6 6 6-6" />
                 </svg>
               </button>
@@ -234,9 +326,15 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
                   <Duration node={n} />
                   <Stack items={n.stack} />
                   {n.website && (
-                    <a className="hud-link inline-flex items-center gap-1.5 self-start pb-0.5"
-                      href={n.website} target="_blank" rel="noopener noreferrer" onClick={() => sfx('select')}>
-                      {n.host}<Arrow />
+                    <a
+                      className="hud-link inline-flex items-center gap-1.5 self-start pb-0.5"
+                      href={n.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => sfx('select')}
+                    >
+                      {n.host}
+                      <Arrow />
                     </a>
                   )}
                 </div>
@@ -259,7 +357,9 @@ function Duration({ node }: { node: Node }) {
       </div>
       <div aria-hidden="true">
         <div className="wk-months">
-          {node.strip.months.map((newYear, m) => <i key={m} className={newYear ? 'yr' : ''} />)}
+          {node.strip.months.map((newYear, m) => (
+            <i key={m} className={newYear ? 'yr' : ''} />
+          ))}
         </div>
         <div className="readout flex justify-between gap-2.5">
           <span>{node.strip.from}</span>
@@ -286,9 +386,3 @@ function Stack({ items }: { items: string[] }) {
     </ul>
   );
 }
-
-const Arrow = () => (
-  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-    <path d="M7 17L17 7M8 7h9v9" />
-  </svg>
-);
