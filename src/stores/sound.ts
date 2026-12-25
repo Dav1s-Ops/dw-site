@@ -38,6 +38,8 @@ export const SFX = {
   inactiveSelect: '/sounds/btn_InactiveSelect.wav',
   progress: '/sounds/progress_meter.wav',
   complete: '/sounds/dl_complete.wav',
+  up2: '/sounds/snd_channelup2.wav',
+  down2: '/sounds/snd_channeldown2.wav',
 } as const;
 export type Sfx = keyof typeof SFX;
 

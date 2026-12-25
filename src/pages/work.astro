@@ -6,11 +6,13 @@ import { buildTrace, ERAS, SIDE } from '@/lib/work';
 
 const { nodes, ticks, eras, trace, from } = buildTrace(await getCollection('work'));
 ---
+
 <Base title="Work">
   <header class="flex flex-wrap items-end justify-between gap-x-8 gap-y-3.5">
     <div class="flex flex-col gap-2">
-      <h1 class="font-display text-[clamp(30px,4vw,44px)] leading-none font-semibold tracking-[0.02em] uppercase">Work</h1>
-      <p class="readout">Career trace · {nodes.length} nodes · {from} → now</p>
+      <h1 class="font-display text-[clamp(30px,4vw,44px)] leading-none font-semibold tracking-[0.02em] uppercase">
+        Work
+      </h1>
     </div>
     <div class="readout flex flex-wrap items-center gap-x-5.5 gap-y-2.5">
       {[...Object.values(ERAS), SIDE].map((era) => (

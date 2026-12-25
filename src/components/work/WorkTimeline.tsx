@@ -244,9 +244,6 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
         >
           <div className="readout flex justify-between gap-5">
             <span>Timebase ≈ to scale</span>
-            <span>
-              {cur.range} · {cur.duration}
-            </span>
           </div>
           <div className="relative mt-3 h-20">
             {nodes.map((n) => (

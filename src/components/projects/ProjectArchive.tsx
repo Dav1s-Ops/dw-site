@@ -111,7 +111,7 @@ export function ProjectArchive({ files, filters, index }: Props) {
     const next = k === filter ? 'all' : k;
     if (next === filter) return;
     intro.current?.progress(1);
-    sfx('select');
+    sfx('inactiveFocus');
     if (!reducedMotion()) {
       const items = root.current!.querySelectorAll(isDesktop() ? '.pj-file' : '.pj-row');
       flip.current = { state: Flip.getState(items), height: list.current!.offsetHeight };
@@ -163,12 +163,12 @@ export function ProjectArchive({ files, filters, index }: Props) {
   const linkProps: LinkProps = (host) => ({
     onPointerEnter: () => {
       setLink(host);
-      if (canHover()) sfx('focus');
+      if (canHover()) sfx('down', 0.15);
     },
     onPointerLeave: () => setLink(null),
     onFocus: () => setLink(host),
     onBlur: () => setLink(null),
-    onClick: () => sfx('bladeOpen'),
+    onClick: () => sfx('up', 0.15),
   });
   const phoneLinks: LinkProps = () => ({ onClick: () => sfx('select') });
 
@@ -189,7 +189,6 @@ export function ProjectArchive({ files, filters, index }: Props) {
           <h1 className="font-display text-[clamp(30px,4vw,44px)] leading-none font-semibold tracking-[0.02em] uppercase">
             Projects
           </h1>
-          <p className="readout">{index}</p>
         </div>
         <div role="group" aria-label="Filter files by clearance" className="flex flex-wrap gap-2">
           {filters.map((f) => (
@@ -200,9 +199,6 @@ export function ProjectArchive({ files, filters, index }: Props) {
               style={{ '--c': f.color } as Vars}
               aria-pressed={filter === f.key}
               onClick={() => pickFilter(f.key)}
-              onPointerEnter={() => {
-                if (canHover()) sfx('focus');
-              }}
             >
               <span className="in">
                 <span className="hud-lamp" />
@@ -237,11 +233,11 @@ export function ProjectArchive({ files, filters, index }: Props) {
               selected={f.i === open}
               shown={shown(f)}
               onSelect={() => {
-                if (f.i !== openRef.current) sfx('select');
+                if (f.i !== openRef.current) sfx('btnFocus', 0.1);
                 select(f.i);
               }}
               onEnter={() => {
-                if (canHover() && f.i !== openRef.current) sfx('focus');
+                if (canHover() && f.i !== openRef.current) sfx('bladeOpen');
               }}
               onMove={onTilt}
               onLeave={onUntilt}
