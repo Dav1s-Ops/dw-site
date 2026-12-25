@@ -291,28 +291,131 @@
 
   /* Icon-button brackets: two strokes outside the top-left and bottom-right cuts that slide in on hover. */
   .hud-br {
-    position: absolute; inset: -10px; width: calc(100% + 20px); height: calc(100% + 20px);
-    fill: none; stroke: var(--accent); stroke-width: 2; overflow: visible; pointer-events: none;
+    position: absolute;
+    inset: -10px;
+    width: calc(100% + 20px);
+    height: calc(100% + 20px);
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    overflow: visible;
+    pointer-events: none;
   }
-  .hud-br path { opacity: 0; transition: opacity 0.22s ease-out, transform 0.22s ease-out; }
-  .hud-br .tl { transform: translate(-6px, -6px); }
-  .hud-br .br { transform: translate(6px, 6px); }
-  .hud-btn:is(:hover, :focus-visible) .hud-br path { opacity: 1; transform: none; }
+  .hud-br path {
+    opacity: 0;
+    transition:
+      opacity 0.22s ease-out,
+      transform 0.22s ease-out;
+  }
+  .hud-br .tl {
+    transform: translate(-6px, -6px);
+  }
+  .hud-br .br {
+    transform: translate(6px, 6px);
+  }
+  .hud-btn:is(:hover, :focus-visible) .hud-br path {
+    opacity: 1;
+    transform: none;
+  }
 
   /* Corner brackets outside a panel's top-left and bottom-right cuts (cards, dossiers, the uplink). */
-  .hud-brk { position: absolute; width: 34px; height: 34px; fill: none; stroke: var(--c, var(--accent)); stroke-width: 2; overflow: visible; pointer-events: none; }
-  .hud-brk.tl { left: -6px; top: -6px; }
-  .hud-brk.br { right: -6px; bottom: -6px; }
+  .hud-brk {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    fill: none;
+    stroke: var(--c, var(--accent));
+    stroke-width: 2;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .hud-brk.tl {
+    left: -6px;
+    top: -6px;
+  }
+  .hud-brk.br {
+    right: -6px;
+    bottom: -6px;
+  }
 
   /* Skewed segment meter: <span class="hud-segs"><i class="on"></i>…</span>. Lit segments take --c. */
-  .hud-segs { display: flex; gap: 3px; }
-  .hud-segs i { width: 9px; height: 6px; background: #2c2c2c; transform: skewX(-40deg); }
-  .hud-segs i.on { background: var(--c, var(--accent)); }
+  .hud-segs {
+    display: flex;
+    gap: 3px;
+  }
+  .hud-segs i {
+    width: 9px;
+    height: 6px;
+    background: #2c2c2c;
+    transform: skewX(-40deg);
+  }
+  .hud-segs i.on {
+    background: var(--c, var(--accent));
+  }
 
   /* Stack chip: a technology name in a 1px box. */
   .hud-chip {
-    padding: 3px 8px; border: 1px solid var(--color-gray);
-    font: 400 11px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-gray-light);
+    padding: 3px 8px;
+    border: 1px solid var(--color-gray);
+    font: 400 11px var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-gray-light);
+  }
+
+  /* Status lamp: a glowing dot in --c. */
+  .hud-lamp {
+    display: inline-block;
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c, var(--accent));
+    box-shadow: 0 0 8px var(--c, var(--accent));
+  }
+
+  /* Filter chip (40px, 9px cuts): lamp + label + count. aria-pressed outlines it in --c. */
+  .hud-flt {
+    display: inline-block;
+    flex: none;
+    padding: 1px;
+    border: 0;
+    background: var(--color-gray);
+    cursor: pointer;
+    outline: none;
+    clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+    transition: background 0.2s;
+  }
+  .hud-flt .in {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    height: 38px;
+    padding: 0 13px;
+    background: linear-gradient(0deg, #000, #1a1a1a);
+    clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+    font: 400 11px var(--font-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-gray-light);
+    transition: color 0.2s;
+  }
+  .hud-flt b {
+    font-weight: 400;
+    color: var(--c);
+  }
+  .hud-flt:is(:hover, :focus-visible) {
+    background: var(--color-readout);
+  }
+  .hud-flt:focus-visible .in {
+    color: var(--color-smoke);
+  }
+  .hud-flt[aria-pressed='true'] {
+    background: var(--c);
+  }
+  .hud-flt[aria-pressed='true'] .in {
+    color: var(--color-smoke);
+    background: linear-gradient(0deg, #000, #1d1d1d);
   }
 
   .hud-caret {
