@@ -1,7 +1,10 @@
 import { useRef, useState, useEffect } from 'react';
 import type { Filter, FilterChip, ProjectFile } from '@/lib/projects';
 import { FileCard, FileRow } from './FileCard';
-import { Dossier, Panel } from './Dossier';
+import { Dossier, Panel, type LinkProps } from './Dossier';
+import { canHover } from '@/lib/motion';
+import { $readout } from '@/stores/hud';
+import { sfx } from '@/stores/sound';
 import './projects.css';
 
 type Vars = React.CSSProperties & Record<`--${string}`, string>;
@@ -20,6 +23,7 @@ export function ProjectArchive({ files, filters, index }: Props) {
   const [row, setRow] = useState(0);
   const [rackLabel, setRackLabel] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
+  const [link, setLink] = useState<string | null>(null);
   const openRef = useRef(0);
   const rowRef = useRef(0);
 
@@ -53,6 +57,7 @@ export function ProjectArchive({ files, filters, index }: Props) {
   const pickFilter = (k: Filter) => {
     const next = k === filter ? 'all' : k;
     if (next === filter) return;
+    sfx('select');
     setFilter(next);
 
     // Never leave a hidden file loaded, or a hidden row open.
@@ -75,9 +80,31 @@ export function ProjectArchive({ files, filters, index }: Props) {
     if (!(e.key in keys)) return;
     e.preventDefault();
     const n = vis[Math.min(vis.length - 1, Math.max(0, keys[e.key]))];
+    if (n !== openRef.current) {
+      sfx('focus');
+      select(n);
+    }
     el(`.pj-file[data-i="${n}"]`).focus();
     select(n);
   };
+
+  useEffect(() => {
+    const f = files[open];
+    $readout.set(link ? `↗ ${link}` : `F${f.num} → ${f.label}`);
+  }, [open, link]);
+  useEffect(() => () => $readout.set(null), []);
+
+  const linkProps: LinkProps = (host) => ({
+    onPointerEnter: () => {
+      setLink(host);
+      if (canHover()) sfx('focus');
+    },
+    onPointerLeave: () => setLink(null),
+    onFocus: () => setLink(host),
+    onBlur: () => setLink(null),
+    onClick: () => sfx('bladeOpen'),
+  });
+  const phoneLinks: LinkProps = () => ({ onClick: () => sfx('select') });
 
   return (
     <div ref={root} className="flex flex-col gap-5.5">
@@ -97,6 +124,9 @@ export function ProjectArchive({ files, filters, index }: Props) {
               style={{ '--c': f.color } as Vars}
               aria-pressed={filter === f.key}
               onClick={() => pickFilter(f.key)}
+              onPointerEnter={() => {
+                if (canHover()) sfx('focus');
+              }}
             >
               <span className="in">
                 <span className="hud-lamp" />
@@ -125,21 +155,42 @@ export function ProjectArchive({ files, filters, index }: Props) {
           onScroll={paintRack}
         >
           {files.map((f) => (
-            <FileCard key={f.i} file={f} selected={f.i === open} shown={shown(f)} onSelect={() => select(f.i)} />
+            <FileCard
+              key={f.i}
+              file={f}
+              selected={f.i === open}
+              shown={shown(f)}
+              onSelect={() => {
+                if (f.i !== openRef.current) sfx('select');
+                select(f.i);
+              }}
+              onEnter={() => {
+                if (canHover() && f.i !== openRef.current) sfx('focus');
+              }}
+            />
           ))}
         </div>
 
         <div role="region" aria-label="Project dossier" className="grid h-full min-h-0 grid-cols-[minmax(0,1fr)]">
           {files.map((f) => (
-            <Dossier key={f.i} file={f} open={f.i === open} />
+            <Dossier key={f.i} file={f} open={f.i === open} linkProps={linkProps} />
           ))}
         </div>
       </div>
       {/* ── Phone: one list, one row open at a time ── */}
       <ul ref={list} aria-label="Project files" className="relative flex flex-col gap-2.5 md:hidden">
         {files.map((f) => (
-          <FileRow key={f.i} file={f} open={f.i === row} shown={shown(f)} onToggle={() => toggle(f.i)}>
-            <Panel file={f} />
+          <FileRow
+            key={f.i}
+            file={f}
+            open={f.i === row}
+            shown={shown(f)}
+            onToggle={() => {
+              sfx(f.i === rowRef.current ? 'down' : 'select');
+              toggle(f.i);
+            }}
+          >
+            <Panel file={f} linkProps={phoneLinks} />
           </FileRow>
         ))}
       </ul>
