@@ -7,7 +7,7 @@
   initials: DF
   origin: Work · Sonepar US
   role: Fullstack Developer II
-  status: Active · 2026 — now
+  status: Active
   brief: Full-stack work on Sonepar US's Digital Factory, its omnichannel platform, across C# / .NET services, MongoDB data and the cloud infrastructure they run on.
   topics:
     - What I own on the team day to day
@@ -25,7 +25,7 @@
   stamp: You are here
   origin: Personal
   role: Design + build
-  status: Live
+  status: Active
   source: Dav1s-Ops/dw-site
   brief: 'This site. My portfolio and blog merged into one Astro site: posts are markdown in git, motion is GSAP, and the whole thing ships as a Cloudflare Worker.'
   stack: [Astro, React, TypeScript, GSAP, Tailwind, Cloudflare]
@@ -40,7 +40,7 @@
   initials: BCL
   origin: Internal tooling
   role: Builder + maintainer
-  status: Internal tool
+  status: Active
   brief: A Blazor component NuGet library that gives that supports internal web project UIs
   topics:
     - Exposing a component library to internal projects
@@ -48,23 +48,20 @@
     - Updating documentation for added team clarity
   stack: [TypeScript, Node.js, .NET, Blazor]
   lock: Internal · no public uplink
-- id: proximity
+- id: through-the-glass
   order: 4
-  code: Proximity
-  title: Store Proximity Finder
-  clearance: classified
-  tag: R&D · Blazor
-  initials: SP
-  origin: R&D · concept
-  role: Prototype build
-  status: Prototype
-  brief: 'A concept app for finding nearby stores: Blazor Server queries the Google Places API and plots the results on a Leaflet + OpenStreetMap map.'
-  topics:
-    - Calling Google Places from Blazor Server
-    - Mapping results with Leaflet + OpenStreetMap
-    - Why server-side Blazor for a quick prototype
-  stack: [Blazor, C#, Places API, Leaflet, OSM]
-  lock: Private prototype · no public uplink
+  code: ThroughTheGlass
+  title: Through the Glass
+  clearance: dev
+  tag: Personal · Security + data art
+  initials: TG
+  origin: Personal
+  role: Design + build
+  status: Planning
+  source: Not yet public
+  brief: 'A living artwork grown by bot traffic: a decoy Linux server sits on the open internet, logs every scan, login attempt and command, and feeds them into a visual that never stops growing. A learning project covering honeypots, network isolation, event pipelines, real-time streaming and generative art.'
+  stack: [C#, ASP.NET Core, SignalR, Cowrie, Docker, Linux]
+  lock: In planning · no uplink yet
 - id: rpa
   order: 5
   code: RPA
@@ -74,7 +71,7 @@
   initials: RP
   origin: Work · Calance
   role: Software Engineer
-  status: 2025 — 2026
+  status: Active
   brief: "Robotic process automation tools: .NET services that drive web apps through Playwright and Selenium to take repetitive work off people's plates."
   topics:
     - Choosing Playwright or Selenium for a given flow
@@ -91,7 +88,7 @@
   image: ../assets/projects/accolader.png
   origin: Client · Tack Mobile
   role: Software Engineer
-  status: Live product
+  status: Active
   source: Private repo
   brief: A web-based employee recognition system. I worked on it as an intern at Tack Mobile.
   stack: [Ruby, Rails, Redis, AWS, Docker]
@@ -108,7 +105,7 @@
   stamp: Archived
   origin: Personal
   role: Solo build
-  status: Retired · merged into dav1s.dev
+  status: Inactive
   source: Public repo
   brief: My Rails + Postgres blog. Its black gradients and six accent colors became the palette for dav1s.dev.
   stack: [Ruby, Rails, PostgreSQL, Fly.io]
@@ -125,7 +122,7 @@
   stamp: Archived
   origin: Personal
   role: Solo build
-  status: Retired · merged into dav1s.dev
+  status: Inactive
   source: Public repo
   brief: 'My previous portfolio at dw-portfolio.com: a React + Vite single-page app with a scrolling work timeline, a self-typing role box and sound buttons. Its best ideas carried over to this site.'
   stack: [React, Vite, Tailwind, Framer Motion]
@@ -141,7 +138,7 @@
   image: ../assets/projects/whether-sweater.png
   origin: Turing School
   role: Full stack
-  status: Live demo
+  status: Active
   source: Public repos
   brief: 'A weather app split in two: a React front end talking to a Ruby on Rails API.'
   stack: [React, Ruby, Rails, Vercel]
@@ -158,24 +155,24 @@
   image: ../assets/projects/one-billion-seconds.png
   origin: Personal
   role: Solo build
-  status: Live
+  status: Active
   source: Public repo
   brief: A small vanilla JavaScript page that counts the seconds you’ve been alive.
   stack: [JavaScript, HTML, CSS, Vercel]
   links:
     - { label: Website, href: 'https://one-billion-seconds.vercel.app/' }
     - { label: Code, href: 'https://github.com/Dav1s-Ops/one-billion-seconds' }
-- id: codedrills
+- id: static-scramble
   order: 11
-  code: CodeDrills
-  title: CodeDrills
+  code: StaticScramble
+  title: Static Scramble
   clearance: dev
-  tag: Personal · .NET
-  initials: CD
+  tag: Personal · Game dev
+  initials: SS
   origin: Personal
   role: Design + build
   status: Planning
   source: Not yet public
-  brief: 'A daily coding drill platform modeled on TOCA soccer training: short, focused reps you come back to every day.'
-  stack: [C#, .NET 10, Blazor]
+  brief: 'A top-down maze-chase game: collect every chip, dodge a runaway patrol bot, and reach the exit. A learning project covering game loops, tilemaps, enemy AI, audio and UI, with all art and sound made from scratch.'
+  stack: [C#, Godot 4, Aseprite, jsfxr]
   lock: In planning · no uplink yet
