@@ -186,7 +186,7 @@
   outline-offset: -5px;
 }
 .pj-file.is-sel {
-  filter: drop-shadow(0 0 10px var(--c));
+  filter: drop-shadow(0 0 4px var(--c));
 }
 .pj-file.is-sel .pj-face::after {
   opacity: 0.09;
