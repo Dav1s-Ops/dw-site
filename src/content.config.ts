@@ -38,11 +38,23 @@ const projects = defineCollection({
   loader: file('src/data/projects.yaml'),
   schema: ({ image }) =>
     z.object({
-      title: z.string(),
-      stack: z.string(),
-      image: image(),
       order: z.number(),
-      links: z.array(z.object({ label: z.string(), href: z.url() })),
+      code: z.string(),
+      title: z.string(),
+      clearance: z.enum(['open', 'classified', 'archive', 'dev']),
+      tag: z.string(),
+      initials: z.string().optional(),
+      stamp: z.string().optional(),
+      image: image().optional(),
+      origin: z.string(),
+      role: z.string(),
+      status: z.string(),
+      source: z.string().optional(),
+      brief: z.string(),
+      topics: z.array(z.string()).default([]),
+      stack: z.array(z.string()),
+      links: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
+      lock: z.string().optional(),
     }),
 });
 
