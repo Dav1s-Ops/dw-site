@@ -1,4 +1,5 @@
 import { gsap } from 'gsap';
+import type { Flip as FlipPlugin } from 'gsap/Flip';
 import { useGSAP } from '@gsap/react';
 import { EASE, DUR } from './tokens';
 import './effects';
@@ -13,6 +14,7 @@ if (typeof window !== 'undefined') {
 }
 
 export { gsap, useGSAP };
+export let Flip: typeof FlipPlugin;
 export * from './tokens';
 
 export const reducedMotion = () =>
@@ -21,8 +23,11 @@ export const reducedMotion = () =>
 export const canHover = () =>
   typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-const [{ ScrambleTextPlugin }, { TextPlugin }] = await Promise.all([
+const [{ ScrambleTextPlugin }, { TextPlugin }, flip, { DrawSVGPlugin }] = await Promise.all([
   import('gsap/ScrambleTextPlugin'),
   import('gsap/TextPlugin'),
+  import('gsap/Flip'),
+  import('gsap/DrawSVGPlugin'),
 ]);
-gsap.registerPlugin(useGSAP, ScrambleTextPlugin, TextPlugin);
+gsap.registerPlugin(useGSAP, ScrambleTextPlugin, TextPlugin, flip.Flip, DrawSVGPlugin);
+Flip = flip.Flip;
