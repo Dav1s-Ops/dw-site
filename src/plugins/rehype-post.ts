@@ -42,20 +42,9 @@ function figure(img: Element, n: number) {
     el(
       'button',
       { type: 'button', className: ['fig-frame'], dataLightbox: '', ariaLabel: `Open figure ${num} full size` },
-      [
-        el('span', { className: ['fig-in'] }, [
-          corner('tl', 'M1 15V1h14'),
-          corner('tr', 'M1 1h14v14'),
-          corner('bl', 'M1 1v14h14'),
-          corner('br', 'M15 1v14H1'),
-          img,
-        ]),
-      ],
+      [el('span', { className: ['fig-in'] }, [corner('tr', 'M1 1h14v14'), corner('bl', 'M1 1v14h14'), img])],
     ),
-    el('figcaption', { className: ['fig-cap'] }, [
-      el('span', {}, [text(`Fig ${num}${alt ? ` // ${alt}` : ''}`)]),
-      el('span', { className: ['fig-hint'] }, [text('Click to enlarge')]),
-    ]),
+    el('figcaption', { className: ['fig-cap'] }, [el('span', { className: ['fig-hint'] }, [text('Click to enlarge')])]),
   ]);
 }
 

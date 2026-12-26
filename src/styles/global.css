@@ -2,15 +2,14 @@
 
 @import '@fontsource-variable/unbounded';
 @import '@fontsource-variable/open-sans';
-@import '@fontsource/b612-mono/400.css';
-@import '@fontsource/b612-mono/700.css';
+@import '@fontsource-variable/monaspace-krypton';
 
 @import './hud.css';
 
 @theme {
   --font-display: 'Unbounded Variable', sans-serif;
   --font-sans: 'Open Sans Variable', sans-serif;
-  --font-mono: 'B612 Mono', monospace;
+  --font-mono: 'Monaspace Krypton', monospace;
   --color-ink-0: #000000;
   --color-ink-1: #121212;
   --color-ink-2: #1a1a1a;

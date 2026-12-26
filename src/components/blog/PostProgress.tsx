@@ -86,7 +86,7 @@ export function PostProgress({ sections, log }: Props) {
 
   const toggle = contextSafe(() => {
     const panel = root.current!.querySelector<HTMLElement>('.ps-panel')!;
-    sfx(open ? 'down' : 'select');
+    sfx(open ? 'down2' : 'up2', 0.1);
     setOpen(!open);
     if (!reducedMotion()) (open ? closePanel : openPanel)(panel);
   });
@@ -144,9 +144,7 @@ export function PostProgress({ sections, log }: Props) {
             aria-controls="ps-panel"
             onClick={toggle}
           >
-            <span className="readout text-gray-light">
-              Contents // {n} · now <span className="text-(--c)">{pad(sec + 1)}</span>
-            </span>
+            <span className="readout text-gray-light">Contents</span>
             <Chevron className="ps-chev" />
           </button>
           <div className="ps-panel" id="ps-panel">
