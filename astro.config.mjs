@@ -6,7 +6,10 @@ import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import rehypeExternalLinks from 'rehype-external-links';
-import expressiveCode from 'astro-expressive-code';
+import expressiveCode, { ExpressiveCodeTheme } from 'astro-expressive-code';
+import { pluginLineNumbers } from '@expressive-code/plugin-line-numbers';
+import { pluginHudFrame } from './src/plugins/ec-hud-frame.ts';
+import hudCodeTheme from './src/plugins/hud-code-theme.ts';
 import rehypePost from './src/plugins/rehype-post.ts';
 import pagefind from 'astro-pagefind';
 import { fileURLToPath } from 'node:url';
@@ -30,12 +33,20 @@ export default defineConfig({
   site: 'https://dw-code-blog.dev',
   integrations: [
     expressiveCode({
-      themes: ['github-dark-default'],
+      themes: [new ExpressiveCodeTheme(hudCodeTheme)],
+      plugins: [pluginLineNumbers(), pluginHudFrame()],
+      defaultProps: { showLineNumbers: true },
+      frames: { showCopyToClipboardButton: false }, // ec-hud-frame adds our own
       styleOverrides: {
         borderColor: '#363636',
-        borderRadius: '6px',
+        borderRadius: '0',
+        codeBackground: '#0a0a0a',
         codeFontFamily: "'B612 Mono', monospace",
-        frames: { editorTabBarBackground: '#333', terminalTitlebarBackground: '#333' },
+        codeFontSize: '13.5px',
+        codeLineHeight: '1.7',
+        codePaddingBlock: '14px',
+        frames: { shadowColor: 'transparent', frameBoxShadowCssValue: 'none' },
+        lineNumbers: { foreground: '#4f4e4d', highlightForeground: '#8f8e8d' },
       },
     }),
     react(),
