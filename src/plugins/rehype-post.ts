@@ -6,6 +6,7 @@ const CODE: Test = { tagName: 'pre' };
 const HEADING: Test = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'].map((tagName) => ({ tagName }));
 const PARAGRAPH: Test = { tagName: 'p' };
 const IMAGE: Test = { tagName: 'img' };
+const RULE: Test = { tagName: 'hr' };
 
 const el = (tagName: string, properties: Element['properties'], children: ElementContent[] = []): Element => ({
   type: 'element',
@@ -19,6 +20,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
 /** The "◆ 01" line above a section. */
 const marker = (n: number) =>
   el('p', { className: ['sec-no'], ariaHidden: 'true' }, [el('span', { className: ['sec-dia'] }), text(pad(n))]);
+
+/** Puts "◆ 01" above a section's heading and a line below it, unless the post already has a `---` there. */
+function dressSection(parent: Root | Element, heading: Element, n: number) {
+  const kids = parent.children;
+  const at = kids.indexOf(heading);
+  const next = kids.slice(at + 1).find((c) => !(c.type === 'text' && !c.value.trim()));
+  if (!(next?.type === 'element' && is(next, RULE))) kids.splice(at + 1, 0, el('hr', {}));
+  kids.splice(at, 0, marker(n));
+}
 
 /** One viewfinder corner: an L in the post's accent, at one corner of the frame. */
 const corner = (pos: string, d: string) =>
@@ -76,7 +86,7 @@ export default function rehypePost() {
     let sections = 0;
     for (const { node, parent, level } of headings) {
       node.tagName = `h${Math.min(6, level + shift)}`;
-      if (node.tagName === 'h2') parent.children.splice(parent.children.indexOf(node), 0, marker(++sections));
+      if (node.tagName === 'h2') dressSection(parent, node, ++sections);
     }
   };
 }

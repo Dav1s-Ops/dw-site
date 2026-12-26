@@ -12,7 +12,7 @@
 }
 /* Text stops at about 75 characters a line. Code, figures and tables keep the full column. */
 .post-body > :is(p, ul, ol, blockquote, h2, h3, h4, h5, h6) {
-  max-width: 38rem;
+  max-width: 44rem;
 }
 .post-body > :last-child {
   margin-bottom: 0;
@@ -248,6 +248,17 @@
 }
 .post-body .fig-hint {
   color: #858483;
+}
+
+/* ── YouTube embeds ───────────────────────────────────────────────────── */
+/* Full width at 16:9, rounded like the Spotify embeds. Those set their own size, so they aren't matched here. */
+.post-body iframe[src*='youtube'] {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 12px;
 }
 
 /* ── Code frames (Expressive Code + ec-hud-frame) ─────────────────────── */
