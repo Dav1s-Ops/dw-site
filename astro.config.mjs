@@ -35,18 +35,27 @@ export default defineConfig({
     expressiveCode({
       themes: [new ExpressiveCodeTheme(hudCodeTheme)],
       plugins: [pluginLineNumbers(), pluginHudFrame()],
-      defaultProps: { showLineNumbers: true },
+      defaultProps: { showLineNumbers: true, frame: 'code' }, // 'code': no gray terminal title bar on shell blocks
       frames: { showCopyToClipboardButton: false }, // ec-hud-frame adds our own
       styleOverrides: {
         borderColor: '#363636',
         borderRadius: '0',
         codeBackground: '#0a0a0a',
-        codeFontFamily: "'B612 Mono', monospace",
-        codeFontSize: '13.5px',
-        codeLineHeight: '1.7',
+        codeFontFamily: 'var(--font-mono)',
+        codeFontSize: '0.75rem',
+        codeFontWeight: '300',
+        codeLineHeight: '1.6',
         codePaddingBlock: '14px',
-        frames: { shadowColor: 'transparent', frameBoxShadowCssValue: 'none' },
-        lineNumbers: { foreground: '#4f4e4d', highlightForeground: '#8f8e8d' },
+        frames: {
+          shadowColor: 'transparent',
+          frameBoxShadowCssValue: 'none',
+          // A block with a title gets an editor tab bar: hide it, since ec-hud-frame draws the bar.
+          editorTabBarBackground: 'transparent',
+          editorTabBarBorderColor: 'transparent',
+          editorTabBarBorderBottomColor: 'transparent',
+          editorTabsMarginInlineStart: '17px',
+        },
+        lineNumbers: { foreground: '#6b6a69', highlightForeground: '#8f8e8d' },
       },
     }),
     react(),

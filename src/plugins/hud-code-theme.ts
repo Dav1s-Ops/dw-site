@@ -14,7 +14,7 @@ export default {
     'editorLineNumber.foreground': '#4f4e4d',
   },
   tokenColors: [
-    { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: '#6f6e6d', fontStyle: 'italic' } },
+    { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: '#6f6e6d' } },
     { scope: ['punctuation', 'meta.brace', 'keyword.operator', 'meta.tag.sgml'], settings: { foreground: GRAY } },
     {
       scope: [

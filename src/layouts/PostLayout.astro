@@ -62,11 +62,8 @@ const next = newer && card(newer);
           </a>
         ))}
       </div>
-      <h1 class="font-display text-[clamp(28px,3.6vw,40px)]/[1.18] font-medium text-balance text-smoke">
-        <span data-text={title} aria-hidden="true">
-          {title}
-        </span>
-        <span class="sr-only">{title}</span>
+      <h1 data-reveal class="font-display text-[clamp(28px,3.6vw,40px)]/[1.18] font-medium text-balance text-smoke">
+        {title}
       </h1>
       {description && (
         <p data-reveal class="max-w-160 text-lg/[1.6] text-gray-light">
@@ -194,6 +191,13 @@ const next = newer && card(newer);
   .reader-foot {
     grid-area: foot;
   }
+  /* Without the rail, the article would fill the whole panel: hold it to the same 700px and center it. */
+  @media (max-width: 1179px) {
+    .reader {
+      max-width: 700px;
+      margin-inline: auto;
+    }
+  }
   @media (min-width: 1180px) {
     .reader {
       grid-template-columns: minmax(0, 1fr) 220px;
@@ -317,6 +321,9 @@ const next = newer && card(newer);
     object-fit: contain;
   }
   .lb-cap {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: none;
     color: var(--color-gray-light);
   }
 </style>
@@ -363,7 +370,7 @@ const next = newer && card(newer);
         sfx('complete', 0.08);
         btn.dataset.done = '';
         btn.querySelector('[aria-live]')!.textContent =
-          `Copied ${btn.closest('.header')?.querySelector('.hd-file')?.textContent ?? 'code'}`;
+          `Copied ${btn.closest('.header')?.querySelector('.hd-lang')?.textContent ?? ''} code`;
         clearTimeout(timer);
         timer = window.setTimeout(() => {
           delete btn.dataset.done;
@@ -381,7 +388,7 @@ const next = newer && card(newer);
         const img = btn.querySelector('img')!;
         big.src = img.currentSrc || img.src;
         big.alt = img.alt;
-        cap.textContent = `${btn.closest('figure')?.querySelector('figcaption span')?.textContent ?? ''} · Esc to close`;
+        cap.textContent = img.alt;
         box.showModal();
         sfx('tab', 0.3);
         if (!reducedMotion()) ctx.add(() => lightboxOn(box.querySelector('.lb-frame')!));

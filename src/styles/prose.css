@@ -2,12 +2,17 @@
 
 /* ── Body text ─────────────────────────────────────────────────────────── */
 .post-body {
-  font: 400 17px/1.75 var(--font-sans);
+  font: 400 1.0625rem/1.7 var(--font-sans); /* 17px at the browser's default size */
+  letter-spacing: 0.005em;
   color: #d6d5d4;
   overflow-wrap: break-word;
 }
 .post-body > * {
-  margin: 0 0 1.15em;
+  margin: 0 0 1.25em;
+}
+/* Text stops at about 75 characters a line. Code, figures and tables keep the full column. */
+.post-body > :is(p, ul, ol, blockquote, h2, h3, h4, h5, h6) {
+  max-width: 38rem;
 }
 .post-body > :last-child {
   margin-bottom: 0;
@@ -28,7 +33,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 2.6em 0 0.6em;
+  margin: 3.5rem 0 0.5rem;
   font: 400 11px/1.4 var(--font-mono);
   letter-spacing: 0.14em;
   color: var(--color-readout);
@@ -42,21 +47,28 @@
   background: var(--c);
   transform: rotate(45deg);
 }
+/* Headings share the body's font; size and weight set the levels apart. */
+.post-body :is(h2, h3, h4, h5, h6) {
+  margin: 2em 0 0.5em;
+  font: 600 1.0625rem/1.4 var(--font-sans);
+  letter-spacing: 0;
+  color: var(--color-smoke);
+  text-wrap: balance;
+  scroll-margin-top: 24px;
+}
 .post-body h2 {
-  margin: 0 0 0.7em;
-  font: 500 22px/1.3 var(--font-display);
-  color: var(--color-smoke);
-  scroll-margin-top: 24px;
+  margin: 0 0 0.6em;
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
-.post-body :is(h3, h4, h5, h6) {
-  margin: 1.8em 0 0.6em;
-  font: 500 17px/1.35 var(--font-display);
-  color: var(--color-smoke);
-  scroll-margin-top: 24px;
+.post-body h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
 }
-.post-body :is(h4, h5, h6) {
-  font-size: 15px;
-  color: #cecdcc;
+.post-body :is(h2, h3, h4, h5, h6) strong {
+  font-weight: inherit; /* "## **Title**" in a post shouldn't outweigh its neighbours */
 }
 
 /* ── Links and inline code ────────────────────────────────────────────── */
@@ -70,11 +82,13 @@
   box-shadow: 0 1px 0 var(--c);
 }
 .post-body :not(pre) > code {
-  padding: 1px 6px;
-  border: 1px solid #2e2e2e;
-  background: #161616;
-  font: 400 0.84em var(--font-mono);
+  padding: 0.15em 0.4em;
+  border-radius: 5px;
+  background: #212121;
+  font: 300 0.82em var(--font-mono);
+  letter-spacing: 0;
   color: var(--color-electro-yellow);
+  box-decoration-break: clone; /* a snippet that wraps keeps its padding and corners on both lines */
 }
 
 /* ── Lists: accent 01, 02 for ordered, accent diamonds for unordered ─── */
@@ -82,39 +96,42 @@
   padding: 0;
   list-style: none;
 }
-.post-body ol {
-  counter-reset: item;
-}
 .post-body li {
   position: relative;
   margin: 0 0 0.5em;
-  padding-left: 28px;
+  padding-left: 1.75rem;
+}
+/* Numbers are real list markers, so the browser sets them on the text's baseline. */
+.post-body ol {
+  padding-left: 2.25rem;
+  list-style: decimal-leading-zero;
 }
 .post-body ol > li {
-  padding-left: 44px;
-  counter-increment: item;
+  padding-left: 0.25rem;
 }
-.post-body ol > li::before {
-  content: counter(item, decimal-leading-zero);
-  position: absolute;
-  left: 0;
-  top: 0.45em;
-  font: 400 12px/1 var(--font-mono);
-  letter-spacing: 0.1em;
+.post-body ol > li::marker {
+  content: counter(list-item, decimal-leading-zero) '\2002';
+  font-family: var(--font-mono);
+  font-size: 0.85em;
   color: var(--c);
 }
+/* 1lh is one line of text: half of it, plus a nudge for lowercase letters, is the middle of the first line. */
 .post-body ul > li::before {
   content: '';
   position: absolute;
   left: 6px;
-  top: 0.7em;
-  width: 5px;
-  height: 5px;
+  top: calc(0.5lh + 0.08em - 3.5px);
+  width: 7px;
+  height: 7px;
   background: var(--c);
   transform: rotate(45deg);
 }
 .post-body li > :is(ol, ul) {
   margin-top: 0.5em;
+}
+/* Figures, notes and code inside a list item need room of their own. */
+.post-body li > :is(figure, blockquote, .expressive-code) {
+  margin: 1em 0 1.25em;
 }
 
 /* ── Notes: blockquotes become a panel with a 2px accent edge ───────── */
@@ -123,7 +140,7 @@
   border-left: 2px solid var(--c);
   background: linear-gradient(0deg, #0a0a0a, #151515);
   box-shadow: inset 0 0 0 1px #363636;
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.6;
 }
 .post-body blockquote::before {
@@ -230,14 +247,17 @@
   color: var(--color-readout);
 }
 .post-body .fig-hint {
-  color: #5c5b5a;
+  color: #858483;
 }
 
 /* ── Code frames (Expressive Code + ec-hud-frame) ─────────────────────── */
 .post-body .expressive-code {
-  margin-bottom: 1.5em;
+  margin-bottom: 1.75em;
 }
+/* Two layers, both cut: the gray frame, and the code 1px inside it. Cutting only the frame
+   would slice the border off at the corners. */
 .post-body .expressive-code .frame {
+  position: relative;
   padding: 1px;
   background: var(--color-gray);
   clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
@@ -246,16 +266,23 @@
   border: 0;
   scrollbar-width: thin;
   scrollbar-color: var(--color-gray) transparent;
+  clip-path: polygon(11.4px 0, 100% 0, 100% calc(100% - 11.4px), calc(100% - 11.4px) 100%, 0 100%, 0 11.4px);
 }
+.post-body .expressive-code .frame pre > code {
+  padding-top: 34px; /* room for the bar */
+}
+/* The bar: the language on the left, the copy button on the right. It sits over the code's top padding. */
 .post-body .expressive-code .frame .header {
+  position: absolute;
+  inset: 1px 1px auto;
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 12px;
-  height: 40px;
-  padding: 0 6px 0 16px;
+  gap: 9px;
+  height: 28px;
+  padding: 2px 5px 0 17px;
   border: 0;
-  border-bottom: 1px solid #262626;
-  background: linear-gradient(0deg, #0d0d0d, #1a1a1a);
+  background: none;
 }
 .post-body .expressive-code .frame .header::before,
 .post-body .expressive-code .frame .header::after {
@@ -267,24 +294,23 @@
   flex: none;
   border-radius: 50%;
 }
-.post-body :is(.hd-file, .hd-lang) {
-  font: 400 11px/1 var(--font-mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #cecdcc;
+.post-body :is(.hd-lang, .hd-file) {
+  font: 400 10px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--color-gray-light);
 }
-.post-body .hd-lang {
-  color: #5c5b5a;
+.post-body .hd-file {
+  color: var(--color-readout);
 }
 
 /* Icon-only copy button. "Copied" slides out of its right side when data-done is set. */
 .post-body .hd-copy {
   display: inline-flex;
   align-items: center;
-  height: 30px;
-  min-width: 30px;
+  height: 24px;
+  min-width: 24px;
   margin-left: auto;
-  padding: 0 6px;
+  padding: 0 5px;
   border: 0;
   background: none;
   color: #a8a7a6;
@@ -331,17 +357,13 @@
 /* ── Phones ───────────────────────────────────────────────────────────── */
 @media (max-width: 819px) {
   .post-body {
-    font-size: 16.5px;
-    line-height: 1.7;
+    line-height: 1.65;
   }
   .post-body h2 {
-    font-size: 19px;
+    font-size: 1.5rem;
   }
-  .post-body .expressive-code {
-    --ec-codeFontSize: 12.5px;
-  }
-  .post-body ol > li {
-    padding-left: 36px;
+  .post-body h3 {
+    font-size: 1.1875rem;
   }
   .post-body .fig-in {
     padding: 12px 8px 10px;
