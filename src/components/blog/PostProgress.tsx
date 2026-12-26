@@ -1,6 +1,8 @@
 import { useRef, useState, useEffect } from 'react';
 import { Chevron } from '@/components/hud/parts';
 import { $readout } from '@/stores/hud';
+import { reducedMotion } from '@/lib/motion';
+import { sfx } from '@/stores/sound';
 import './post.css';
 
 interface Props {
@@ -74,6 +76,27 @@ export function PostProgress({ sections, log }: Props) {
   }, [sec, read]);
   useEffect(() => () => $readout.set(null), []);
 
+  const toggle = () => {
+    sfx(open ? 'down' : 'select');
+    setOpen(!open);
+  };
+
+  const go = (i: number) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    lock.current = i;
+    setSec(i);
+    sfx('inactiveFocus');
+    document
+      .getElementById(sections[i].slug)
+      ?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+  };
+
+  const toTop = (e: React.MouseEvent) => {
+    e.preventDefault();
+    sfx('blade3', 0.3);
+    window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+  };
+
   // The same list in both places: the rail and the accordion.
   const list = (
     <div className="relative">
@@ -81,7 +104,7 @@ export function PostProgress({ sections, log }: Props) {
       <ol className="ps-toc">
         {sections.map((s, i) => (
           <li key={s.slug} className={i < sec ? 'done' : i === sec ? 'cur' : ''}>
-            <a href={`#${s.slug}`} aria-current={i === sec ? 'location' : undefined}>
+            <a href={`#${s.slug}`} aria-current={i === sec ? 'location' : undefined} onClick={go(i)}>
               <span className="readout">{pad(i + 1)}</span>
               <span className="ps-car" aria-hidden="true">
                 ▸
@@ -109,7 +132,7 @@ export function PostProgress({ sections, log }: Props) {
             className="flex min-h-12 w-full items-center justify-between gap-3 px-4 text-smoke"
             aria-expanded={open}
             aria-controls="ps-panel"
-            onClick={() => setOpen(!open)}
+            onClick={toggle}
           >
             <span className="readout text-gray-light">
               Contents // {n} · now <span className="text-(--c)">{pad(sec + 1)}</span>
@@ -151,7 +174,7 @@ export function PostProgress({ sections, log }: Props) {
             ))}
           </span>
         </div>
-        <a className="hud-tbtn self-start" href="#top">
+        <a className="hud-tbtn self-start" href="#top" onClick={toTop}>
           <span className="in">↑ Top</span>
         </a>
       </div>
