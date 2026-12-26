@@ -47,6 +47,7 @@
     "resend": "^6.37.0",
     "tailwind-merge": "^3.7.0",
     "tailwindcss": "^4.3.3",
+    "unist-util-is": "^6.0.1",
     "unist-util-visit": "^5.2.0",
     "wrangler": "^4.155.0"
   },

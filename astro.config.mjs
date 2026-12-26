@@ -7,7 +7,7 @@ import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import rehypeExternalLinks from 'rehype-external-links';
 import expressiveCode from 'astro-expressive-code';
-import rehypeLightbox from './src/plugins/rehype-lightbox.ts';
+import rehypePost from './src/plugins/rehype-post.ts';
 import pagefind from 'astro-pagefind';
 import { fileURLToPath } from 'node:url';
 
@@ -63,7 +63,7 @@ export default defineConfig({
   },
   markdown: {
     processor: unified({
-      rehypePlugins: [[rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] }], rehypeLightbox],
+      rehypePlugins: [[rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] }], rehypePost],
     }),
   },
 });
