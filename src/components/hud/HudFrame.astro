@@ -148,7 +148,7 @@ for (let row = 0; row < 4; row++)
 
     // GSAP "+" intro and hover cells all stored in ctx
     const ctx = gsap.context(() => {
-      if (!reducedMotion()) {
+      if (!reducedMotion() && frame.querySelector('.hud-plus')) {
         gsap.from('.hud-plus', {
           scale: 0,
           rotation: -90,
