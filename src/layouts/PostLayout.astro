@@ -1,69 +1,249 @@
 ---
+import type { MarkdownHeading } from 'astro';
 import Base from './Base.astro';
 import '@/styles/prose.css';
-import type { Post } from '@/lib/posts';
-import { formatDate, tagSlug } from '@/lib/posts';
+import { describePost, getPosts, logDate, tagSlug, type Post } from '@/lib/posts';
 import { CATEGORIES } from '@/lib/categories';
+import { PostProgress } from '@/components/blog/PostProgress';
 
 interface Props {
   post: Post;
+  headings: MarkdownHeading[];
 }
-const { post } = Astro.props;
-const { title, description, pubDate, updatedDate, categories, tags } = post.data;
+const { post, headings } = Astro.props;
+const { title, description, pubDate, categories, tags } = post.data;
+
+const posts = await getPosts();
+const { log, total, accent, minutes, older, newer } = describePost(post, posts);
+// rehype-post makes every post's top-level headings h2, so depth 2 is "a section".
+const sections = headings.filter((h) => h.depth === 2).map(({ slug, text }) => ({ slug, text }));
+const pad = (n: number) => String(n).padStart(2, '0');
+
+const card = (p: Post) => ({
+  href: `/blog/${p.id}`,
+  title: p.data.title,
+  ...describePost(p, posts),
+  categories: p.data.categories,
+});
+const prev = older && card(older);
+const next = newer && card(newer);
 ---
 
-<Base title={title} description={description} bg="page" grid={false}>
-  <article class="w-full max-w-245 rounded-xl border border-gray bg-ink-panel px-5 py-8 shadow-md sm:px-8 md:p-12">
-    <header class="mb-8 flex flex-col items-center gap-3 text-center">
-      <h1 class="font-display text-[clamp(1.75rem,5vw,2.25rem)] font-medium break-words text-smoke">{title}</h1>
-      <p class="font-display text-sm font-light text-electro-green md:text-base">
-        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
-        {updatedDate && <span class="text-gray-light"> · updated {formatDate(updatedDate)}</span>}
-      </p>
-      <ul class="flex flex-wrap justify-center gap-2">
+<Base title={title} description={description} bg="page" grid={false} pin reading>
+  <div data-reveal class="flex flex-wrap items-center justify-between gap-3">
+    <a class="hud-tbtn" href="/blog" data-sfx>
+      <span class="in">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M19 12H5M11 18l-6-6 6-6" />
+        </svg>
+        All posts
+      </span>
+    </a>
+    <span class="readout">
+      Log {log} / {total} · channel {CATEGORIES[categories[0]].label}
+    </span>
+  </div>
+
+  <article id="top" class="reader" style={`--c: ${accent}`}>
+    <header class="reader-head flex flex-col gap-4 pb-7.5">
+      <div data-reveal class="flex flex-wrap gap-x-4 gap-y-2">
         {categories.map((c) => (
-          <li>
-            <a
-              href={`/blog/category/${c}`}
-              class={`inline-flex rounded-full px-3 py-1 font-display text-xs text-ink-0 transition hover:-translate-y-0.5 ${CATEGORIES[c].bg}`}
-            >
-              {CATEGORIES[c].label}
-            </a>
-          </li>
+          <a class="cat" href={`/blog/category/${c}`} style={`--c: ${CATEGORIES[c].color}`}>
+            <span class="hud-lamp size-1.5"></span>
+            {CATEGORIES[c].label}
+          </a>
         ))}
+      </div>
+      <h1 class="font-display text-[clamp(28px,3.6vw,40px)]/[1.18] font-medium text-balance text-smoke">
+        <span data-text={title} aria-hidden="true">
+          {title}
+        </span>
+        <span class="sr-only">{title}</span>
+      </h1>
+      {description && (
+        <p data-reveal class="max-w-160 text-lg/[1.6] text-gray-light">
+          {description}
+        </p>
+      )}
+      <div data-reveal class="readout flex flex-wrap gap-x-5.5 gap-y-1.5 border-y border-[#262626] py-2.75">
+        <span>
+          Pub{' '}
+          <time datetime={pubDate.toISOString()} class="text-smoke">
+            {logDate(pubDate)}
+          </time>
+        </span>
+        <span>
+          <span class="text-smoke">{minutes}</span> min read
+        </span>
+        <span>
+          <span class="text-smoke">{pad(sections.length)}</span> sections
+        </span>
+        <span>By Davis Weimer</span>
+      </div>
+    </header>
+
+    <div class="post-body reader-body" data-pagefind-body>
+      <slot />
+    </div>
+    <footer class="reader-foot mt-8.5 flex flex-col gap-4.5">
+      <p class="readout flex items-center gap-3.5">
+        <span>End of log {log}</span>
+        <span class="h-px flex-1 bg-[#2a2a2a]"></span>
+        <span class="hud-segs" aria-hidden="true">
+          <i class="on"></i>
+          <i class="on"></i>
+          <i class="on"></i>
+        </span>
+      </p>
+      <ul aria-label="Tags" class="flex flex-wrap gap-2">
         {tags.map((t) => (
           <li>
-            <a
-              href={`/blog/tags/${tagSlug(t)}`}
-              class="inline-flex rounded-full border border-gray px-3 py-1 font-display text-xs font-light hover:border-electro-green"
-            >
+            <a class="post-tag" href={`/blog/tags/${tagSlug(t)}`}>
               #{t}
             </a>
           </li>
         ))}
       </ul>
-    </header>
-    <div class="post-body" data-pagefind-body>
-      <slot />
-    </div>
+      <nav aria-label="More posts" class="mt-2 grid gap-3 md:grid-cols-2">
+        {prev ? (
+          <a class="pn prev" href={prev.href} style={`--c: ${prev.accent}`} data-sfx>
+            <span class="in">
+              <span class="readout">← Older // log {prev.log}</span>
+              <span class="pn-title">{prev.title}</span>
+              <span class="flex flex-wrap gap-3.5">
+                {prev.categories.map((c) => (
+                  <span class="cat" style={`--c: ${CATEGORIES[c].color}`}>
+                    <span class="hud-lamp size-1.5"></span>
+                    {CATEGORIES[c].label}
+                  </span>
+                ))}
+              </span>
+            </span>
+          </a>
+        ) : (
+          <span></span>
+        )}
+        {next && (
+          <a class="pn next" href={next.href} style={`--c: ${next.accent}`} data-sfx>
+            <span class="in md:items-end md:text-right">
+              <span class="readout">Newer // log {next.log} →</span>
+              <span class="pn-title">{next.title}</span>
+              <span class="flex flex-wrap gap-3.5">
+                {next.categories.map((c) => (
+                  <span class="cat" style={`--c: ${CATEGORIES[c].color}`}>
+                    <span class="hud-lamp size-1.5"></span>
+                    {CATEGORIES[c].label}
+                  </span>
+                ))}
+              </span>
+            </span>
+          </a>
+        )}
+      </nav>
+    </footer>
   </article>
-  <dialog id="lightbox" class="m-auto max-h-[90dvh] max-w-[95vw] bg-transparent p-0 backdrop:bg-black/85">
-    <img alt="" class="max-h-[90dvh] max-w-[95vw] rounded-xl object-contain" />
-  </dialog>
 </Base>
 
-<script>
-  document.addEventListener('astro:page-load', () => {
-    const dialog = document.querySelector<HTMLDialogElement>('#lightbox');
-    const big = dialog?.querySelector('img');
-    if (!dialog || !big) return;
-    document.querySelectorAll<HTMLImageElement>('.post-body img[data-lightbox]').forEach((img) => {
-      img.addEventListener('click', () => {
-        big.src = img.currentSrc || img.src;
-        big.alt = img.alt;
-        dialog.showModal();
-      });
-    });
-    dialog.addEventListener('click', () => dialog.close());
-  });
-</script>
+<style>
+  /* One grid for the whole article. Narrow: one column, the contents accordion between header and body.
+     From 1180px: a 220px rail beside the article, spanning all three rows so it can stick while you read. */
+  .reader {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'head' 'toc' 'body' 'foot';
+  }
+  .reader-head {
+    grid-area: head;
+  }
+  .reader-body {
+    grid-area: body;
+  }
+  .reader-foot {
+    grid-area: foot;
+  }
+  @media (min-width: 1180px) {
+    .reader {
+      grid-template-columns: minmax(0, 1fr) 220px;
+      grid-template-areas: 'head toc' 'body toc' 'foot toc';
+      column-gap: 56px;
+    }
+  }
+
+  /* Category link: a lamp and the label in the category's color. */
+  .cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+    text-decoration: none;
+    font: 400 11px var(--font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c);
+  }
+  a.cat:hover {
+    color: var(--color-smoke);
+  }
+
+  .post-tag {
+    display: inline-block;
+    padding: 4px 9px;
+    border: 1px solid var(--color-gray);
+    text-decoration: none;
+    font: 400 11px var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-gray-light);
+    transition:
+      border-color 0.2s,
+      color 0.2s;
+  }
+  .post-tag:is(:hover, :focus-visible) {
+    border-color: var(--c);
+    color: var(--color-smoke);
+    outline: none;
+  }
+
+  /* Older / newer cards: outlined in their own post's color on hover, nudging toward their arrow. */
+  .pn {
+    display: block;
+    padding: 1px;
+    background: var(--color-gray);
+    text-decoration: none;
+    outline: none;
+    clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+    transition:
+      background 0.2s,
+      transform 0.25s cubic-bezier(0.2, 0.9, 0.2, 1);
+  }
+  .pn .in {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    padding: 16px 20px 18px;
+    background: linear-gradient(0deg, #000, #141414);
+    clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  }
+  .pn-title {
+    font: 500 15px/1.3 var(--font-display);
+    color: var(--color-smoke);
+  }
+  .pn:is(:hover, :focus-visible) {
+    background: var(--c);
+  }
+  .pn.prev:hover {
+    transform: translateX(-3px);
+  }
+  .pn.next:hover {
+    transform: translateX(3px);
+  }
+</style>
