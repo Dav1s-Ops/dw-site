@@ -1,7 +1,8 @@
 import { useRef, useState, useEffect } from 'react';
 import { Chevron } from '@/components/hud/parts';
 import { $readout } from '@/stores/hud';
-import { reducedMotion } from '@/lib/motion';
+import { useGSAP, reducedMotion } from '@/lib/motion';
+import { railIntro, openPanel, closePanel } from './post.motion';
 import { sfx } from '@/stores/sound';
 import './post.css';
 
@@ -76,10 +77,19 @@ export function PostProgress({ sections, log }: Props) {
   }, [sec, read]);
   useEffect(() => () => $readout.set(null), []);
 
-  const toggle = () => {
+  const { contextSafe } = useGSAP(
+    () => {
+      if (!reducedMotion()) railIntro(root.current!.querySelector('.ps-rail')!);
+    },
+    { scope: root },
+  );
+
+  const toggle = contextSafe(() => {
+    const panel = root.current!.querySelector<HTMLElement>('.ps-panel')!;
     sfx(open ? 'down' : 'select');
     setOpen(!open);
-  };
+    if (!reducedMotion()) (open ? closePanel : openPanel)(panel);
+  });
 
   const go = (i: number) => (e: React.MouseEvent) => {
     e.preventDefault();
@@ -156,7 +166,7 @@ export function PostProgress({ sections, log }: Props) {
         <p className="readout flex items-center justify-between gap-2.5">
           <span className="inline-flex items-center gap-2">
             <span className="ps-tick" aria-hidden="true" />
-            Contents // {n}
+            Contents
           </span>
           <span className="text-[#5c5b5a]">
             <span className="text-(--c)">{pad(sec + 1)}</span> / {n}
