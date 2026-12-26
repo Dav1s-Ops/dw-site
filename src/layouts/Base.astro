@@ -14,6 +14,7 @@ interface Props {
   readout?: string;
   bg?: 'fixed' | 'page';
   grid?: boolean;
+  reading?: boolean;
   pin?: boolean;
 }
 const path = Astro.url.pathname;
@@ -25,6 +26,7 @@ const {
   readout,
   bg = 'fixed',
   grid = true,
+  reading = false,
   pin = false,
 } = Astro.props;
 ---
@@ -44,7 +46,7 @@ const {
     <HudBackground mode={bg} />
     <DockNav client:load path={path} transition:persist="dock" />
     <main class="relative z-2 flex min-h-dvh items-center justify-center px-[clamp(12px,4vw,48px)] pt-18 pb-12 md:pt-16 xl:pl-37.5">
-      <HudFrame section={section} label={label} readout={readout} grid={grid} pin={pin}>
+      <HudFrame section={section} label={label} readout={readout} grid={grid} reading={reading} pin={pin}>
         <slot />
       </HudFrame>
     </main>

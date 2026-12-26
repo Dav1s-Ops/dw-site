@@ -1,57 +1,347 @@
-@reference "./global.css"
+@reference "./global.css";
 
+/* ── Body text ─────────────────────────────────────────────────────────── */
 .post-body {
-  @apply flex flex-col gap-2.5 font-sans text-base font-light leading-[1.8] text-smoke;
+  font: 400 17px/1.75 var(--font-sans);
+  color: #d6d5d4;
+  overflow-wrap: break-word;
 }
-.post-body :where(h1, h2, h3, h4, h5, h6) {
-  @apply font-sans font-bold;
+.post-body > * {
+  margin: 0 0 1.15em;
 }
-.post-body h1 {
-  @apply mt-9 text-[2rem] text-electro-green;
+.post-body > :last-child {
+  margin-bottom: 0;
 }
-.post-body h2 {
-  @apply mt-9 text-[1.75rem] text-electro-blue;
-}
-.post-body h3 {
-  @apply mt-4 text-2xl text-electro-green;
-}
-.post-body h4 {
-  @apply mt-4 text-xl text-electro-yellow;
-}
-.post-body h5 {
-  @apply mt-4 text-base text-electro-pink;
-}
-.post-body h6 {
-  @apply mt-4 text-base text-electro-purple;
-}
-.post-body a {
-  @apply text-electro-blue underline underline-offset-4 hover:text-electro-green;
-}
-.post-body ul {
-  @apply ml-5 list-disc pl-5;
-}
-.post-body ol {
-  @apply ml-5 list-decimal pl-5;
-}
-.post-body blockquote {
-  @apply border-l-4 border-electro-green bg-ink-radial px-5 py-3 italic;
+.post-body strong {
+  font-weight: 700;
+  color: var(--color-smoke);
 }
 .post-body hr {
-  @apply my-6 border-gray;
+  height: 1px;
+  border: 0;
+  background: #262626;
+  margin: 1.8em 0;
+}
+
+/* ── Sections: "◆ 01" above every h2 (added by rehype-post) ───────────── */
+.post-body .sec-no {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2.6em 0 0.6em;
+  font: 400 11px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--color-readout);
+}
+.post-body > .sec-no:first-child {
+  margin-top: 0.4em;
+}
+.post-body .sec-dia {
+  width: 7px;
+  height: 7px;
+  background: var(--c);
+  transform: rotate(45deg);
+}
+.post-body h2 {
+  margin: 0 0 0.7em;
+  font: 500 22px/1.3 var(--font-display);
+  color: var(--color-smoke);
+  scroll-margin-top: 24px;
+}
+.post-body :is(h3, h4, h5, h6) {
+  margin: 1.8em 0 0.6em;
+  font: 500 17px/1.35 var(--font-display);
+  color: var(--color-smoke);
+  scroll-margin-top: 24px;
+}
+.post-body :is(h4, h5, h6) {
+  font-size: 15px;
+  color: #cecdcc;
+}
+
+/* ── Links and inline code ────────────────────────────────────────────── */
+.post-body a {
+  color: var(--color-smoke);
+  text-decoration: none;
+  border-bottom: 1px solid var(--c);
+  transition: box-shadow 0.2s;
+}
+.post-body a:hover {
+  box-shadow: 0 1px 0 var(--c);
 }
 .post-body :not(pre) > code {
-  @apply rounded-sm bg-[rgb(50_50_50/0.8)] px-1.5 py-0.5 font-mono text-[0.8rem] text-electro-yellow;
+  padding: 1px 6px;
+  border: 1px solid #2e2e2e;
+  background: #161616;
+  font: 400 0.84em var(--font-mono);
+  color: var(--color-electro-yellow);
 }
+
+/* ── Lists: accent 01, 02 for ordered, accent diamonds for unordered ─── */
+.post-body :is(ol, ul) {
+  padding: 0;
+  list-style: none;
+}
+.post-body ol {
+  counter-reset: item;
+}
+.post-body li {
+  position: relative;
+  margin: 0 0 0.5em;
+  padding-left: 28px;
+}
+.post-body ol > li {
+  padding-left: 44px;
+  counter-increment: item;
+}
+.post-body ol > li::before {
+  content: counter(item, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  font: 400 12px/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  color: var(--c);
+}
+.post-body ul > li::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 0.7em;
+  width: 5px;
+  height: 5px;
+  background: var(--c);
+  transform: rotate(45deg);
+}
+.post-body li > :is(ol, ul) {
+  margin-top: 0.5em;
+}
+
+/* ── Notes: blockquotes become a panel with a 2px accent edge ───────── */
+.post-body blockquote {
+  padding: 14px 18px;
+  border-left: 2px solid var(--c);
+  background: linear-gradient(0deg, #0a0a0a, #151515);
+  box-shadow: inset 0 0 0 1px #363636;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.post-body blockquote::before {
+  content: 'Note //';
+  display: block;
+  margin-bottom: 6px;
+  font: 400 11px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c);
+}
+.post-body blockquote > * {
+  margin: 0 0 0.6em;
+}
+.post-body blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* ── Tables ───────────────────────────────────────────────────────────── */
 .post-body table {
-  @apply block w-full overflow-x-auto rounded-md border border-gray text-sm;
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 14px;
 }
-.post-body th,
-.post-body td {
-  @apply border border-gray px-3 py-2;
+.post-body :is(th, td) {
+  padding: 8px 12px;
+  border: 1px solid #2a2a2a;
+  text-align: left;
 }
 .post-body th {
-  @apply bg-ink-rise font-display text-xs font-normal;
+  background: #121212;
+  font: 400 11px var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-readout);
 }
-.post-body img {
-  @apply mx-auto h-auto max-w-full cursor-zoom-in rounded-xl border border-gray;
+
+/* ── Figures (built by rehype-post) ───────────────────────────────────── */
+.post-body .fig-frame {
+  display: block;
+  width: 100%;
+  padding: 1px;
+  border: 0;
+  background: var(--color-gray);
+  cursor: zoom-in;
+  transition: background 0.2s;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+.post-body .fig-frame:is(:hover, :focus-visible) {
+  background: var(--c);
+  outline: none;
+}
+.post-body .fig-in {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 18px 16px 14px;
+  background:
+    radial-gradient(circle, #232323 1px, transparent 1.3px) 0 0 / 16px 16px,
+    #070707;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+.post-body .fig-in img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.post-body .fig-vf {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2;
+}
+.post-body .fig-vf.tl {
+  left: 8px;
+  top: 8px;
+}
+.post-body .fig-vf.tr {
+  right: 8px;
+  top: 8px;
+}
+.post-body .fig-vf.bl {
+  left: 8px;
+  bottom: 8px;
+}
+.post-body .fig-vf.br {
+  right: 8px;
+  bottom: 8px;
+}
+.post-body .fig-cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  font: 400 11px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-readout);
+}
+.post-body .fig-hint {
+  color: #5c5b5a;
+}
+
+/* ── Code frames (Expressive Code + ec-hud-frame) ─────────────────────── */
+.post-body .expressive-code {
+  margin-bottom: 1.5em;
+}
+.post-body .expressive-code .frame {
+  padding: 1px;
+  background: var(--color-gray);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+.post-body .expressive-code .frame pre {
+  border: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gray) transparent;
+}
+.post-body .expressive-code .frame .header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 6px 0 16px;
+  border: 0;
+  border-bottom: 1px solid #262626;
+  background: linear-gradient(0deg, #0d0d0d, #1a1a1a);
+}
+.post-body .expressive-code .frame .header::before,
+.post-body .expressive-code .frame .header::after {
+  display: none;
+}
+.post-body .hd-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+}
+.post-body :is(.hd-file, .hd-lang) {
+  font: 400 11px/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #cecdcc;
+}
+.post-body .hd-lang {
+  color: #5c5b5a;
+}
+
+/* Icon-only copy button. "Copied" slides out of its right side when data-done is set. */
+.post-body .hd-copy {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  min-width: 30px;
+  margin-left: auto;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: #a8a7a6;
+  cursor: pointer;
+  transition: color 0.2s;
+  font: 400 10px/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.post-body .hd-copy:hover {
+  color: var(--color-smoke);
+}
+.post-body .hd-copy:focus-visible {
+  color: var(--color-smoke);
+  outline: 1px solid var(--c);
+  outline-offset: 2px;
+}
+.post-body .hd-copy svg {
+  flex: none;
+}
+.post-body .hd-copied {
+  display: block;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(10px);
+  transition:
+    max-width 0.4s cubic-bezier(0.2, 0.9, 0.2, 1),
+    margin 0.4s cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 0.25s,
+    transform 0.4s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.post-body .hd-copy[data-done] {
+  color: var(--c);
+}
+.post-body .hd-copy[data-done] .hd-copied {
+  max-width: 70px;
+  margin-left: 8px;
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Phones ───────────────────────────────────────────────────────────── */
+@media (max-width: 819px) {
+  .post-body {
+    font-size: 16.5px;
+    line-height: 1.7;
+  }
+  .post-body h2 {
+    font-size: 19px;
+  }
+  .post-body .expressive-code {
+    --ec-codeFontSize: 12.5px;
+  }
+  .post-body ol > li {
+    padding-left: 36px;
+  }
+  .post-body .fig-in {
+    padding: 12px 8px 10px;
+  }
 }
