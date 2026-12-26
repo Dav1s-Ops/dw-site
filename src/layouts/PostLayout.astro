@@ -89,7 +89,7 @@ const next = newer && card(newer);
         <span>By Davis Weimer</span>
       </div>
     </header>
-
+    <PostProgress client:idle sections={sections} log={log} />
     <div class="post-body reader-body" data-pagefind-body>
       <slot />
     </div>

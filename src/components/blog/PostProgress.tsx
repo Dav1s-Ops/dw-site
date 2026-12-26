@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { Chevron } from '@/components/hud/parts';
+import { $readout } from '@/stores/hud';
 import './post.css';
 
 interface Props {
@@ -8,15 +9,70 @@ interface Props {
 }
 
 const pad = (n: number, width = 2) => String(n).padStart(width, '0');
+const LINE = 140;
 
 export function PostProgress({ sections, log }: Props) {
   const root = useRef<HTMLElement>(null);
   const [sec, setSec] = useState(0);
   const [read, setRead] = useState(0);
   const [open, setOpen] = useState(false);
+  const lock = useRef<number | null>(null);
 
   const n = pad(sections.length);
   const lit = Math.round((read / 100) * 12);
+
+  // Track the scroll position, at most once per frame.
+  useEffect(() => {
+    const article = root.current!.closest('article')!;
+    const heads = sections.map((s) => document.getElementById(s.slug)).filter((h) => h !== null);
+    let frame = 0;
+
+    const track = () => {
+      frame = 0;
+      const vh = window.innerHeight;
+      const doc = document.documentElement;
+      const scrolls = doc.scrollHeight > vh + 10;
+      const atEnd = scrolls && window.scrollY + vh >= doc.scrollHeight - 4;
+      const box = article.getBoundingClientRect();
+      let pct = scrolls ? Math.round(Math.min(1, Math.max(0, -box.top / Math.max(1, box.height - vh))) * 100) : 0;
+      const line = Math.min(LINE, vh * 0.3);
+      let cur = 0;
+      heads.forEach((h, i) => {
+        if (h.getBoundingClientRect().top <= line) cur = i;
+      });
+      if (atEnd) {
+        pct = 100;
+        cur = heads.length - 1;
+      }
+      if (lock.current != null) cur = lock.current;
+      setRead(pct);
+      setSec(Math.max(0, cur));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(track);
+    };
+    const unlock = () => {
+      lock.current = null;
+    };
+
+    track();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('wheel', unlock, { passive: true });
+    window.addEventListener('touchstart', unlock, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('wheel', unlock);
+      window.removeEventListener('touchstart', unlock);
+    };
+  }, [sections]);
+
+  useEffect(() => {
+    $readout.set(`Log ${log} → Sec ${pad(sec + 1)} · Read ${pad(read, 3)}%`);
+  }, [sec, read]);
+  useEffect(() => () => $readout.set(null), []);
 
   // The same list in both places: the rail and the accordion.
   const list = (
