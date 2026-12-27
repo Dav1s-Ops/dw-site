@@ -21,8 +21,6 @@ You will need this installed and running before proceeding below. [Docker Deskto
 
 All you need to really know until you dive deeper into Docker is that containers **run** images. An [image](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/) is essentially a **snapshot** of an application, including its **source code**, **dependencies**, and any necessary **system libraries**, often based on a lightweight **Linux** distribution. A [container](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/) is an **isolated** runtime environment that executes the image, providing everything the app needs to run independently from the host system. 
 
----
-
 # Let’s Go(lang)!
 
 So with some of the basics out of the way, let’s dive right in. Let’s use Go for this exercise, but definitely check out [Docker Hub](https://hub.docker.com/) and look around to see what other images are available! The first task is to check and make sure that Docker is installed and running.
@@ -83,20 +81,14 @@ docker container run -it --rm --name go-say-hello-world golang bash
 
 Let’s break down some interesting parts of the command:
 
-- **`container`**
-    - This specifies that you want to interact with Docker containers. While the **container** part is optional (you could just use the oldskool command **docker run**), it’s now conventional to use the management command **container** followed by the sub-command.
-- **`run`**
-    - This is the sub-command that tells Docker to create a new container from the specified image and immediately run it.
-- **`—-it`**
-    - Together, **—it** allows you to interact with the container's terminal as if you're working on a normal Linux machine.
-        - **`i` (interactive):** Keeps the **stdin** (standard input) open, allowing you to provide input to the container.
-        - **`t` (tty):** Allocates a **pseudo-TTY**, providing an interactive terminal session (like you’re using a shell).
-- **`--rm`**
-    - This flag will remove the container once you exit which is fine for this lightweight exercise
-- **`golang`**
-    - This specifies the image we pulled from Docker Hub. No need to append **:latest**
-- **`bash`**
-    - This specifies the command to run inside the container. Here, it's the **bash** shell, which gives us access to an interactive Linux shell environment.
+- **`container`**: This specifies that you want to interact with Docker containers. While the **container** part is optional (you could just use the oldskool command **docker run**), it’s now conventional to use the management command **container** followed by the sub-command.
+- **`run`**: This is the sub-command that tells Docker to create a new container from the specified image and immediately run it.
+- **`—-it`**: Together, **—it** allows you to interact with the container's terminal as if you're working on a normal Linux machine.
+  1. **`i` (interactive):** Keeps the **stdin** (standard input) open, allowing you to provide input to the container.
+  2. **`t` (tty):** Allocates a **pseudo-TTY**, providing an interactive terminal session (like you’re using a shell).
+- **`--rm`**: This flag will remove the container once you exit which is fine for this lightweight exercise
+- **`golang`**: This specifies the image we pulled from Docker Hub. No need to append **:latest**
+- **`bash`**: This specifies the command to run inside the container. Here, it's the **bash** shell, which gives us access to an interactive Linux shell environment.
 
 ### What Happens When You Run This Command:
 
@@ -143,8 +135,6 @@ go run main.go
 Hello, World!
 ```
 
----
-
 # Wrapping up
 
 That’s it. Now you can exit the container with `exit`. You’ve just created and run a containerized `"Hello World!"` in **Go** using **Docker**! I hope this process not only introduced you to the fundamentals of Docker but also gave you some hands-on experience with the workflow of pulling an image, running a container, and cleaning up after use.
@@ -164,5 +154,3 @@ And then remove the Go image with the `<name>:<tag>`
 ```bash
 docker image rm golang:latest
 ```
-
-#### Thanks for reading, remember to commit early and often! 🎵

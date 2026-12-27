@@ -6,12 +6,13 @@ status: published
 categories: ["frontend"]
 tags: ["CSS","HTML","Web Development","UI Design","Tutorial"]
 ---
+# Intro
 
-Howdy! Have you ever built a site (primarily on mobile) and gotten frustrated by the white space peeking out when you scroll past the top or bottom of the page? It's like the browser's way of saying, "Hey, nothing here. Wanna see my boring default white background?" It’s a detail I can’t help but notice, and I made it my mission to obliterate it when possible from Frontend apps. So without further ado, I’d like to share a CSS technique that locks your background in place while letting the content scroll smoothly. 
+Have you ever built a site (primarily on mobile) and gotten frustrated by the white space peeking out when you scroll past the top or bottom of the page? It’s a detail I can’t help but notice, and I made it my mission to address it when possible from Frontend apps. Let's take a look at a CSS technique that locks your background in place while letting the content scroll smoothly. 
 
-I initially cooked this up for this very blog, but it's pure HTML/CSS magic and (should) work anywhere. *The secret?* Use a fixed pseudo-element on the body for the background, so it stays glued to the viewport. Your actual content lives in the body, which scrolls as usual.
+I initially cooked this up for my old blog, but it's pure HTML/CSS magic and (should) work anywhere. *The secret?* Use a fixed pseudo-element on the body for the background, so it stays glued to the viewport. Your actual content lives in the body, which scrolls as usual.
 
-Let’s walk through a basic HTML/CSS tutorial you can spin up in your IDE. I like hands-on learning, you do too right?!
+Let’s walk through a basic HTML/CSS tutorial you can spin up in your IDE. I like hands-on learning.
 
 > 🤖 **Disclaimer:** As with all code techniques, I have been using this `::before` w/o any issues in my projects. But if you’re reading this and know of a better way and/or have reasons why you should avoid `::before` (perhaps due to acessibility issues?), please let me know! Always looking to learn and you can email me via the Contact form (in the Menu dropdown)
 > 

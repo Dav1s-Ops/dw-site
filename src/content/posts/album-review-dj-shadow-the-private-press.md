@@ -18,7 +18,7 @@ Since then, it’s become one of those albums you forget and then ecstatically r
 
 If you didn’t know, *DJ Shadow* is one of many legendary producers with a mad passion for crate digging. It sincerely reflects in his music. If you think about it, it’s much less work to use a good sample than trying to doctor up a crappy one (speaking from experience). But, as you can see in the video below, it's not a simple process digging through records to find those good samples.
 
-<iframe class="be-responsive-youtoob" src="https://www.youtube.com/embed/a311ylfbC54?si=uvdbhlc_6Beh-9IC" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe src="https://www.youtube.com/embed/a311ylfbC54?si=uvdbhlc_6Beh-9IC" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 So what we have here in this wonderful collection of tracks is a very defined (and well-sampled) hip-hop-driven drumming foundation poached from god knows where! You’ll be bobbing your head to the beat. AND! It’s very original but there are some classic breaks mixed in. Maaaan it’s tasty!
 

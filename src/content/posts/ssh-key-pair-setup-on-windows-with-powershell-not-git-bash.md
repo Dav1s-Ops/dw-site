@@ -1,5 +1,5 @@
 ---
-title: "SSH key pair setup on Windows with PowerShell (not Git Bash)"
+title: "SSH key pair setup on Windows with PowerShell"
 pubDate: 2026-02-12T23:24:10Z
 updatedDate: 2026-02-16T20:36:36Z
 status: published
@@ -9,7 +9,7 @@ tags: ["Git","PowerShell","SSH","Tutorial"]
 
 I’ve realized it would be helpful to walk through this quickly since I am setting up a new Windows machine for .NET and C++ development. The [GitHub guide](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) I’ve always used recommends Git Bash, but this is totally possible with PowerShell.
 
-# 1. Check your install
+# Check your install
 
 `OpenSSH.Client` should already be installed and running as a service on your Windows machine. But it’s always nice to check, so run a new PowerShell window **as an Administrator** and drop this command in:
 
@@ -32,9 +32,7 @@ Add-WindowsCapability -Online -Name OpenSSH.Client~~~~0.0.1.0
 
 > Note: No need to install `OpenSSH.Server`. Just the `Client` since this is purely about connecting to GitHub
 
----
-
-# 2. Key generation
+# Key generation
 
 Now it’s back to a regular terminal session and ssh commands like you would normally run. Generate your key pair and walk through the steps:
 
@@ -42,9 +40,7 @@ Now it’s back to a regular terminal session and ssh commands like you would no
 ssh-keygen -t ed25519 -C "your_email@example.com"
 ```
 
----
-
-# 3. Start the agent and copy your public key
+# Start the agent and copy your public key
 
 Now that you have your key pair generated, we will need to copy the public key and, if this is a new Windows box, start the `ssh-agent` service. 
 
@@ -82,9 +78,7 @@ You could also use the `type` command and manually copy the output. Whatever!
  type C:\path\to\your\id_ed25519.pub
 ```
 
----
-
-# 4. Add to GitHub and check the connection
+# Add to GitHub and check the connection
 
 And now it’s back to SSH business pt. II! Add your key to GitHub, hurry!
 

@@ -6,16 +6,12 @@ status: published
 categories: ["fullstack","devops"]
 tags: ["Ruby on Rails","AWS","S3","ActiveStorage","IAM","Tutorial"]
 ---
-
 When it comes to using S3 with Rails, a quick Google search can line up lots of awesome resources and posts that discuss the process in full. I wanted to add to this list and highlight navigating S3 for the typical Rails configuration.
 
-### So let’s dive in!
-
+# AWS Setup
 Make sure you’re logged in to your AWS Console and are in a region you’d prefer. I use `us-west-1`, but any should do! Just remember which one you pick because sometimes the AWS Console will default back to `us-east-1` and leave you panicked about why all your AWS services disappeared! 🙉
 
 ![aws-s3-select-region.png](https://img.dav1s.dev/posts/setup-aws-s3-for-rails/aws-s3-select-region.png)
-
-## AWS Setup
 
 Before we make our bucket, you’ll need a user with permissions set up first. Navigate to the IAM dashboard and then to the Users section. From here click **Create user**. At the time of writing this (2025), the process seems mostly unchanged except that **Access Keys** aren’t auto-generated at creation anymore for security reasons.
 
@@ -23,7 +19,7 @@ Before we make our bucket, you’ll need a user with permissions set up first. N
 
 1. Add a User name.
 2. Attach the `AmazonS3FullAccess` policy.
-    1. You can select Attach policies directly and type `s3` into the search since there are **A LOT** of policies you can attach 🫣 This will allow us to keep the S3 bucket completely private and provide access to just this user.
+    - You can select Attach policies directly and type `s3` into the search since there are **A LOT** of policies you can attach 🫣 This will allow us to keep the S3 bucket completely private and provide access to just this user.
     
     ![aws-s3-attach-policies.png](https://img.dav1s.dev/posts/setup-aws-s3-for-rails/aws-s3-attach-policies.png)
     
@@ -37,11 +33,7 @@ Before we make our bucket, you’ll need a user with permissions set up first. N
     > **🧩 Note:** This is your **only opportunity** to save or copy these keys, make sure you grab em. If you don’t, or you lose them, you have to make a new set!
     > 
 
-### S3: Create your S3 bucket
-
-It’s bucket time! 🪣 BUCKET TIME!!! 🪣🪣🪣🪣!!!
-
-![BUCKET TIME!](https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExMHF2NzVnMGhydXZ1Ym93MmNvemdpc3MzMzl3MDdkeWV6YnU3cnc2cyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/10cg0JVhlDPH9K/giphy.gif)
+# S3: Create your bucket
 
 Navigate to the **S3** dashboard and click **Create bucket**. Creating a bucket for this use case is literally one step: Add a name (and preferably something unique/specific. Maybe not `my-bucket`) all the other options are good to go as their defaults. I know it may be overkill, but I like to use a [Passphrase generator](https://www.keepersecurity.com/features/passphrase-generator/) to make an extra-long name for the bucket, which requires minimal inspiration when thinking of a name. If you use the one I linked, uncheck **Capitals** as all **S3** names need to be lowercase.
 
@@ -51,7 +43,7 @@ Navigate to the **S3** dashboard and click **Create bucket**. Creating a bucket 
 - **Default encryption:** Server-side encryption with Amazon S3 managed keys (SSE-S3) (default)
 - **Bucket Key:** Enabled (default)
 
-### Rails: Configure for Direct S3 Uploads
+## Rails: Configure for Direct S3 Uploads
 
 To start, in your Rails app, we need to initialize `ActiveStorage`. This will put together all the pieces needed for image attachment & upload. More info in the [docs](https://edgeguides.rubyonrails.org/active_storage_overview.html#setup).
 
@@ -102,7 +94,3 @@ config.active_storage.service = :amazon
 ```
 
 Now we are ready to get photos uploaded however you might like! There are lots of ways to do [this](https://edgeguides.rubyonrails.org/active_storage_overview.html#attaching-files-to-records), have at thee!
-
-![You earned it!](https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExMm4xdXVsemhsZjRlNGM4OTg2cndqNGt4eHcxNGZmejU1cHB5MmR0ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/hs7Pvg2O3dFqliXKAl/giphy.gif)
-
-#### Thanks for reading, remember to commit early and often! 🏁
