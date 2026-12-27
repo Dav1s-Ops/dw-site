@@ -4,7 +4,7 @@ pubDate: 2024-12-23T04:32:41Z
 updatedDate: 2025-01-06T22:44:54Z
 status: published
 categories: ["music"]
-tags: ["JADGA","Shuggie Otis","Freedom Flight","soul","blues","funk","psychedelic"]
+tags: ["JADGA","Shuggie Otis","Freedom Flight","Soul","Blues","Funk","Psychedelic"]
 ---
 
 <iframe style="border-radius:12px" src="https://open.spotify.com/embed/album/7suTZDEkiDpzkouw300noM?utm_source=generator&theme=0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
