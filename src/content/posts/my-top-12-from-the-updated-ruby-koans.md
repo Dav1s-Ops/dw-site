@@ -13,7 +13,7 @@ I just completed the [updated Ruby Koans](https://github.com/edgecase/ruby_koans
 
 The format, though? Still brilliant. The red/green reflect cycle is kinda addictive and forces you to truly understand each concept before moving on. Test-driven enlightenment, you could say 😉
 
-### Running the Koans Without Touching Your Host Machine
+## Running the Koans Without Touching Your Host Machine
 
 I didn’t want to install Ruby locally on my Windows machine 🤡, so I spun them up in a VS Code dev container. It was super straightforward and portable, too!
 
@@ -27,18 +27,15 @@ Here’s the minimal `devcontainer.json` I used:
 }
 ```
 
-### Debugging the Koans
+## Debugging the Koans
 
 Since I spend most of my days in .NET land and Visual Studio, I’m hooked on that excellent debugger. Thankfully, [pry-byebug](https://github.com/deivid-rodriguez/pry-byebug) offers a very similar experience to Ruby, with breakpoints and inspection all in the terminal.
 
----
-# Top 12
-
 The process of fixing one failing test at a time forces you to really *understand* why things work the way they do. This is where I really identified the intent behind the progression. It kept me honest; I didn’t want to progress until I felt I had *completely* grasped the concept. So, here are the bits I enjoyed the most (and things I learned):
 
-## 1. **Symbols are immutable, immortal, and definitely not strings.**
+# Symbols are immutable
 
-Symbols are unique singletons that live forever (during the execution lifecycle in memory) and can't be changed. Great for hash keys and method names. The concept is relayed through the comparison of `object_id`.
+Symbols are also immortal and definitely not strings. are unique singletons that live forever (during the execution lifecycle in memory) and can't be changed. Great for hash keys and method names. The concept is relayed through the comparison of `object_id`.
 
 > [Singletons](https://en.wikipedia.org/wiki/Singleton_pattern) are also an important concept I am familiarizing myself with post-koans. Basically, if your class represents something, like a single instance of a log file or connection (you only have one of), it should be a singleton. If it does not, no singleton.
 > 
@@ -52,9 +49,9 @@ Symbols are unique singletons that live forever (during the execution lifecycle 
 :hello << "world"          # => NoMethodError (symbols are immutable)
 ```
 
-## **2. Small integers are immediate values with predictable object IDs.**
+# Small integers object IDs
 
-This is just interesting, but turns out Ruby embeds small integers directly in the pointer, so their `object_id` is deterministic with this equation: `2 * value + 1`. Looks like Fibonacci at first! 😵‍💫
+Small integers are immediate values with predictable object IDs. This is just interesting, but turns out Ruby embeds small integers directly in the pointer, so their `object_id` is deterministic with this equation: `2 * value + 1`. Looks like Fibonacci at first! 😵‍💫
 
 ```ruby
 1.object_id   # => 3    (2*1 + 1)
@@ -62,9 +59,9 @@ This is just interesting, but turns out Ruby embeds small integers directly in t
 100.object_id # => 201  (2*100 + 1)
 ```
 
-## **3. Go for `obj.nil?` over `obj == nil`.**
+# Go for `obj.nil?`
 
-It's more idiomatic and clearly expresses intent. Also `nil?` is safe and cannot be overridden. It’s possible to override operators like `==` in a class and therefore screw up the assumed behaviour!
+Go for `obj.nil?` over `obj == nil`. It's more idiomatic and clearly expresses intent. Also `nil?` is safe and cannot be overridden. It’s possible to override operators like `==` in a class and therefore screw up the assumed behaviour!
 
 ```ruby
 value = nil
@@ -78,9 +75,9 @@ if value == nil        # works, but less clear
 end
 ```
 
-## **4. Know when to use `Hash#[]` vs `Hash#fetch`.**
+# `Hash#[]` vs `Hash#fetch`
 
-`[]` silently returns `nil` for missing keys; `fetch` demands you handle the absence. So in other words, `hash[key]` returns `nil` when the key is missing (or the default if set). `fetch` lets you provide a fallback value or even a block! This is super useful for avoiding `NoMethodError` on `nil`.
+Know when to use `Hash#[]` vs `Hash#fetch`. `[]` silently returns `nil` for missing keys; `fetch` demands you handle the absence. So in other words, `hash[key]` returns `nil` when the key is missing (or the default if set). `fetch` lets you provide a fallback value or even a block! This is super useful for avoiding `NoMethodError` on `nil`.
 
 ```ruby
 h = { name: "Davis" }
@@ -94,11 +91,11 @@ h.fetch(:age, 30)      # => 30 (default value)
 h.fetch(:age) { |k| 25 } # => 25 (block default)
 ```
 
-## **5. Class constants behave differently in lexical vs inheritance scope.**
+# Class constants behavior
 
-Constants are lexically scoped when you look them up inside the class definition, but inheritance still works normally. Lexical scope lets nested classes see (and shadow) outer constants even though the outer module isn’t in the inheritance chain. But that lexical visibility does not propagate to external subclasses. To make a constant reliably available to subclasses, define it directly in the superclass (or use a fully-qualified name like `::Outer::CONSTANT` to reopen).
+Class constants behave differently in lexical vs inheritance scope.Constants are lexically scoped when you look them up inside the class definition, but inheritance still works normally. Lexical scope lets nested classes see (and shadow) outer constants even though the outer module isn’t in the inheritance chain. But that lexical visibility does not propagate to external subclasses. To make a constant reliably available to subclasses, define it directly in the superclass (or use a fully-qualified name like `::Outer::CONSTANT` to reopen).
 
-#### Scenario 1: Relying on lexical lookup only
+## Scenario 1: Relying on lexical lookup only
 
 ```ruby
 module Outer
@@ -117,7 +114,7 @@ Outer::Inner.value   # => "Hello from Outer" (lexical fallback through nesting)
 Subclass.value       # => NameError (no access to Outer’s constant via inheritance)
 ```
 
-#### Scenario 2: Explicitly defining (*shadowing*) the constant in the nested class
+## Scenario 2: Explicitly defining (*shadowing*) the constant in the nested class
 
 ```ruby
 module Outer
@@ -138,7 +135,7 @@ Outer::Inner.value   # => "Hello from Inner"
 Subclass.value       # => "Hello from Inner" (inherited via normal hierarchy)
 ```
 
-## **6. Regex shortcuts**
+# Regex shortcuts
 
 I’ve written a bit already about [using regex in C# here](https://dw-code-blog.dev/posts/regex-is-fun-i-m-being-serious), but I did want to shout out The Koans’ very well constructed walk through of Ruby regex with great examples. Here’s a quick map:
 
@@ -151,13 +148,13 @@ I’ve written a bit already about [using regex in C# here](https://dw-code-blog
 7. `^` negates a char class. Ex: `assert_equal "the number", "the number is 42"[/[^0-9]+/]`
 8. Capital char class negates as well. 
     
-    ```ruby
-    assert_equal "the number is ", "the number is 42"[/\D+/]
-    assert_equal "space:", "space: \t\n"[/\S+/]
-    # ... a programmer would most likely do
-    assert_equal " = ", "variable_1 = 42"[/[^a-zA-Z0-9_]+/]
-    assert_equal " = ", "variable_1 = 42"[/\W+/] 
-    ```
+  ```ruby
+  assert_equal "the number is ", "the number is 42"[/\D+/]
+  assert_equal "space:", "space: \t\n"[/\S+/]
+  # ... a programmer would most likely do
+  assert_equal " = ", "variable_1 = 42"[/[^a-zA-Z0-9_]+/]
+  assert_equal " = ", "variable_1 = 42"[/\W+/] 
+  ```
     
 9. `\A` anchors start of string. 
 10. `\z` anchors end of string
@@ -177,7 +174,9 @@ I’ve written a bit already about [using regex in C# here](https://dw-code-blog
 "line1\nline2"[/\Aline.+/] # => nil      (\A = true string start)
 ```
 
-## **7. `.inject` is Ruby’s version for `.reduce`.**
+# `.inject`
+
+`.inject` is Ruby’s version for `.reduce`. How about that?
 
 ```ruby
 [1, 2, 3, 4].inject(0) { |sum, n| sum + n }  # => 10
@@ -187,9 +186,9 @@ I’ve written a bit already about [using regex in C# here](https://dw-code-blog
 > Note: `:` is the shorthand operator for `[1, 2, 3].inject { |acc, el| acc.*(el) }` giving you `1 * 2 * 3 * 4`. You could also use `:+`, `:-`, `:/` or even custom methods. Whoa!
 > 
 
-## **8. Attr methods save you from boilerplate.**
+# Use Attr methods
 
-Honestly, since you have to deliberately write `{ get; set; }` in C#, I always forget about `attr` in Ruby. But it does beat writing our boilerplate just to read an attribute! 
+Attr methods save you from boilerplate. Honestly, since you have to deliberately write `{ get; set; }` in C#, I always forget about `attr` in Ruby. But it does beat writing our boilerplate just to read an attribute! 
 
 ```ruby
 class Person
@@ -207,9 +206,9 @@ p.name = "Davis"
 p.name  # => "Davis"
 ```
 
-## **9. `super` intelligently forwards arguments to the parent.**
+# `super`
 
-I love this, it’s one of the idiomatic beauties of Ruby. Just remember what your return type is!
+`super` intelligently forwards arguments to the parent. I love this, it’s one of the idiomatic beauties of Ruby. Just remember what your return type is!
 
 ```ruby
 class Parent
@@ -227,9 +226,9 @@ end
 Child.new.greet("Davis")  # => "Hello, Davis from Child!"
 ```
 
-## **10. There are *many* ways to define class methods**
+# Defining class methods
 
-This singleton syntax is something I’ve never seen before, but it allows for concise grouping when defining multiple class methods. We love the shovel operator ❤️ 
+There are *many* ways to define class methods. This singleton syntax is something I’ve never seen before, but it allows for concise grouping when defining multiple class methods. We love the shovel operator ❤️ 
 
 ```ruby
 class Dog
@@ -248,9 +247,9 @@ Dog.bark      # => "woof!"
 Dog.species   # => "Canis familiaris"
 ```
 
-## **11. `__send__` bypasses visibility restrictions.**
+# `__send__` restrictions
 
-Why does `__send__` have two underscores? Consider how often you might use that in a class, and potentially override it! What if you had a `Message` class? You’ll definetely have a local `.send` method I’d wager. Also, I had no idea you could deliberately ignore simple access modifiers like this in Ruby.
+`__send__` bypasses visibility restrictions. Why does `__send__` have two underscores? Consider how often you might use that in a class, and potentially override it! What if you had a `Message` class? You’ll definetely have a local `.send` method I’d wager. Also, I had no idea you could deliberately ignore simple access modifiers like this in Ruby.
 
 ```ruby
 class Secret
@@ -266,11 +265,9 @@ s.send(:hidden)     # => MethodError (respects private)
 s.__send__(:hidden) # => "shhh" (ignores visibility)
 ```
 
-## **12. The Proxy object project is dope!**
+# Proxy object project
 
-One of the final “projects” you complete is fascinating! You are tasked with updating a predefined (but empty) `Proxy` class that should be able to initialize the proxy object with ***any*** object. Any messages sent to the proxy object should be forwarded to the target object.  As each message is sent, the proxy should record the name of the method. This one is brain-bendy, but one of my favorite parts since I think it does an excellent job of tying in concepts previously used throughout the koans (like `__send__`)!
-
----
+The Proxy object project is dope! One of the final “projects” you complete is fascinating! You are tasked with updating a predefined (but empty) `Proxy` class that should be able to initialize the proxy object with ***any*** object. Any messages sent to the proxy object should be forwarded to the target object.  As each message is sent, the proxy should record the name of the method. This one is brain-bendy, but one of my favorite parts since I think it does an excellent job of tying in concepts previously used throughout the koans (like `__send__`)!
 
 # Final thoughts
 

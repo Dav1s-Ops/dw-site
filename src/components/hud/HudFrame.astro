@@ -7,10 +7,11 @@ interface Props {
   readout?: string;
   grid?: boolean;
   pin?: boolean;
+  reading?: boolean;
   class?: string;
 }
 
-const { section, label = section, readout = '', grid = true, pin = false, class: extra } = Astro.props;
+const { section, label = section, readout = '', grid = true, pin = false, reading = false, class: extra } = Astro.props;
 const node = String(NAV.find((n) => n.key === section)?.node ?? 1).padStart(2, '0');
 
 const lines = [25, 50, 75];
@@ -30,7 +31,8 @@ for (let row = 0; row < 4; row++)
 <div
   class:list={[
     'hud-frame relative flex w-full max-w-270 flex-col gap-5.5 px-[clamp(16px,4vw,52px)] py-5.5',
-    'bg-[rgba(12,12,12,.5)] backdrop-blur-[14px]',
+    reading ? 'bg-[rgba(10,10,10,.88)]' : 'bg-[rgba(12,12,12,.5)]',
+    'backdrop-blur-[14px]',
     pin ? 'self-start md:self-center' : 'self-center',
     extra,
   ]}
@@ -146,7 +148,7 @@ for (let row = 0; row < 4; row++)
 
     // GSAP "+" intro and hover cells all stored in ctx
     const ctx = gsap.context(() => {
-      if (!reducedMotion()) {
+      if (!reducedMotion() && frame.querySelector('.hud-plus')) {
         gsap.from('.hud-plus', {
           scale: 0,
           rotation: -90,

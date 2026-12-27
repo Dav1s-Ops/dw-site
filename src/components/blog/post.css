@@ -1,0 +1,119 @@
+.ps-toc {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 13px;
+  border-left: 1px solid #3a3a3a; /* the rail */
+  list-style: none;
+}
+.ps-toc li {
+  position: relative;
+}
+/* A short tick from the rail to each row; lit once the section has been reached. */
+.ps-toc li::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  width: 7px;
+  height: 1px;
+  background: #3a3a3a;
+  transition: background 0.3s;
+}
+.ps-toc li:is(.done, .cur)::before {
+  background: var(--c);
+}
+.ps-toc a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding-left: 8px;
+  font: 400 13px/1.2 var(--font-sans);
+  color: var(--color-readout);
+  text-decoration: none;
+  transition:
+    color 0.2s,
+    background-color 0.3s;
+}
+.ps-toc a:hover {
+  color: var(--color-smoke);
+}
+.ps-toc .ps-label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ps-toc li.done a {
+  color: #b5b4b3;
+}
+.ps-toc li.done a .readout {
+  color: color-mix(in srgb, var(--c) 55%, #8f8e8d);
+}
+.ps-toc li.cur a {
+  color: var(--color-smoke);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 13%, transparent), transparent 85%);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--c) 40%, transparent);
+}
+.ps-toc li.cur a .readout {
+  color: var(--c);
+}
+/* The ▸ caret slides in on the current row. */
+.ps-car {
+  display: inline-block;
+  width: 0;
+  margin-left: -10px;
+  overflow: hidden;
+  opacity: 0;
+  color: var(--c);
+  font-size: 11px;
+  transition:
+    width 0.25s,
+    margin 0.25s,
+    opacity 0.25s;
+}
+.ps-toc li.cur .ps-car {
+  width: 8px;
+  margin-left: 0;
+  opacity: 1;
+}
+/* The dock's glowing indicator, on the current row. */
+.ps-ind {
+  position: absolute;
+  left: -1px;
+  z-index: 1;
+  width: 3px;
+  height: 24px;
+  background: var(--c);
+  box-shadow: 0 0 12px var(--c);
+  transition: top 0.32s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.ps-tick {
+  display: inline-block;
+  width: 16px;
+  height: 6px;
+  background: repeating-linear-gradient(-45deg, var(--c) 0 2px, transparent 2px 5px);
+}
+.ps-bk {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #3a3a3a;
+  stroke-width: 1.5;
+}
+
+.ps-panel {
+  height: 0;
+  overflow: hidden;
+}
+.ps-acc.is-open .ps-panel {
+  height: auto;
+}
+.ps-chev {
+  transition: transform 0.3s;
+}
+.ps-acc.is-open .ps-chev {
+  transform: rotate(180deg);
+  color: var(--c);
+}

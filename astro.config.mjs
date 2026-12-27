@@ -6,8 +6,11 @@ import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import rehypeExternalLinks from 'rehype-external-links';
-import expressiveCode from 'astro-expressive-code';
-import rehypeLightbox from './src/plugins/rehype-lightbox.ts';
+import expressiveCode, { ExpressiveCodeTheme } from 'astro-expressive-code';
+import { pluginLineNumbers } from '@expressive-code/plugin-line-numbers';
+import { pluginHudFrame } from './src/plugins/ec-hud-frame.ts';
+import hudCodeTheme from './src/plugins/hud-code-theme.ts';
+import rehypePost from './src/plugins/rehype-post.ts';
 import pagefind from 'astro-pagefind';
 import { fileURLToPath } from 'node:url';
 
@@ -30,12 +33,29 @@ export default defineConfig({
   site: 'https://dw-code-blog.dev',
   integrations: [
     expressiveCode({
-      themes: ['github-dark-default'],
+      themes: [new ExpressiveCodeTheme(hudCodeTheme)],
+      plugins: [pluginLineNumbers(), pluginHudFrame()],
+      defaultProps: { showLineNumbers: true, frame: 'code' }, // 'code': no gray terminal title bar on shell blocks
+      frames: { showCopyToClipboardButton: false }, // ec-hud-frame adds our own
       styleOverrides: {
         borderColor: '#363636',
-        borderRadius: '6px',
-        codeFontFamily: "'B612 Mono', monospace",
-        frames: { editorTabBarBackground: '#333', terminalTitlebarBackground: '#333' },
+        borderRadius: '0',
+        codeBackground: '#0a0a0a',
+        codeFontFamily: 'var(--font-mono)',
+        codeFontSize: '0.75rem',
+        codeFontWeight: '300',
+        codeLineHeight: '1.6',
+        codePaddingBlock: '14px',
+        frames: {
+          shadowColor: 'transparent',
+          frameBoxShadowCssValue: 'none',
+          // A block with a title gets an editor tab bar: hide it, since ec-hud-frame draws the bar.
+          editorTabBarBackground: 'transparent',
+          editorTabBarBorderColor: 'transparent',
+          editorTabBarBorderBottomColor: 'transparent',
+          editorTabsMarginInlineStart: '17px',
+        },
+        lineNumbers: { foreground: '#6b6a69', highlightForeground: '#8f8e8d' },
       },
     }),
     react(),
@@ -63,7 +83,7 @@ export default defineConfig({
   },
   markdown: {
     processor: unified({
-      rehypePlugins: [[rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] }], rehypeLightbox],
+      rehypePlugins: [[rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] }], rehypePost],
     }),
   },
 });

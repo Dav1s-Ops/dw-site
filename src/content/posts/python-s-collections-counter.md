@@ -9,8 +9,6 @@ tags: ["Python","C","Data Structures","Algorithms","Collections Counter","Perfor
 
 # Finally Diving into DS & A
 
----
-
 I’ve been working through the [Structy.net](https://structy.net/) course recently to gain a deeper understanding of Data Structures & Algorithms (as the aspiring Software Engineer does). The course is great, and Alvin is a terrific teacher! The lessons are slow, methodical, and visual, which I appreciate. I’m also already finding myself thinking of ways to implement some of the concepts I’m learning into my code at work. Pretty neat.
 
 The reason I felt compelled to write this post was because of some interesting behavior in the execution times I observed while solving the `most_frequent_char` problem. Specifically, I noticed that Python’s `collections.Counter` was slightly faster than my custom code for counting letter frequencies. This, of course, led me down a rabbit hole, including a [Reddit thread](https://www.reddit.com/r/leetcode/comments/wy506t/why_is_python_collectionscounter_so_much_faster/) that highlighted this observation. Python is written in C, and when you use something like `collections.Counter`  you can see a slightly speedier result than when writing out a counter Hash yourself. There is a bit of back and forth about what `Counter` is using, but it appears to be directly [calling](https://github.com/python/cpython/blob/b7dff8563828b486b27e8373b9171b1136473308/Lib/collections/__init__.py#L540) the C function `_count_elements`. And as the user ***tiedyedvortex*** commented in that Reddit post:
@@ -20,7 +18,7 @@ The reason I felt compelled to write this post was because of some interesting b
 > **Disclaimer** 🚨: When I say speedier, we are talking `0.02s` compared to `0.07s` from my contrived testing in a small domain. This isn’t even noticable in most cases and I’m purely interested in the min-max mentality of what is under the hood when Python is running. Turns out it’s C (which I didn’t know). This is purely for discovery, not silly over-optimization. It’s just interesting!
 > 
 
-## Slow(er) Custom Code
+# Slow(er) Custom Code
 
 Here was my initial implementation of the `most_frequent_char` function:
 
@@ -49,8 +47,6 @@ While this implementation is fine, when benchmarked, it's slower than using Pyth
 
 # Using collections.Counter
 
----
-
 In addition to an execution speed boost, using `collections.Counter` simplifies the code as well. Because `collections.Counter` is a subclass of Python’s built-in `dict` and is specifically designed for [counting hashable objects](https://docs.python.org/3/library/collections.html#collections.Counter), it’s a super clean and efficient way to count elements in an iterable, such as a string.
 
 ```python
@@ -60,11 +56,11 @@ def most_frequent_char(s):
     return Counter(s).most_common(1)[0][0]
 ```
 
-## Testing collections.Counter
+# Testing collections.Counter
 
 Here’s where we can actually set up a test to see all the hype around saving milliseconds lol. Below is a basic test to see some of the different ways `collections.Counter` takes first place against a manual Hash map.
 
-#### Most Frequent Char
+## Most Frequent Char
 
 ```python
 from collections import Counter
@@ -158,5 +154,3 @@ And there you have it. It is "faster", but again, this is not something that's g
 | **Code Complexity** | More lines, explicit loops | Concise, single method call |
 
 The performance difference between `collections.Counter` and my custom implementation comes down to how `Counter` is implemented under the hood. A lot of the heavy lifting has already been done in Python to accommodate developer needs when it comes to these kinds of data structures. I would say this was a worthwhile detour. I learned a bit more about Python, including that it is C-based. As I keep progressing in my DS&A journey, I’m even more excited to keep exploring Python’s standard library and community veterans’ insights to write better, more-informed code.
-
-#### Remember to commit early and often, see ya next time! 🏁

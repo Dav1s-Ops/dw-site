@@ -10,7 +10,6 @@ tags: ["JADGA","Shuggie Otis","Freedom Flight","soul","blues","funk","psychedeli
 <iframe style="border-radius:12px" src="https://open.spotify.com/embed/album/7suTZDEkiDpzkouw300noM?utm_source=generator&theme=0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
 
 # The Mix
----
 
 For me, the mix is all about where the instruments sit in the space: is the timbre and volume consistent throughout? How does the overall listening experience hold up from a technical perspective? Here's how I break it down when listening:
 `Drums > Bass > Guitars/Leads > Vocals > Everything Else`.
@@ -20,7 +19,6 @@ For me, the mix is all about where the instruments sit in the space: is the timb
 When the drums come through and we can hear them in the space, it's perfection. There's a nice light wash of reverb, so you can hear that snap from the snare. The bass and guitar are swinging and dynamic, complemented by harmonica and flute on various tracks. It's also pleasant how forward the bass is in the record for being from 1971. I'm pleased! _11/10_
 
 # The Source Material
----
 
 I first came across [Shuggie Otis](https://open.spotify.com/artist/4YHtIE7FI8ITfekzzN5Jpl?si=YTeeoi3vQo6Wi3-u0Y7QYA) back in 2021 when I heard the song [Purple](https://open.spotify.com/track/510i2lQvSKIgFXVrq2Dg5Y?si=55a372a2cd334104) off of [Freedom Flight](https://open.spotify.com/album/7suTZDEkiDpzkouw300noM?si=u9hll4xBRB-Wt61CMKIP3A). It was just a solid blues-funk instrumental and I added it to my liked songs. 
 
@@ -29,7 +27,6 @@ Then I listened to the full album the next day and was ***blown away***. This is
 #### Not the case here!!
 
 # Why This Album Earned Its Spot
----
 
 The first two songs ease you into the album's blues-funk vibe, setting the stage for a soulful journey. Fun fact: did you know Shuggie Otis actually wrote “Strawberry Letter 23”? Many think it’s by The Brothers Johnson, but their version is a cover!
 
@@ -41,4 +38,4 @@ Honestly, it’s wild to think Shuggie was just a teenager when he created this 
 
 <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/510i2lQvSKIgFXVrq2Dg5Y?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
 
-You find diamonds like these, the bar gets raised. Then after you recover, you _JUST. GET. MOTIVATED._ to find the next one. That next Freedom Flight. It's out there. I'm searchin', I'm gonna find it! 🤙
+You find diamonds like these, the bar gets raised. Then after you recover, you get really excited to find the next one. That next Freedom Flight. It's out there. I'm searchin', I'm gonna find it! 🤙

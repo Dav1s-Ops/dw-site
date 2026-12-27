@@ -9,15 +9,8 @@ tags: ["AWS","S3","Serverless","File Uploads","ActiveStorage","Markdown","Web De
 
 When I started this blog, I knew embedding photos and a serverless file upload solution (likely S3) for screenshots and custom photos was a feature I definitely needed. And two months ago at the [Boulder Ruby Meetup](https://lu.ma/boulder-ruby), [Kyle Brackman](https://www.linkedin.com/in/kyle-brackman/) gave an excellent talk on using [S3 in Rails](https://youtu.be/xK7AzMV0E2M?si=ftG3UhkuynaJH7EC), which piqued my interest and pointed me in the right direction.
 
-In this post, I'll cover:
-
-1. **Why Serverless, why S3?**
-2. **Design**
-3. **Implementation**
 
 # Why Serverless, Why S3?
-
----
 
 Serverless means you, the developer, don't have to worry about server management. It's a pay-as-you-go cloud service, so you can focus on the fun stuff, like app building. While my small blog uploads could be hosted server-side, I thought implementing S3 would be a great learning opportunity to gain hands-on experience with an industry-standard tool and avoid server-side rendering for static content.
 
@@ -27,8 +20,6 @@ Serverless means you, the developer, don't have to worry about server management
 > 
 
 # Design
-
----
 
 The way I designed this blog was ***without*** a [WYSIWYG](https://en.wikipedia.org/wiki/WYSIWYG) editor. I do almost all my writing in Notion and implementing a WYSIWYG editor in Rails didn’t feel as rewarding. I wanted to go deeper, ya know? Also, I did consider `ActionText`, but it doesn't appear to support code blocks but rather rich text content (a lighter-weight MD solution) based on the [Trix](https://trix-editor.org/) editor. And even though there were some other JavaScript editors that did, they weren’t well maintained. The last thing I wanted to do was get to this point in the build, have some abstracted problem with the editor, check the repo, and see an untouched open PR or Issue about it from a year ago. Plus, Rails has a wonderful [Markdown](https://en.wikipedia.org/wiki/Markdown) to HTML renderer called [Redcarpet](https://github.com/vmg/redcarpet) that I will be hyping up later in this post!
 
@@ -47,8 +38,6 @@ Back to photo embedding! In Redcarpet, photos can be embedded with **standard MD
 For images already hosted somewhere on the web, Redcarpet has got it covered. For the images I want to upload for Posts, I had an interesting problem to solve. The Post create/edit text area is just a plain text area and the Post content is just a large MD string. This means I don’t have the S3 URL until that upload takes place.
 
 #### So how do I reference a photo not immediately uploaded to S3 without a URL..?
-
-![idk](https://media.giphy.com/media/xT0BKmtQGLbumr5RCM/giphy.gif?cid=ecf05e476r2lah5rlkleftcb7unz5j77jp15zi6bmfip89t4&ep=v1_gifs_related&rid=giphy.gif&ct=g)
 
 ## The Solution
 
@@ -109,7 +98,7 @@ We need to replace placeholders in the `post.content` with the corresponding S3 
 4. Sub it for a custom HTML block containing the `<img>` block with the S3 URL
 5. Finally, after all that, we render the enter markdown content string and can call it in the view with: `<%= render_post_content(@post) %>`!
 
-## (+) Add Photos
+# (+) Add Photos
 
 Within the posts form, we can use methods within `ActiveStorage` for file uploading. Rails makes this very easy per usual!
 
@@ -154,7 +143,7 @@ has_many_attached :images, dependent: :purge_later
 
 Notably, `dependent: :purge_later` is a callback similar to `dependent: :destroy`. However, it does photo removal in the background rather than immediately.
 
-## (-) Delete Photos
+# (-) Delete Photos
 
 Now when it comes to removing photos, initially I hadn’t considered the behavior of resubmitting a post form for updating when there are photos *ALREADY* uploaded. It’s a rather large oversight on my part, can you spot the issue??
 
@@ -234,12 +223,6 @@ We iterate through all the `@post.images` displaying all attached images at a fi
 
 # Closing Thoughts
 
----
-
 Building this blog has been a rewarding learning experience, especially implementing S3 for serverless file uploads. It reinforced why I love Rails so much, if you think it’s possible to build in Rails, it likely is!
 
 I hope this post provided some helpful insights or inspiration. A comment section for feedback is on my to-do list, but until then, thanks for reading, and happy coding/uploading!
-
-![bye](https://media.giphy.com/media/l3q2GD8H7y2lpgFTq/giphy.gif?cid=ecf05e47fntf2ewu9fcibikamylsc5kj0w27lkq372g16l93&ep=v1_gifs_search&rid=giphy.gif&ct=g)
-
-#### Thanks for reading, remember to commit early and often! 🐒
