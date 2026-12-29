@@ -1,0 +1,669 @@
+/* ── The console ──────────────────────────────────────────────────────── */
+.lg-con {
+  position: relative;
+  padding: 1px;
+  background: var(--color-gray);
+}
+.lg-con:has(.lg-q:focus-within) {
+  background: linear-gradient(90deg, var(--accent), var(--color-gray) 60%);
+}
+.lg-con-in {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 18px 16px;
+  background: linear-gradient(0deg, #000, #151515);
+}
+
+/* Beep dot: flashes bright and sends out a fading ring every 2.6s, then rests at 30%. */
+.lg-beep {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: lg-beep 2.6s ease-out infinite;
+}
+@keyframes lg-beep {
+  0%,
+  100% {
+    opacity: 0.3;
+    box-shadow: 0 0 0 0 transparent;
+  }
+  3% {
+    opacity: 1;
+    box-shadow:
+      0 0 0 0 var(--accent),
+      0 0 10px var(--accent);
+  }
+  24% {
+    opacity: 0.3;
+    box-shadow:
+      0 0 0 8px transparent,
+      0 0 0 transparent;
+  }
+}
+/* Trim the text box to the capitals so a dot beside uppercase B612 centers optically. */
+.lg-capt {
+  text-box: trim-both cap alphabetic;
+}
+
+/* The search line */
+.lg-q {
+  position: relative;
+  display: flex;
+  padding: 1px;
+  background: #2a2a2a;
+  transition: background 0.2s;
+}
+.lg-q:focus-within {
+  background: var(--accent);
+}
+.lg-qi {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 52px;
+  padding: 0 6px 0 16px;
+  background: #070707;
+}
+.lg-q :is(input, .lg-prompt, .lg-ghost) {
+  font: 400 11px/1 var(--font-mono);
+  letter-spacing: 0.14em;
+}
+.lg-q input {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--color-smoke);
+  caret-color: var(--accent);
+}
+.lg-q input::-webkit-search-cancel-button {
+  display: none;
+}
+.lg-prompt {
+  flex: none;
+}
+/* The example query that types itself while the box is empty and unfocused. */
+.lg-ghost {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: #6f6e6d;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.lg-ghost[hidden] {
+  display: none;
+}
+
+/* Match strip: one skewed mark per entry, lit in its color when it matches. */
+.lg-marks {
+  display: flex;
+  gap: 3px;
+}
+.lg-marks i {
+  width: 8px;
+  height: 14px;
+  background: #262626;
+  transform: skewX(-24deg);
+  transition:
+    background 0.25s,
+    box-shadow 0.25s;
+}
+.lg-marks i.on {
+  background: var(--c);
+  box-shadow: 0 0 6px var(--c);
+}
+
+.lg-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--color-gray);
+  background: none;
+  color: var(--color-gray-light);
+  cursor: pointer;
+  font: 400 10px var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.lg-clear:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  color: var(--color-smoke);
+  outline: none;
+}
+
+/* ── The channel bar: seven cells cut on a slant so neighbours interlock ── */
+.lg-chb {
+  display: flex;
+}
+.lg-ch {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 62px;
+  margin-left: -11px;
+  text-decoration: none;
+  outline: none;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.9, 0.2, 1),
+    filter 0.25s;
+}
+.lg-ch:first-child {
+  margin-left: 0;
+}
+
+/* The fill: a color wipe (hidden off to the right), a 2px top edge, and an 18% tint. */
+.lg-ch .s {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
+  background:
+    linear-gradient(90deg, var(--c) 50%, transparent 50%) 100% 0 / 200% 100% no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 0 / 100% 2px no-repeat,
+    linear-gradient(0deg, #050505, color-mix(in srgb, var(--c) 18%, #0b0b0b));
+  transition: background-position 0.34s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.lg-ch:first-child .s {
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 16px) 100%, 0 100%, 0 12px);
+}
+.lg-ch:last-child .s {
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+}
+.lg-ch .t {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  height: 100%;
+  padding: 0 16px 0 26px;
+}
+.lg-ch:first-child .t {
+  padding-left: 16px;
+}
+.lg-ch .k {
+  font: 400 9px var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--color-readout);
+  transition: color 0.2s;
+}
+.lg-ch .l {
+  font: 500 12px/1.2 var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-smoke);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.2s;
+}
+.lg-ch:is(:hover, :focus-visible) {
+  z-index: 2;
+  transform: translateY(-3px);
+}
+.lg-ch:is(:hover, :focus-visible, [aria-current]) .s {
+  background-position:
+    0 0,
+    0 0,
+    0 0;
+}
+.lg-ch:is(:hover, :focus-visible, [aria-current]) :is(.k, .l) {
+  color: #000;
+}
+/* clip-path hides borders, so the selected cell's 1px outline is stacked drop-shadows: black, then its color. */
+.lg-ch[aria-current] {
+  z-index: 3;
+  filter: drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000)
+    drop-shadow(1px 0 0 var(--c)) drop-shadow(-1px 0 0 var(--c)) drop-shadow(0 1px 0 var(--c))
+    drop-shadow(0 -1px 0 var(--c));
+}
+.lg-chb.has-sel .lg-ch:not([aria-current]):not(:hover) {
+  filter: saturate(0.45) brightness(0.8);
+}
+
+/* Phone: the channels as a sideways-scrolling row of chips. */
+.lg-chips {
+  display: none;
+}
+.lg-chips .hud-flt {
+  text-decoration: none;
+}
+.lg-chips .hud-flt[aria-current] {
+  background: var(--c);
+}
+.lg-chips .hud-flt[aria-current] .in {
+  color: var(--color-smoke);
+  background: linear-gradient(0deg, #000, #1d1d1d);
+}
+
+/* Mix meter: one bar, split by how many entries carry each category. */
+.lg-mix {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+}
+.lg-mix i {
+  flex: var(--w) 1 0;
+  background: var(--c);
+  transform-origin: 0 50%;
+  transition:
+    opacity 0.3s,
+    box-shadow 0.3s;
+}
+.lg-mix.has-sel i {
+  opacity: 0.22;
+}
+.lg-mix.has-sel i.on {
+  opacity: 1;
+  box-shadow: 0 0 8px var(--c);
+}
+
+/* Search matches in titles and descriptions. */
+.lg-mark {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  color: var(--color-smoke);
+  box-shadow: inset 0 -1px 0 var(--accent);
+}
+
+/* ── Categories and tags ──────────────────────────────────────────────── */
+.lg-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 400 11px var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c);
+  white-space: nowrap;
+}
+.lg-cat .hud-lamp {
+  width: 6px;
+  height: 6px;
+  box-shadow: none;
+}
+.lg-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.lg-tags li {
+  padding: 2px 7px;
+  border: 1px solid #2a2a2a;
+  font: 400 10px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-readout);
+}
+
+/* ── The Latest card ──────────────────────────────────────────────────── */
+.lg-feat {
+  position: relative;
+  display: block;
+  padding: 1px;
+  background: var(--c);
+  text-decoration: none;
+  outline: none;
+  transition:
+    filter 0.25s,
+    transform 0.25s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.lg-feat:is(:hover, :focus-visible) {
+  filter: drop-shadow(0 0 14px var(--c));
+  transform: translateX(3px);
+}
+.lg-feat-in {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 28px 26px;
+  overflow: hidden;
+  background: linear-gradient(0deg, #000, #1a1a1a);
+}
+.lg-ghostnum {
+  position: absolute;
+  right: 26px;
+  bottom: -34px;
+  font: 700 150px/1 var(--font-display);
+  color: transparent;
+  -webkit-text-stroke: 1px #3a3a3a;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ── Year groups ──────────────────────────────────────────────────────── */
+.lg-yr {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 12px 0 2px;
+}
+.lg-yr .ln {
+  flex: 1;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--color-gray) 0 2px, transparent 2px 8px);
+}
+
+/* ── Entry cards ──────────────────────────────────────────────────────── */
+.lg-en {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  outline: none;
+  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.lg-en .w {
+  display: block;
+  padding: 1px;
+  background: var(--color-gray);
+  transition: background 0.2s;
+}
+.lg-en .in {
+  position: relative;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 208px;
+  overflow: hidden;
+  background: linear-gradient(0deg, #000, #141414);
+}
+.lg-en:is(:hover, :focus-visible) {
+  transform: translateX(3px);
+}
+.lg-en:is(:hover, :focus-visible) .w {
+  background: var(--c);
+}
+.lg-en:focus-visible .in {
+  outline: 2px solid var(--color-smoke);
+  outline-offset: -5px;
+}
+
+/* Category spine: 3px on the left edge, split for posts with two categories. */
+.lg-spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lg-spine i {
+  flex: 1;
+  background: var(--c);
+}
+
+.lg-nb {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 16px 0 16px 20px;
+  border-right: 1px dashed #2a2a2a;
+}
+.lg-num {
+  font: 400 12px/1.2 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-smoke);
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.lg-en:is(:hover, :focus-visible) .lg-num {
+  color: var(--c);
+}
+.lg-mn {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  padding: 15px 22px 16px;
+}
+.lg-title {
+  font: 500 17px/1.3 var(--font-display);
+  color: var(--color-smoke);
+}
+.lg-desc {
+  font: 400 13.5px/1.55 var(--font-sans);
+  color: #a8a7a6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.lg-mt {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px 20px 14px 18px;
+  border-left: 1px dashed #2a2a2a;
+}
+.lg-mt .r {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.lg-mt .v {
+  color: var(--color-smoke);
+}
+
+/* LEN: 8 skewed segments, one per minute; they light in sequence on hover (each has its own transition-delay). */
+.lg-len {
+  display: flex;
+  gap: 2px;
+}
+.lg-len i {
+  width: 6px;
+  height: 8px;
+  background: #262626;
+  transform: skewX(-30deg);
+  transition: background 0.15s;
+}
+.lg-len i.on {
+  background: color-mix(in srgb, var(--c) 55%, #262626);
+}
+.lg-en:hover .lg-len i.on {
+  background: var(--c);
+}
+
+.lg-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #5c5b5a;
+  transition: color 0.2s;
+}
+.lg-go svg {
+  transition: transform 0.25s;
+}
+.lg-en:is(:hover, :focus-visible) .lg-go {
+  color: var(--c);
+}
+.lg-en:hover .lg-go svg {
+  transform: translateX(4px);
+}
+
+/* A glowing line sweeps across once on hover. */
+.lg-sweep {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: var(--c);
+  box-shadow: 0 0 14px 2px var(--c);
+  opacity: 0;
+  pointer-events: none;
+}
+.lg-en:hover .lg-sweep {
+  animation: lg-sweep 0.7s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+@keyframes lg-sweep {
+  0% {
+    opacity: 0.9;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(960px);
+  }
+}
+
+/* Brackets snap in at the top-left and bottom-right. */
+.lg-bk {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s,
+    transform 0.3s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.lg-bk.a {
+  left: -6px;
+  top: -6px;
+  transform: translate(-6px, -6px);
+}
+.lg-bk.b {
+  right: -6px;
+  bottom: -6px;
+  transform: translate(6px, 6px);
+}
+.lg-en:is(:hover, :focus-visible) .lg-bk {
+  opacity: 1;
+  transform: none;
+}
+
+.lg-plog {
+  display: none;
+}
+
+/* ── Pagination ───────────────────────────────────────────────────────── */
+.lg-pg .hud-tbtn[aria-disabled='true'] {
+  pointer-events: none;
+}
+.lg-pg .hud-tbtn[aria-disabled='true'] .in {
+  color: #5c5b5a;
+}
+
+/* ── Narrower screens ─────────────────────────────────────────────────── */
+@media (max-width: 1023px) {
+  .lg-ch .k {
+    display: none;
+  }
+  .lg-ch .t {
+    padding: 0 18px 0 22px;
+  }
+  .lg-en .in {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+  .lg-mt {
+    display: none;
+  }
+}
+@media (max-width: 819px) {
+  .lg-con-in {
+    gap: 12px;
+    padding: 12px 12px 14px;
+  }
+  .lg-qi {
+    gap: 10px;
+    padding: 0 4px 0 12px;
+  }
+  .lg-grep,
+  .lg-marks,
+  .lg-matchline,
+  .lg-ghostnum,
+  .lg-chb,
+  .lg-pps {
+    display: none;
+  }
+  .lg-chips {
+    display: flex;
+    gap: 8px;
+    margin: 0 -12px;
+    padding: 0 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+  }
+  .lg-chips .hud-flt .in {
+    justify-content: center;
+    gap: 10px;
+    min-width: 84px;
+    padding: 0 22px;
+    line-height: 1;
+  }
+  .lg-chips .hud-lamp {
+    width: 7px;
+    height: 7px;
+    box-shadow: 0 0 6px var(--c);
+  }
+  .lg-feat-in {
+    padding: 20px 18px 22px;
+  }
+  .lg-feat h2 {
+    font-size: 20px;
+  }
+  .lg-en .in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lg-nb {
+    display: none;
+  }
+  .lg-plog {
+    display: inline;
+    color: var(--color-smoke);
+    transition: color 0.2s;
+  }
+  .lg-en:hover .lg-plog {
+    color: var(--c);
+  }
+  .lg-mn {
+    gap: 6px;
+    padding: 14px 16px 12px;
+  }
+  .lg-title {
+    font-size: 15px;
+  }
+  .lg-mt {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 6px 18px;
+    padding: 9px 16px 11px;
+    border-left: 0;
+    border-top: 1px dashed #2a2a2a;
+  }
+  .lg-mt .r:last-child {
+    display: none;
+  }
+  .lg-pg {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .lg-pg .hud-tbtn .in {
+    padding: 0 12px;
+  }
+}

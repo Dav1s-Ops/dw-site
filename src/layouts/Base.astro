@@ -16,6 +16,7 @@ interface Props {
   grid?: boolean;
   reading?: boolean;
   pin?: boolean;
+  frameClass?: string;
 }
 const path = Astro.url.pathname;
 const {
@@ -28,6 +29,7 @@ const {
   grid = true,
   reading = false,
   pin = false,
+  frameClass,
 } = Astro.props;
 ---
 
@@ -49,7 +51,15 @@ const {
     <HudBackground mode={bg} />
     <DockNav client:load path={path} transition:persist="dock" />
     <main class="relative z-2 flex min-h-dvh items-center justify-center px-[clamp(12px,4vw,48px)] pt-18 pb-12 md:pt-16 xl:pl-37.5">
-      <HudFrame section={section} label={label} readout={readout} grid={grid} reading={reading} pin={pin}>
+      <HudFrame
+        section={section}
+        label={label}
+        readout={readout}
+        grid={grid}
+        reading={reading}
+        pin={pin}
+        class={frameClass}
+      >
         <slot />
       </HudFrame>
     </main>
