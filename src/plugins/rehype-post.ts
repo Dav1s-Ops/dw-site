@@ -45,7 +45,6 @@ function loneImage(node: Element) {
 /** A button (it opens the lightbox) around the framed image, and a caption "FIG 01 // <alt text>". */
 function figure(img: Element, n: number) {
   const num = pad(n);
-  const alt = String(img.properties.alt ?? '').trim();
   img.properties = { ...img.properties, loading: 'lazy', decoding: 'async' };
 
   return el('figure', { className: ['fig'] }, [

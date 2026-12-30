@@ -4,7 +4,7 @@ pubDate: 2026-02-02T16:55:28Z
 updatedDate: 2026-02-02T17:38:32Z
 status: published
 categories: ["backend","personal"]
-tags: ["Ruby","Koans","OOP","Fun!"]
+tags: ["Ruby","Koans","OOP","Fun"]
 ---
 
 I just completed the [updated Ruby Koans](https://github.com/edgecase/ruby_koans) (still the classic edgecase repo, with only minor tweaks needed for modern Ruby), and I’m genuinely impressed by how well they’ve aged. The core experience is almost unchanged, and it delivers very satisfying progression. There is real intent in where you start, all the way to the end. I picked up a ton of idiomatic Ruby tricks and deeper language intuition along the way, more than I was anticipating.

@@ -42,3 +42,42 @@ export function describePost(post: Post, posts: Post[]) {
     newer: posts[i - 1],
   };
 }
+
+/** The first paragraph of a post's prose, as plain text: the blog index's fallback when there's no description. */
+function excerpt(body: string, max = 180) {
+  const para =
+    body
+      .replace(/```[\s\S]*?```/g, '')
+      .split(/\n\s*\n/)
+      .map((p) => p.trim())
+      .find((p) => p && !/^(#|>|!\[|<|\||-{3})/.test(p)) ?? '';
+  const text = para
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '') // images
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1') // links → their text
+    .replace(/[*_`~]/g, '') // emphasis and code marks
+    .replace(/\s+/g, ' ')
+    .trim();
+  return text.length > max ? `${text.slice(0, max).replace(/\s+\S*$/, '')}…` : text;
+}
+
+/** A post as the blog index shows it: plain data, ready to hand to an island. */
+export function toEntry(post: Post, posts: Post[]) {
+  const { log, accent, minutes, codeBlocks } = describePost(post, posts);
+  const { title, description, pubDate, categories, tags } = post.data;
+  return {
+    id: post.id,
+    href: `/blog/${post.id}`,
+    log,
+    title,
+    description: description ?? excerpt(post.body ?? ''),
+    categories,
+    tags,
+    accent,
+    minutes,
+    codeBlocks,
+    date: logDate(pubDate),
+    year: pubDate.getUTCFullYear(),
+    time: pubDate.valueOf(),
+  };
+}
+export type Entry = ReturnType<typeof toEntry>;

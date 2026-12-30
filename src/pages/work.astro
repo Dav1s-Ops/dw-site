@@ -4,7 +4,7 @@ import Base from '@/layouts/Base.astro';
 import { WorkTimeline } from '@/components/work/WorkTimeline';
 import { buildTrace, ERAS, SIDE } from '@/lib/work';
 
-const { nodes, ticks, eras, trace, from } = buildTrace(await getCollection('work'));
+const { nodes, ticks, eras, trace } = buildTrace(await getCollection('work'));
 ---
 
 <Base title="Work">

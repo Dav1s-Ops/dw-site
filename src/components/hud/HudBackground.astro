@@ -17,12 +17,21 @@ const pos = mode === 'fixed' ? 'fixed' : 'absolute';
           <path d={d} />
         ))}
       </g>
+      <clipPath id="hud-waves-clip">
+        <rect x="-200" y="-200" width="1822" height="1200" />
+      </clipPath>
     </defs>
     <g class="hud-breathe" style="animation-name: hud-drift; animation-duration: 23s; animation-delay: -9s">
-      <use href="#hud-waves" stroke="#363636" stroke-width="1.6" transform="translate(-70 46)" />
+      <use
+        href="#hud-waves"
+        stroke="#363636"
+        stroke-width="1.6"
+        transform="translate(-70 46)"
+        clip-path="url(#hud-waves-clip)"
+      />
     </g>
     <g class="hud-breathe">
-      <use href="#hud-waves" stroke="var(--accent)" stroke-width="1.3" opacity="0.6" />
+      <use href="#hud-waves" stroke="var(--accent)" stroke-width="1.3" opacity="0.6" clip-path="url(#hud-waves-clip)" />
     </g>
   </svg>
 </div>

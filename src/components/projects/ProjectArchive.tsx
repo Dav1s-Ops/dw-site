@@ -29,7 +29,7 @@ interface Props {
   index: string;
 }
 
-export function ProjectArchive({ files, filters, index }: Props) {
+export function ProjectArchive({ files, filters }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const rack = useRef<HTMLDivElement>(null);
