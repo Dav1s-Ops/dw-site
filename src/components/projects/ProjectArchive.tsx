@@ -2,7 +2,7 @@ import { useRef, useState, useEffect } from 'react';
 import type { Filter, FilterChip, ProjectFile } from '@/lib/projects';
 import { FileCard, FileRow } from './FileCard';
 import { Dossier, Panel, type LinkProps } from './Dossier';
-import { gsap, useGSAP, reducedMotion, canHover, Flip } from '@/lib/motion';
+import { gsap, useGSAP, reducedMotion, canHover, release, Flip } from '@/lib/motion';
 import { $readout } from '@/stores/hud';
 import { sfx } from '@/stores/sound';
 import './projects.css';
@@ -65,6 +65,7 @@ export function ProjectArchive({ files, filters }: Props) {
       mm.add({ desktop: DESKTOP, reduce: '(prefers-reduced-motion: reduce)' }, ({ conditions }) => {
         if (conditions!.reduce) return;
         if (conditions!.desktop) {
+          release(root.current!);
           hideDossiers(el('.pj-stage'));
           intro.current = archiveIntro(root.current!, true).add(() => {
             openDossier(el(`.pj-dossier[data-i="${openRef.current}"]`));
@@ -183,7 +184,7 @@ export function ProjectArchive({ files, filters }: Props) {
   );
 
   return (
-    <div ref={root} className="flex flex-col gap-5.5">
+    <div ref={root} data-hold className="flex flex-col gap-5.5">
       <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         <div className="flex flex-col gap-2">
           <h1 className="font-display text-[clamp(30px,4vw,44px)] leading-none font-semibold tracking-[0.02em] uppercase">
@@ -195,6 +196,7 @@ export function ProjectArchive({ files, filters }: Props) {
             <button
               key={f.key}
               type="button"
+              data-intro="md"
               className="hud-flt"
               style={{ '--c': f.color } as Vars}
               aria-pressed={filter === f.key}

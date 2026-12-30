@@ -20,6 +20,7 @@ export function FileCard({ file, selected, shown, onSelect, onEnter, onMove, onL
       type="button"
       data-i={file.i}
       data-cl={file.clearance}
+      data-intro=""
       className={`pj-file ${selected ? 'is-sel' : ''}`}
       style={{ '--c': file.color, display: shown ? undefined : 'none' } as Vars}
       aria-pressed={selected}

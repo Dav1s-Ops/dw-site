@@ -156,6 +156,7 @@ export function Dossier({ file, open, linkProps }: { file: ProjectFile; open: bo
       id={`pj-dossier-${file.i}`}
       data-i={file.i}
       data-cl={file.clearance}
+      data-intro=""
       className={`pj-dossier ${open ? 'is-open' : ''}`}
       style={{ '--c': file.color } as Vars}
     >

@@ -1,10 +1,11 @@
-import { gsap, EASE } from '@/lib/motion';
+import { gsap, EASE, release } from '@/lib/motion';
 
 export const DESKTOP = '(min-width: 820px)';
 
 const q = (root: Element, sel: string) => Array.from(root.querySelectorAll<HTMLElement>(sel));
 
 export function hideCards(stage: Element) {
+  release(stage);
   gsap.set(q(stage, '.wk-cw'), { autoAlpha: 0 });
   gsap.set(q(stage, '.wk-lead'), { scaleY: 0 });
 }

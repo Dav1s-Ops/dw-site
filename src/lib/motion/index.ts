@@ -22,6 +22,9 @@ if (typeof window !== 'undefined') {
   if (import.meta.env.DEV) Object.assign(window, { gsap });
 }
 
+/** Lets go of what data-hold was hiding (see hud.css). Call it first thing in an intro, before GSAP reads any styles. */
+export const release = (root: Element) => root.removeAttribute('data-hold');
+
 export const reducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

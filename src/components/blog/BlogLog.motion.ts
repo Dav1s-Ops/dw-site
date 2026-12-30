@@ -1,10 +1,9 @@
-import { gsap, EASE } from '@/lib/motion';
+import { gsap, EASE, release } from '@/lib/motion';
 
 const q = (root: Element, sel: string) => Array.from(root.querySelectorAll<HTMLElement>(sel));
 
 export function logIntro(root: Element) {
-  // log.css hides everything the intro reveals until now, so the server's HTML never flashes first.
-  root.setAttribute('data-ready', '');
+  release(root);
   // The cells' CSS transition on transform fights GSAP (it left them stuck 14px high), so it's off until they land.
   const cells = q(root, '.lg-ch');
   gsap.set(cells, { transition: 'none' });

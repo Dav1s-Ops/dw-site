@@ -1,18 +1,17 @@
 // The post page's motion. Reading mode only animates on arrival: nothing moves while you read.
-import { gsap, EASE } from '@/lib/motion';
+import { gsap, EASE, release } from '@/lib/motion';
 
 const q = (root: Element, sel: string) => Array.from(root.querySelectorAll<HTMLElement>(sel));
 
-/** The header rows and title fade up, then the body and footer settle in. (Astro-rendered parts only.) */
+/** The header rows and title fade up. The article itself never animates, so reading doesn't wait for JavaScript. */
 export function postIntro(root: Element) {
-  return gsap
-    .timeline({ delay: 0.15 })
-    .from(q(root, '[data-reveal]'), { autoAlpha: 0, y: 8, duration: 0.4, stagger: 0.06 }, 0)
-    .from(q(root, '.post-body, .reader-foot'), { autoAlpha: 0, y: 10, duration: 0.5, ease: 'power2.out' }, 0.45);
+  q(root, '.reader-top, .reader-head').forEach(release);
+  return gsap.from(q(root, '[data-reveal]'), { autoAlpha: 0, y: 8, duration: 0.4, stagger: 0.06, delay: 0.15 });
 }
 
 /** The contents rail fades in and its rows slide off the line. (Run by the island, once it has hydrated.) */
 export function railIntro(rail: Element) {
+  release(rail);
   return gsap
     .timeline()
     .from(rail, { autoAlpha: 0, y: 10, duration: 0.5, ease: 'power2.out' }, 0)
