@@ -31,7 +31,7 @@ interface Props {
   showGhost: boolean;
 }
 
-/** The log console: title row, search line, channel bar (chips on a phone) and the mix meter. */
+/** The log console: title row, search line, channel bar (chips on a phone) and the channel readout. */
 export function Console({
   entries,
   hits,
@@ -153,26 +153,14 @@ export function Console({
             </a>
           ))}
         </nav>
-        <div className="flex flex-col gap-2">
-          <div className={`lg-mix ${sel}`} aria-hidden="true">
-            {CATEGORY_KEYS.map((k) => (
-              <i
-                key={k}
-                className={k === channel ? 'on' : ''}
-                style={{ '--c': CATEGORIES[k].color, '--w': String(count(k)) } as Vars}
-              />
-            ))}
-          </div>
-          <p className="readout flex flex-wrap justify-between gap-x-4 gap-y-1.5" aria-live="polite">
-            <span>
-              Channel //{' '}
-              <span className="text-smoke">{channel === 'all' ? 'All posts' : `${current.label} posts`}</span>
-            </span>
-            <span>
-              {pad(n)} entries · {Math.round((n / entries.length) * 100)}% of the log
-            </span>
-          </p>
-        </div>
+        <p className="readout flex flex-wrap justify-between gap-x-4 gap-y-1.5" aria-live="polite">
+          <span>
+            Channel // <span className="text-smoke">{channel === 'all' ? 'All posts' : `${current.label} posts`}</span>
+          </span>
+          <span>
+            {pad(n)} entries · {Math.round((n / entries.length) * 100)}% of the log
+          </span>
+        </p>
       </div>
     </section>
   );

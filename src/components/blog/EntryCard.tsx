@@ -56,7 +56,6 @@ interface CardProps {
 export function LatestCard({ entry: e, words, onEnter, onLeave, onOpen }: CardProps) {
   return (
     <a
-      data-item
       className="lg-feat cut"
       href={e.href}
       style={{ '--c': e.accent } as Vars}

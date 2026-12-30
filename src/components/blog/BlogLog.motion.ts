@@ -3,11 +3,26 @@ import { gsap, EASE } from '@/lib/motion';
 const q = (root: Element, sel: string) => Array.from(root.querySelectorAll<HTMLElement>(sel));
 
 export function logIntro(root: Element) {
+  // log.css hides everything the intro reveals until now, so the server's HTML never flashes first.
+  root.setAttribute('data-ready', '');
+  // The cells' CSS transition on transform fights GSAP (it left them stuck 14px high), so it's off until they land.
+  const cells = q(root, '.lg-ch');
+  gsap.set(cells, { transition: 'none' });
   return gsap
     .timeline({ delay: 0.2 })
     .from(q(root, '[data-reveal]'), { autoAlpha: 0, y: -8, duration: 0.4, stagger: 0.07 }, 0)
-    .from(q(root, '.lg-ch'), { autoAlpha: 0, y: -14, duration: 0.45, stagger: 0.05, ease: 'back.out(1.6)' }, 0.2)
-    .from(q(root, '.lg-mix i'), { scaleX: 0, duration: 0.5, stagger: 0.06, ease: EASE.snap }, 0.45)
+    .from(
+      cells,
+      {
+        autoAlpha: 0,
+        y: -14,
+        duration: 0.45,
+        stagger: 0.05,
+        ease: 'back.out(1.6)',
+        clearProps: 'transform,opacity,visibility,transition',
+      },
+      0.2,
+    )
     .from(q(root, '.lg-marks i'), { autoAlpha: 0, duration: 0.05, repeat: 3, yoyo: true, stagger: 0.03 }, 0.5)
     .from(
       q(root, '[data-item]'),
@@ -26,11 +41,11 @@ export function logIntro(root: Element) {
 
 /** After the list changes, the cards that are left slide back in. */
 export function rescan(root: Element) {
-  return gsap.fromTo(
-    q(root, '[data-item]'),
-    { autoAlpha: 0, x: -10 },
-    { autoAlpha: 1, x: 0, duration: 0.35, stagger: 0.03, overwrite: true },
-  );
+  const items = q(root, '[data-item]');
+  // A click during the intro cuts its wipe short: drop the half-open clip, or those cards stay hidden.
+  gsap.killTweensOf(items);
+  gsap.set(items, { clearProps: 'clipPath' });
+  return gsap.fromTo(items, { autoAlpha: 0, x: -10 }, { autoAlpha: 1, x: 0, duration: 0.35, stagger: 0.03 });
 }
 
 /**

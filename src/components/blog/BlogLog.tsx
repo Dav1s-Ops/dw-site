@@ -94,7 +94,7 @@ export function BlogLog({ entries, page, channel: preset = 'all', builtAt }: Pro
   const onChannel = (c: Channel, e: React.MouseEvent) => {
     e.preventDefault(); // the link is the no-JavaScript fallback; here we filter in place
     const next = c === channel ? 'all' : c; // clicking the selected cell again goes back to All
-    sfx('select');
+    sfx('progress');
     if (next === channel) return;
     measure();
     setChannel(next);
@@ -158,7 +158,7 @@ export function BlogLog({ entries, page, channel: preset = 'all', builtAt }: Pro
   );
 
   return (
-    <div ref={root} className="flex flex-1 flex-col gap-5.5">
+    <div ref={root} className="lg-root flex flex-1 flex-col gap-5.5">
       <header data-reveal className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         <div className="flex flex-col gap-2">
           <h1 className="font-display text-[clamp(30px,4vw,44px)] leading-none font-semibold tracking-[0.02em] uppercase">
@@ -228,7 +228,12 @@ export function BlogLog({ entries, page, channel: preset = 'all', builtAt }: Pro
         onHover={hover}
       />
 
-      {latest && <LatestCard {...card(latest)} />}
+      {/* The motion animates this wrapper: the card has its own clip-path and transform transition. */}
+      {latest && (
+        <div data-item>
+          <LatestCard {...card(latest)} />
+        </div>
+      )}
 
       {years.map((y) => (
         <section key={y.year} aria-label={String(y.year)} className="relative flex flex-col gap-2.5">

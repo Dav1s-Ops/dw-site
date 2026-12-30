@@ -1,3 +1,17 @@
+/* ── Before the intro ─────────────────────────────────────────────────── */
+/* The server's HTML paints before React wakes up. Hold back what the intro reveals, so it doesn't show, vanish and
+   come back. logIntro sets data-ready to let go; if the script never arrives, the animation ends and it shows anyway. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .lg-root:not([data-ready]) :is([data-reveal], [data-item], .lg-yr) {
+    animation: lg-hold 3s step-end;
+  }
+}
+@keyframes lg-hold {
+  from {
+    visibility: hidden;
+  }
+}
+
 /* ── The console ──────────────────────────────────────────────────────── */
 .lg-con {
   position: relative;
@@ -249,28 +263,6 @@
 .lg-chips .hud-flt[aria-current] .in {
   color: var(--color-smoke);
   background: linear-gradient(0deg, #000, #1d1d1d);
-}
-
-/* Mix meter: one bar, split by how many entries carry each category. */
-.lg-mix {
-  display: flex;
-  gap: 2px;
-  height: 6px;
-}
-.lg-mix i {
-  flex: var(--w) 1 0;
-  background: var(--c);
-  transform-origin: 0 50%;
-  transition:
-    opacity 0.3s,
-    box-shadow 0.3s;
-}
-.lg-mix.has-sel i {
-  opacity: 0.22;
-}
-.lg-mix.has-sel i.on {
-  opacity: 1;
-  box-shadow: 0 0 8px var(--c);
 }
 
 /* Search matches in titles and descriptions. */
