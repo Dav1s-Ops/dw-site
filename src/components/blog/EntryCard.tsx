@@ -70,8 +70,6 @@ export function LatestCard({ entry: e, words, onEnter, onLeave, onOpen }: CardPr
         <span className="readout relative flex flex-wrap gap-x-3.5 gap-y-1.5">
           <span className="text-(--c)">Log {e.log} // latest</span>
           <span>{e.date}</span>
-          <span>Read {e.minutes} min</span>
-          <span>Code ×{e.codeBlocks}</span>
         </span>
         <h2 className="relative max-w-170 font-display text-[26px]/[1.25] font-medium text-smoke">
           <Marked text={e.title} words={words} />

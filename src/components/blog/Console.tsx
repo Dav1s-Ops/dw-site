@@ -31,7 +31,7 @@ interface Props {
   showGhost: boolean;
 }
 
-/** The log console: title row, search line, channel bar (chips on a phone) and the channel readout. */
+/** The log console: title row, search line, channel bar (chips on a phone) and the mix meter. */
 export function Console({
   entries,
   hits,
@@ -57,7 +57,7 @@ export function Console({
         <div className="readout flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
           <span className="inline-flex items-center gap-2.5 leading-none">
             <span className="lg-beep" />
-            <span className="lg-capt">Console // log search</span>
+            <span className="lg-capt">Console log search</span>
           </span>
           <span className="lg-matchline">
             Match {pad(hits.size)} / {pad(entries.length)}
@@ -92,11 +92,6 @@ export function Console({
                 “<span ref={ghostRef} />
                 <span className="hud-caret" />”
               </span>
-            </span>
-            <span className="lg-marks" aria-hidden="true" title="One mark per entry, newest first">
-              {entries.map((e) => (
-                <i key={e.id} className={hits.has(e.id) ? 'on' : ''} style={{ '--c': e.accent } as Vars} />
-              ))}
             </span>
             {query && (
               <button className="lg-clear" type="button" onClick={onClear} aria-label="Clear search">
@@ -153,14 +148,25 @@ export function Console({
             </a>
           ))}
         </nav>
-        <p className="readout flex flex-wrap justify-between gap-x-4 gap-y-1.5" aria-live="polite">
-          <span>
-            Channel // <span className="text-smoke">{channel === 'all' ? 'All posts' : `${current.label} posts`}</span>
-          </span>
-          <span>
-            {pad(n)} entries · {Math.round((n / entries.length) * 100)}% of the log
-          </span>
-        </p>
+        <div className="flex flex-col gap-2">
+          <div className={`lg-mix ${sel}`} aria-hidden="true">
+            {CATEGORY_KEYS.map((k) => (
+              <i
+                key={k}
+                className={k === channel ? 'on' : ''}
+                style={{ '--c': CATEGORIES[k].color, '--w': String(count(k)) } as Vars}
+              />
+            ))}
+          </div>
+          <p className="readout flex flex-wrap justify-between gap-x-4 gap-y-1.5" aria-live="polite">
+            <span>
+              Channel: <span className="text-smoke">{channel === 'all' ? 'All posts' : `${current.label} posts`}</span>
+            </span>
+            <span>
+              {pad(n)} entries · {Math.round((n / entries.length) * 100)}% of the log
+            </span>
+          </p>
+        </div>
       </div>
     </section>
   );

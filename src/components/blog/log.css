@@ -122,25 +122,6 @@
   display: none;
 }
 
-/* Match strip: one skewed mark per entry, lit in its color when it matches. */
-.lg-marks {
-  display: flex;
-  gap: 3px;
-}
-.lg-marks i {
-  width: 8px;
-  height: 14px;
-  background: #262626;
-  transform: skewX(-24deg);
-  transition:
-    background 0.25s,
-    box-shadow 0.25s;
-}
-.lg-marks i.on {
-  background: var(--c);
-  box-shadow: 0 0 6px var(--c);
-}
-
 .lg-clear {
   display: inline-flex;
   align-items: center;
@@ -263,6 +244,28 @@
 .lg-chips .hud-flt[aria-current] .in {
   color: var(--color-smoke);
   background: linear-gradient(0deg, #000, #1d1d1d);
+}
+
+/* Mix meter: one bar, split by how many entries carry each category. */
+.lg-mix {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+}
+.lg-mix i {
+  flex: var(--w) 1 0;
+  background: var(--c);
+  transform-origin: 0 50%;
+  transition:
+    opacity 0.3s,
+    box-shadow 0.3s;
+}
+.lg-mix.has-sel i {
+  opacity: 0.22;
+}
+.lg-mix.has-sel i.on {
+  opacity: 1;
+  box-shadow: 0 0 8px var(--c);
 }
 
 /* Search matches in titles and descriptions. */
@@ -583,7 +586,6 @@
     padding: 0 12px 0 12px;
   }
   .lg-grep,
-  .lg-marks,
   .lg-matchline,
   .lg-ghostnum,
   .lg-chb,

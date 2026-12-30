@@ -23,7 +23,7 @@ export function logIntro(root: Element) {
       },
       0.2,
     )
-    .from(q(root, '.lg-marks i'), { autoAlpha: 0, duration: 0.05, repeat: 3, yoyo: true, stagger: 0.03 }, 0.5)
+    .from(q(root, '.lg-mix i'), { scaleX: 0, duration: 0.5, stagger: 0.06, ease: EASE.snap }, 0.45)
     .from(
       q(root, '[data-item]'),
       {
