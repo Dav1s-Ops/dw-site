@@ -1,10 +1,8 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import Base from '@/layouts/Base.astro';
-import CategoryBar from '@/components/dw/CategoryBar.astro';
-import PostCard from '@/components/dw/PostCard.astro';
-import { getPosts } from '@/lib/posts';
-import Search from 'astro-pagefind/components/Search.astro';
+import { BlogLog } from '@/components/blog/BlogLog';
+import { getPosts, toEntry } from '@/lib/posts';
 
 export const getStaticPaths = (async ({ paginate }) => {
   const posts = await getPosts();
@@ -13,41 +11,23 @@ export const getStaticPaths = (async ({ paginate }) => {
 }) satisfies GetStaticPaths;
 
 const { page } = Astro.props;
+const posts = await getPosts();
+// The island gets every post (search and channels look across the whole log) and which slice is this page.
+const entries = posts.map((p) => toEntry(p, posts));
 ---
 
-<Base title="Blog">
-  <div class="flex w-full flex-col items-center gap-6">
-    <CategoryBar />
-    <div class="w-full max-w-[825px]">
-      <Search className="pagefind-search" />
-    </div>
-    <ul class="flex w-full max-w-[825px] flex-col gap-4">
-      {page.data.map((post) => (
-        <li>
-          <PostCard post={post} />
-        </li>
-      ))}
-    </ul>
-    {page.lastPage > 1 && (
-      <nav aria-label="Pagination" class="flex items-center gap-4 font-display text-sm">
-        {page.url.prev ? (
-          <a href={page.url.prev} class="hover:text-electro-green">
-            ← Newer
-          </a>
-        ) : (
-          <span class="text-gray">← Newer</span>
-        )}
-        <span class="text-gray-light">
-          {page.currentPage} / {page.lastPage}
-        </span>
-        {page.url.next ? (
-          <a href={page.url.next} class="hover:text-electro-green">
-            Older →
-          </a>
-        ) : (
-          <span class="text-gray">Older →</span>
-        )}
-      </nav>
-    )}
-  </div>
+<Base title="Blog" pin frameClass="min-h-[min(calc(100vh-132px),720px)]">
+  <BlogLog
+    client:load
+    entries={entries}
+    page={{
+      current: page.currentPage,
+      last: page.lastPage,
+      start: page.start,
+      end: page.end + 1,
+      prev: page.url.prev,
+      next: page.url.next,
+    }}
+    builtAt={Date.now()}
+  />
 </Base>
