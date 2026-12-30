@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect } from 'react';
-import { canHover } from '@/lib/motion';
+import { useGSAP, reducedMotion, canHover } from '@/lib/motion';
+import { logIntro, rescan, easeHeight, ghostTyping } from './BlogLog.motion';
 import { sfx } from '@/stores/sound';
 import type { Entry } from '@/lib/posts';
 import { toWords, matches, fullText } from '@/lib/search';
@@ -7,6 +8,9 @@ import { Console, CHANNELS, type Channel } from './Console';
 import { LatestCard, EntryCard } from './EntryCard';
 import { $readout } from '@/stores/hud';
 import './log.css';
+
+/** The examples the empty console types into itself. */
+const EXAMPLES = ['regex', 'c#', 'tutorial', 'dj shadow', 'overscroll', 'ruby'];
 
 interface Props {
   entries: Entry[]; // every post, newest first
@@ -47,6 +51,13 @@ export function BlogLog({ entries, page, channel: preset = 'all', builtAt }: Pro
     entries: rest.filter((e) => e.year === y),
   }));
   const hits = new Set(entries.filter(hit).map((e) => e.id));
+  // The panel eases to its new height when the list changes: measure it before, animate after (below).
+  const frame = () => root.current!.closest<HTMLElement>('[data-hud-frame]')!;
+  const resizeFrom = useRef<number | null>(null);
+  /** Call before any state change that changes the list. */
+  const measure = () => {
+    resizeFrom.current = frame().getBoundingClientRect().height;
+  };
 
   // Search a beat after typing stops. The list keeps its last results until the new ones are complete.
   useEffect(() => {
@@ -54,7 +65,10 @@ export function BlogLog({ entries, page, channel: preset = 'all', builtAt }: Pro
     let stale = false;
     const t = setTimeout(async () => {
       const urls = await fullText(query).catch(() => null);
-      if (!stale) setSearch({ query, found: urls && new Set(urls) });
+      if (!stale) {
+        measure();
+        setSearch({ query, found: urls && new Set(urls) });
+      }
     }, 180);
     return () => {
       stale = true;
@@ -65,27 +79,32 @@ export function BlogLog({ entries, page, channel: preset = 'all', builtAt }: Pro
   // ── Handlers ──────────────────────────────────────────────────────────
   const onQuery = (q: string) => {
     setQuery(q);
-    if (!toWords(q).length) setSearch(NO_SEARCH);
+    if (!toWords(q).length) {
+      measure();
+      setSearch(NO_SEARCH);
+    }
   };
   const onClear = () => {
+    measure();
     setQuery('');
     setSearch(NO_SEARCH);
     sfx('down');
     root.current!.querySelector<HTMLInputElement>('#lg-q')!.focus();
   };
+  const onChannel = (c: Channel, e: React.MouseEvent) => {
+    e.preventDefault(); // the link is the no-JavaScript fallback; here we filter in place
+    const next = c === channel ? 'all' : c; // clicking the selected cell again goes back to All
+    sfx('select');
+    if (next === channel) return;
+    measure();
+    setChannel(next);
+  };
   const clearAll = () => {
+    measure();
     setQuery('');
     setSearch(NO_SEARCH);
     setChannel('all');
     sfx('down');
-  };
-
-  const onChannel = (c: Channel, e: React.MouseEvent) => {
-    e.preventDefault(); // the link is the no-JavaScript fallback; here we filter in place
-    const next = c === channel ? 'all' : c; // clicking the selected cell again goes back to All
-    sfx('progress');
-    if (next === channel) return;
-    setChannel(next);
   };
 
   const hover = () => {
@@ -112,6 +131,31 @@ export function BlogLog({ entries, page, channel: preset = 'all', builtAt }: Pro
   });
 
   const first = entries.at(-1)?.year;
+
+  // ── Motion ────────────────────────────────────────────────────────────
+  useGSAP(
+    () => {
+      if (reducedMotion()) {
+        ghost.current!.textContent = EXAMPLES[0];
+        return;
+      }
+      logIntro(root.current!);
+      ghostTyping(ghost.current!, EXAMPLES);
+    },
+    { scope: root },
+  );
+
+  // After a change has rendered: ease the frame to its new height and re-scan the cards.
+  useGSAP(
+    () => {
+      const from = resizeFrom.current;
+      resizeFrom.current = null;
+      if (from == null || reducedMotion()) return;
+      easeHeight(frame(), from);
+      rescan(root.current!);
+    },
+    { dependencies: [channel, search], scope: root },
+  );
 
   return (
     <div ref={root} className="flex flex-1 flex-col gap-5.5">
