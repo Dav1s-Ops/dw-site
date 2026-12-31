@@ -3,8 +3,8 @@ title: "\"Hello World\" In 5 Minutes With Docker"
 pubDate: 2024-12-27T23:29:05Z
 updatedDate: 2024-12-28T23:52:36Z
 status: published
-categories: ["backend","devops"]
-tags: ["Docker","Tutorial","Docker Basics","Golang","Containerization","Docker CLI","Software Development","Fun"]
+categories: ["backend"]
+tags: ["Docker","Tutorial","Docker Basics","Golang","Containerization","Docker CLI","Software Development","Fun","DevOps"]
 ---
 
 # Intro
