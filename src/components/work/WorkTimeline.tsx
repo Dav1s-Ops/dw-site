@@ -6,6 +6,7 @@ import { sfx } from '@/stores/sound';
 import { $readout } from '@/stores/hud';
 import {
   DESKTOP,
+  PHONE,
   hideCards,
   stageIntro,
   openCard,
@@ -44,7 +45,8 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
   const { contextSafe } = useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add({ desktop: DESKTOP, reduce: '(prefers-reduced-motion: reduce)' }, ({ conditions }) => {
+      // The callback only runs when a condition matches, so phones need one of their own.
+      mm.add({ desktop: DESKTOP, phone: PHONE, reduce: '(prefers-reduced-motion: reduce)' }, ({ conditions }) => {
         if (conditions!.reduce) return; // CSS alone shows the open job
         if (conditions!.desktop) {
           hideCards($('.wk-stage'));
@@ -284,13 +286,14 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
         </div>
       </div>
       {/* ── Phone: newest first, one row open at a time ── */}
-      <ol aria-label="Work history, newest first" className="wk-rail relative md:hidden">
+      <ol data-hold aria-label="Work history, newest first" className="wk-rail relative md:hidden">
         {[...nodes].reverse().map((n) => {
           const isOpen = n.i === open;
           return (
             <li
               key={n.i}
               data-i={n.i}
+              data-intro=""
               className={`wk-row ${n.edu ? 'wk-edu' : ''} ${isOpen ? 'is-open' : ''}`}
               style={{ '--c': n.color } as Vars}
             >

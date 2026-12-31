@@ -65,6 +65,7 @@ export function FileRow({
     <li
       data-i={file.i}
       data-cl={file.clearance}
+      data-intro=""
       className={`pj-row ${open ? 'is-open' : ''}`}
       style={{ '--c': file.color, display: shown ? undefined : 'none' } as Vars}
     >

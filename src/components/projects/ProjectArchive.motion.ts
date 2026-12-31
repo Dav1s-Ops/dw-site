@@ -1,6 +1,7 @@
 import { gsap, EASE, Flip } from '@/lib/motion';
 
 export const DESKTOP = '(min-width: 820px)';
+export const PHONE = '(max-width: 819.98px)';
 
 const q = (root: Element, sel: string) => Array.from(root.querySelectorAll<HTMLElement>(sel));
 
@@ -12,6 +13,11 @@ export function setRows(list: Element, open: number) {
   q(list, '.pj-row').forEach((row) =>
     gsap.set(row.querySelector('.pj-panel'), { height: Number(row.dataset.i) === open ? 'auto' : 0 }),
   );
+}
+
+/** Blanks the open row's panel until openRow reveals it, but keeps its height so the frame doesn't jump. */
+export function hidePanel(row: Element) {
+  gsap.set(row.querySelector('.pj-panel'), { autoAlpha: 0 });
 }
 
 // ── Intro ───────────────────────────────────────────────────────────────
@@ -193,6 +199,7 @@ export function closeDossier(dossier: HTMLElement) {
 export function openRow(row: HTMLElement) {
   const panel = row.querySelector<HTMLElement>('.pj-panel')!;
   gsap.killTweensOf(panel);
+  gsap.set(panel, { autoAlpha: 1 });
   return gsap
     .timeline()
     .fromTo(panel, { height: panel.offsetHeight }, { height: 'auto', duration: 0.5, ease: EASE.snap }, 0)

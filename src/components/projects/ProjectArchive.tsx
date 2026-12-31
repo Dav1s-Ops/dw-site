@@ -8,8 +8,10 @@ import { sfx } from '@/stores/sound';
 import './projects.css';
 import {
   DESKTOP,
+  PHONE,
   hideDossiers,
   setRows,
+  hidePanel,
   archiveIntro,
   openDossier,
   closeDossier,
@@ -62,16 +64,18 @@ export function ProjectArchive({ files, filters }: Props) {
   const { contextSafe } = useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add({ desktop: DESKTOP, reduce: '(prefers-reduced-motion: reduce)' }, ({ conditions }) => {
+      // The callback only runs when a condition matches, so phones need one of their own.
+      mm.add({ desktop: DESKTOP, phone: PHONE, reduce: '(prefers-reduced-motion: reduce)' }, ({ conditions }) => {
         if (conditions!.reduce) return;
+        release(root.current!);
         if (conditions!.desktop) {
-          release(root.current!);
           hideDossiers(el('.pj-stage'));
           intro.current = archiveIntro(root.current!, true).add(() => {
             openDossier(el(`.pj-dossier[data-i="${openRef.current}"]`));
           }, 0.65);
         } else {
           setRows(list.current!, rowRef.current);
+          if (rowRef.current >= 0) hidePanel(el(`.pj-row[data-i="${rowRef.current}"]`));
           intro.current = archiveIntro(root.current!, false).add(() => {
             if (rowRef.current >= 0) openRow(el(`.pj-row[data-i="${rowRef.current}"]`));
           }, 0.65);
@@ -196,7 +200,7 @@ export function ProjectArchive({ files, filters }: Props) {
             <button
               key={f.key}
               type="button"
-              data-intro="md"
+              data-intro=""
               className="hud-flt"
               style={{ '--c': f.color } as Vars}
               aria-pressed={filter === f.key}
