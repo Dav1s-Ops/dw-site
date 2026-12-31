@@ -26,7 +26,7 @@ export function DockNav({ path: initialPath }: Props) {
     return () => document.removeEventListener('astro:page-load', sync);
   }, []);
 
-  const sound = useStore($soundEnabled);
+  const sound = useStore($soundEnabled, { ssr: 'initial' });
   const uplink = useStore($uplink);
   const [hover, setHover] = useState<number | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
