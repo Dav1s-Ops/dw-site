@@ -23,8 +23,8 @@ export const CATEGORIES = {
     hover: 'hover:bg-electro-green/50',
     glow: 'shadow-glow-green',
   },
-  devops: {
-    label: 'DevOps',
+  hobbies: {
+    label: 'Hobbies',
     color: '#f42053',
     text: 'text-electro-red',
     bg: 'bg-electro-red',

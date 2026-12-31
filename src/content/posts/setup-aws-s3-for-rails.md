@@ -3,8 +3,8 @@ title: "Setup AWS S3 for Rails"
 pubDate: 2025-01-06T22:55:52Z
 updatedDate: 2025-01-06T23:29:57Z
 status: published
-categories: ["fullstack","devops"]
-tags: ["Ruby on Rails","AWS","S3","ActiveStorage","IAM","Tutorial"]
+categories: ["fullstack"]
+tags: ["Ruby on Rails","AWS","S3","ActiveStorage","IAM","Tutorial","DevOps"]
 ---
 When it comes to using S3 with Rails, a quick Google search can line up lots of awesome resources and posts that discuss the process in full. I wanted to add to this list and highlight navigating S3 for the typical Rails configuration.
 

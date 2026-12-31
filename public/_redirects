@@ -1,4 +1,7 @@
 # Old Rails URLs -> new paths (301 = permanent, keeps SEO)
+# DevOps category was replaced by Hobbies
+/blog/category/devops       /blog                       301
+/posts/category/devops      /blog                       301
 /posts                      /blog                       301
 /posts/category/:category   /blog/category/:category    301
 /posts/:slug                /blog/:slug                 301
