@@ -439,6 +439,24 @@
   }
 }
 
+/* Before the intro ────────────────────────────────────────────────── */
+
+/* The server's HTML paints before any script runs, so without this an intro's targets show, vanish and animate back in.
+   Put data-hold on a container and data-intro on whatever its intro reveals: those stay hidden until the intro calls
+   release(container). If the script never arrives, the animation ends after 3s and everything shows anyway.
+   'backwards' matters: without it, the moment before the browser starts the animation can paint a visible frame. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-hold] [data-intro],
+  [data-hold][data-intro] {
+    animation: hud-hold 3s step-end backwards;
+  }
+}
+@keyframes hud-hold {
+  from {
+    visibility: hidden;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

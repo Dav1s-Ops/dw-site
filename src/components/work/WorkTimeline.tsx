@@ -6,6 +6,7 @@ import { sfx } from '@/stores/sound';
 import { $readout } from '@/stores/hud';
 import {
   DESKTOP,
+  PHONE,
   hideCards,
   stageIntro,
   openCard,
@@ -44,7 +45,8 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
   const { contextSafe } = useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add({ desktop: DESKTOP, reduce: '(prefers-reduced-motion: reduce)' }, ({ conditions }) => {
+      // The callback only runs when a condition matches, so phones need one of their own.
+      mm.add({ desktop: DESKTOP, phone: PHONE, reduce: '(prefers-reduced-motion: reduce)' }, ({ conditions }) => {
         if (conditions!.reduce) return; // CSS alone shows the open job
         if (conditions!.desktop) {
           hideCards($('.wk-stage'));
@@ -129,8 +131,9 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
   return (
     <div ref={root}>
       {/* ── Desktop: the horizontal stage ── */}
-      <div className="wk-stage relative h-125 max-md:hidden" onKeyDown={onKey}>
+      <div data-hold className="wk-stage relative h-125 max-md:hidden" onKeyDown={onKey}>
         <div
+          data-intro=""
           aria-hidden="true"
           className={`wk-ghost pointer-events-none absolute top-1 flex flex-col gap-1.5 ${cur.era === 'audio' ? 'right-7 items-end' : 'left-7'}`}
         >
@@ -142,6 +145,7 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
         <div aria-hidden="true" className="absolute inset-x-0 top-78.5 h-px bg-gray" />
         <div aria-hidden="true" className="wk-ticks absolute inset-x-0 top-77.75 h-1.75" />
         <div
+          data-intro=""
           aria-hidden="true"
           className="wk-trace absolute inset-x-7 top-78.25 h-0.75"
           style={{ background: trace }}
@@ -159,8 +163,9 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
                 className={`wk-nd ${n.edu ? 'wk-edu' : ''} ${isOpen ? 'is-open' : ''}`}
                 style={{ left: `${n.pos}%`, '--pos': String(n.pos), '--c': n.color } as Vars}
               >
-                <span className="wk-lead" />
+                <span data-intro="" className="wk-lead" />
                 <button
+                  data-intro=""
                   className="wk-node"
                   type="button"
                   aria-label={label(n)}
@@ -185,10 +190,14 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
                     <i />
                   </span>
                 </button>
-                <span aria-hidden="true" className="wk-year readout absolute top-6 -left-10 w-20 text-center">
+                <span
+                  data-intro=""
+                  aria-hidden="true"
+                  className="wk-year readout absolute top-6 -left-10 w-20 text-center"
+                >
                   {n.year}
                 </span>
-                <div className="wk-cw" id={`wk-card-${n.i}`} role="region" aria-label={label(n)}>
+                <div data-intro="" className="wk-cw" id={`wk-card-${n.i}`} role="region" aria-label={label(n)}>
                   <div className="cut bg-gray p-px">
                     <div className="cut relative flex flex-col gap-2.25 bg-ink-rise px-4.5 pt-4 pb-4.5">
                       <span className="wk-scan" aria-hidden="true" />
@@ -249,6 +258,7 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
             {nodes.map((n) => (
               <span
                 key={n.i}
+                data-intro=""
                 className={`wk-span ${n.i === open ? 'on' : ''}`}
                 style={
                   { left: `${n.span.left}%`, width: `${n.span.width}%`, top: n.span.row * 7, '--c': n.color } as Vars
@@ -265,6 +275,7 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
             {eras.map((e) => (
               <span
                 key={e.era}
+                data-intro=""
                 className="wk-era"
                 style={{ left: `${e.left}%`, width: `${e.width}%`, '--c': e.color } as Vars}
               >
@@ -275,13 +286,14 @@ export function WorkTimeline({ nodes, ticks, eras, trace }: Props) {
         </div>
       </div>
       {/* ── Phone: newest first, one row open at a time ── */}
-      <ol aria-label="Work history, newest first" className="wk-rail relative md:hidden">
+      <ol data-hold aria-label="Work history, newest first" className="wk-rail relative md:hidden">
         {[...nodes].reverse().map((n) => {
           const isOpen = n.i === open;
           return (
             <li
               key={n.i}
               data-i={n.i}
+              data-intro=""
               className={`wk-row ${n.edu ? 'wk-edu' : ''} ${isOpen ? 'is-open' : ''}`}
               style={{ '--c': n.color } as Vars}
             >

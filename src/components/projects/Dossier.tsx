@@ -76,7 +76,7 @@ export function Topics({ topics }: { topics: string[] }) {
   if (!topics.length) return null;
   return (
     <div className="pj-topics flex flex-col gap-1.5">
-      <span className="readout">Briefing // ask me about</span>
+      <span className="readout">Briefing</span>
       <ul className="flex flex-col gap-0.75">
         {topics.map((t) => (
           <li key={t} className="text-[13px]/normal text-gray-light">
@@ -156,6 +156,7 @@ export function Dossier({ file, open, linkProps }: { file: ProjectFile; open: bo
       id={`pj-dossier-${file.i}`}
       data-i={file.i}
       data-cl={file.clearance}
+      data-intro=""
       className={`pj-dossier ${open ? 'is-open' : ''}`}
       style={{ '--c': file.color } as Vars}
     >

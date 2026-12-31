@@ -2,14 +2,16 @@ import { useRef, useState, useEffect } from 'react';
 import type { Filter, FilterChip, ProjectFile } from '@/lib/projects';
 import { FileCard, FileRow } from './FileCard';
 import { Dossier, Panel, type LinkProps } from './Dossier';
-import { gsap, useGSAP, reducedMotion, canHover, Flip } from '@/lib/motion';
+import { gsap, useGSAP, reducedMotion, canHover, release, Flip } from '@/lib/motion';
 import { $readout } from '@/stores/hud';
 import { sfx } from '@/stores/sound';
 import './projects.css';
 import {
   DESKTOP,
+  PHONE,
   hideDossiers,
   setRows,
+  hidePanel,
   archiveIntro,
   openDossier,
   closeDossier,
@@ -62,8 +64,10 @@ export function ProjectArchive({ files, filters }: Props) {
   const { contextSafe } = useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add({ desktop: DESKTOP, reduce: '(prefers-reduced-motion: reduce)' }, ({ conditions }) => {
+      // The callback only runs when a condition matches, so phones need one of their own.
+      mm.add({ desktop: DESKTOP, phone: PHONE, reduce: '(prefers-reduced-motion: reduce)' }, ({ conditions }) => {
         if (conditions!.reduce) return;
+        release(root.current!);
         if (conditions!.desktop) {
           hideDossiers(el('.pj-stage'));
           intro.current = archiveIntro(root.current!, true).add(() => {
@@ -71,6 +75,7 @@ export function ProjectArchive({ files, filters }: Props) {
           }, 0.65);
         } else {
           setRows(list.current!, rowRef.current);
+          if (rowRef.current >= 0) hidePanel(el(`.pj-row[data-i="${rowRef.current}"]`));
           intro.current = archiveIntro(root.current!, false).add(() => {
             if (rowRef.current >= 0) openRow(el(`.pj-row[data-i="${rowRef.current}"]`));
           }, 0.65);
@@ -163,12 +168,12 @@ export function ProjectArchive({ files, filters }: Props) {
   const linkProps: LinkProps = (host) => ({
     onPointerEnter: () => {
       setLink(host);
-      if (canHover()) sfx('down', 0.15);
+      if (canHover()) sfx('down');
     },
     onPointerLeave: () => setLink(null),
     onFocus: () => setLink(host),
     onBlur: () => setLink(null),
-    onClick: () => sfx('up', 0.15),
+    onClick: () => sfx('up'),
   });
   const phoneLinks: LinkProps = () => ({ onClick: () => sfx('select') });
 
@@ -183,7 +188,7 @@ export function ProjectArchive({ files, filters }: Props) {
   );
 
   return (
-    <div ref={root} className="flex flex-col gap-5.5">
+    <div ref={root} data-hold className="flex flex-col gap-5.5">
       <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         <div className="flex flex-col gap-2">
           <h1 className="font-display text-[clamp(30px,4vw,44px)] leading-none font-semibold tracking-[0.02em] uppercase">
@@ -195,6 +200,7 @@ export function ProjectArchive({ files, filters }: Props) {
             <button
               key={f.key}
               type="button"
+              data-intro=""
               className="hud-flt"
               style={{ '--c': f.color } as Vars}
               aria-pressed={filter === f.key}
@@ -233,7 +239,7 @@ export function ProjectArchive({ files, filters }: Props) {
               selected={f.i === open}
               shown={shown(f)}
               onSelect={() => {
-                if (f.i !== openRef.current) sfx('btnFocus', 0.1);
+                if (f.i !== openRef.current) sfx('btnFocus');
                 select(f.i);
               }}
               onEnter={() => {

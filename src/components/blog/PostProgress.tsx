@@ -154,7 +154,7 @@ export function PostProgress({ sections, log }: Props) {
       </div>
 
       {/* From 1180px: the rail, sticky beside the article. */}
-      <div className="ps-rail sticky top-7 hidden flex-col gap-4 min-[1180px]:flex">
+      <div data-hold data-intro="" className="ps-rail sticky top-7 hidden flex-col gap-4 min-[1180px]:flex">
         <svg className="ps-bk -top-3 -left-3" viewBox="0 0 14 14" aria-hidden="true">
           <path d="M1 13V1h12" />
         </svg>

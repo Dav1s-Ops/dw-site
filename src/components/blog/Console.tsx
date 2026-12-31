@@ -52,7 +52,7 @@ export function Console({
   const sel = channel === 'all' ? '' : 'has-sel';
 
   return (
-    <section data-reveal className="lg-con cut" aria-label="Search and filter the log">
+    <section data-reveal data-intro="" className="lg-con cut" aria-label="Search and filter the log">
       <div className="lg-con-in cut">
         <div className="readout flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
           <span className="inline-flex items-center gap-2.5 leading-none">

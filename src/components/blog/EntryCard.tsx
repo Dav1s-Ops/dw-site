@@ -101,7 +101,7 @@ export function EntryCard({ entry: e, words, now, onEnter, onLeave, onOpen }: Ca
   const shown = e.tags.slice(0, 4);
   const lit = Math.min(8, Number(e.minutes));
   return (
-    <li data-item>
+    <li data-item data-intro="">
       <a
         className="lg-en"
         href={e.href}

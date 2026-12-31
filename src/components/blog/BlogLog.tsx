@@ -158,8 +158,8 @@ export function BlogLog({ entries, page, channel: preset = 'all', builtAt }: Pro
   );
 
   return (
-    <div ref={root} className="lg-root flex flex-1 flex-col gap-5.5">
-      <header data-reveal className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+    <div ref={root} data-hold className="flex flex-1 flex-col gap-5.5">
+      <header data-reveal data-intro="" className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         <div className="flex flex-col gap-2">
           <h1 className="font-display text-[clamp(30px,4vw,44px)] leading-none font-semibold tracking-[0.02em] uppercase">
             Blog
@@ -230,14 +230,14 @@ export function BlogLog({ entries, page, channel: preset = 'all', builtAt }: Pro
 
       {/* The motion animates this wrapper: the card has its own clip-path and transform transition. */}
       {latest && (
-        <div data-item>
+        <div data-item data-intro="">
           <LatestCard {...card(latest)} />
         </div>
       )}
 
       {years.map((y) => (
         <section key={y.year} aria-label={String(y.year)} className="relative flex flex-col gap-2.5">
-          <h2 className="lg-yr readout">
+          <h2 data-intro="" className="lg-yr readout">
             <span className="text-smoke">// {y.year}</span>
             <span className="ln" />
             <span>
@@ -253,7 +253,7 @@ export function BlogLog({ entries, page, channel: preset = 'all', builtAt }: Pro
       ))}
 
       {!list.length && (
-        <div data-item className="cut bg-gray p-px">
+        <div data-item data-intro="" className="cut bg-gray p-px">
           <div className="cut flex flex-wrap items-center justify-between gap-x-6 gap-y-3.5 bg-ink-rise px-6 py-6.5">
             <div className="flex flex-col gap-1.5">
               <span className="readout text-electro-red">No signal // 0 entries</span>

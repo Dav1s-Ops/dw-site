@@ -30,7 +30,7 @@ const next = newer && card(newer);
 ---
 
 <Base title={title} description={description} bg="page" grid={false} pin reading>
-  <div data-reveal class="flex flex-wrap items-center justify-between gap-3">
+  <div data-hold data-intro data-reveal class="reader-top flex flex-wrap items-center justify-between gap-3">
     <a class="hud-tbtn" href="/blog" data-sfx>
       <span class="in">
         <svg
@@ -53,8 +53,8 @@ const next = newer && card(newer);
   </div>
 
   <article id="top" class="reader" style={`--c: ${accent}`}>
-    <header class="reader-head flex flex-col gap-4 pb-7.5">
-      <div data-reveal class="flex flex-wrap gap-x-4 gap-y-2">
+    <header data-hold class="reader-head flex flex-col gap-4 pb-7.5">
+      <div data-intro data-reveal class="flex flex-wrap gap-x-4 gap-y-2">
         {categories.map((c) => (
           <a class="cat" href={`/blog/category/${c}`} style={`--c: ${CATEGORIES[c].color}`}>
             <span class="hud-lamp size-1.5"></span>
@@ -62,15 +62,19 @@ const next = newer && card(newer);
           </a>
         ))}
       </div>
-      <h1 data-reveal class="font-display text-[clamp(28px,3.6vw,40px)]/[1.18] font-medium text-balance text-smoke">
+      <h1
+        data-intro
+        data-reveal
+        class="font-display text-[clamp(28px,3.6vw,40px)]/[1.18] font-medium text-balance text-smoke"
+      >
         {title}
       </h1>
       {description && (
-        <p data-reveal class="max-w-160 text-lg/[1.6] text-gray-light">
+        <p data-intro data-reveal class="max-w-160 text-lg/[1.6] text-gray-light">
           {description}
         </p>
       )}
-      <div data-reveal class="readout flex flex-wrap gap-x-5.5 gap-y-1.5 border-y border-[#262626] py-2.75">
+      <div data-intro data-reveal class="readout flex flex-wrap gap-x-5.5 gap-y-1.5 border-y border-[#262626] py-2.75">
         <span>
           Pub{' '}
           <time datetime={pubDate.toISOString()} class="text-smoke">

@@ -55,9 +55,7 @@ export function buildArchive(entries: CollectionEntry<'projects'>[]) {
       ...CLEARANCE[p.clearance],
       links: p.links.map((l) => ({ ...l, host: host(l.href) })),
       stamp: classified ? 'Classified' : p.stamp,
-      caption: p.image
-        ? `IMG // ${p.links[0] ? host(p.links[0].href) : p.code}`
-        : `Stack schematic // ${SCHEMATIC[p.clearance]}`,
+      caption: p.image ? `${p.links[0] ? host(p.links[0].href) : p.code}` : `${SCHEMATIC[p.clearance]}`,
       nodes: p.image ? [] : diagram(p.stack),
       aria: `File ${i + 1} of ${entries.length}: ${p.title}, ${CLEARANCE[p.clearance].label}`,
     };
