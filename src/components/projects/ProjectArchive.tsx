@@ -168,12 +168,12 @@ export function ProjectArchive({ files, filters }: Props) {
   const linkProps: LinkProps = (host) => ({
     onPointerEnter: () => {
       setLink(host);
-      if (canHover()) sfx('down', 0.15);
+      if (canHover()) sfx('down');
     },
     onPointerLeave: () => setLink(null),
     onFocus: () => setLink(host),
     onBlur: () => setLink(null),
-    onClick: () => sfx('up', 0.15),
+    onClick: () => sfx('up'),
   });
   const phoneLinks: LinkProps = () => ({ onClick: () => sfx('select') });
 
@@ -239,7 +239,7 @@ export function ProjectArchive({ files, filters }: Props) {
               selected={f.i === open}
               shown={shown(f)}
               onSelect={() => {
-                if (f.i !== openRef.current) sfx('btnFocus', 0.1);
+                if (f.i !== openRef.current) sfx('btnFocus');
                 select(f.i);
               }}
               onEnter={() => {
